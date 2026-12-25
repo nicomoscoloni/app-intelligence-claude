@@ -2,7 +2,7 @@
 
 ## Report a vulnerability
 
-Please don't open a public issue. Use **Security → Report a vulnerability** in this repository, and include the steps to reproduce it. That covers the code here and the hosted server at `mcp.mobsi.store`.
+Please don't open a public issue. Write to [hello@netsocks.io](mailto:hello@netsocks.io) and include the steps to reproduce it. That covers the code here and the hosted server at `mcp.mobsi.store`.
 
 Test only with your own account and API keys, and don't access other people's data.
 
