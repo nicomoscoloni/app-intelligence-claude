@@ -4,7 +4,7 @@
   {
    "name": "search_apps",
    "title": "Search apps",
-   "description": "Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. Pass `nextCursor` back as `cursor` for the next page. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`), Pass `include: [\"contact\"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs $0.003 per call plus $0.0009 per app returned ($0.00009 for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs $0.03, which is held while the call runs), paid first from today's included credits ($0.50 a day with the plan, shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus $0.005 for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to $0.15 is held while the call runs and what is not delivered is returned at once (`usage.chargedMicros` is what you paid).",
+   "description": "Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. Pass `nextCursor` back as `cursor` for the next page. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`). Pass `include: [\"contact\"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs $0.003 per call plus $0.0009 per app returned ($0.00009 for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs $0.03, which is held while the call runs), paid first from today's included credits ($0.50 a day with the plan, shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus $0.005 for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to $0.15 is held while the call runs and what is not delivered is returned at once (`usage.chargedMicros` is what you paid).",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -1498,7 +1498,7 @@
       ]
      },
      "include": {
-      "description": "Extra data to include, each charged per item actually delivered. `\"contact\"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never on the daily free quota: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once.",
+      "description": "Extra data to include, each charged per item actually delivered. `\"contact\"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once.",
       "maxItems": 1,
       "type": "array",
       "items": {
@@ -1811,7 +1811,7 @@
              "type": "null"
             }
            ],
-           "description": "Masked developer email, like `su••••@tr••••.com`; the full value is sold by developers.contact."
+           "description": "Masked developer email, like `su••••@tr••••.com`; the full value is sold by get_developer_contact."
           },
           "phone": {
            "anyOf": [
@@ -2243,7 +2243,7 @@
       "description": "The app: `{ bundleId }` on the Play Store, `{ trackId }` on the App Store."
      },
      "include": {
-      "description": "Extra data to include, each charged per item actually delivered. `\"contact\"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never on the daily free quota: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once.",
+      "description": "Extra data to include, each charged per item actually delivered. `\"contact\"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once.",
       "maxItems": 1,
       "type": "array",
       "items": {
@@ -3302,7 +3302,7 @@
             "category": {
              "type": "string",
              "maxLength": 500,
-             "description": "Category of the chart (see vocabularies.rankings of catalog.filters)."
+             "description": "Category of the chart (see vocabularies.rankings of list_filter_options)."
             },
             "position": {
              "type": "integer",
@@ -3818,7 +3818,7 @@
       "description": "The app: `{ bundleId }` on the Play Store, `{ trackId }` on the App Store."
      },
      "include": {
-      "description": "Extra data to include, each charged per item actually delivered. `\"contact\"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never on the daily free quota: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once.",
+      "description": "Extra data to include, each charged per item actually delivered. `\"contact\"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once.",
       "maxItems": 1,
       "type": "array",
       "items": {
@@ -5112,7 +5112,7 @@
       "description": "The app: `{ bundleId }` on the Play Store, `{ trackId }` on the App Store."
      },
      "include": {
-      "description": "Extra data to include, each charged per item actually delivered. `\"contact\"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never on the daily free quota: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once.",
+      "description": "Extra data to include, each charged per item actually delivered. `\"contact\"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once.",
       "maxItems": 1,
       "type": "array",
       "items": {
@@ -5424,7 +5424,7 @@
       "type": "string",
       "maxLength": 24,
       "pattern": "^[a-f0-9]{24}$",
-      "description": "The SDK id (24 hexadecimal characters), as in sdks.search, catalog.sdks or the `sdk` filter. Any copy's id gives the whole SDK."
+      "description": "The SDK id (24 hexadecimal characters), as in list_sdks, search_sdks_catalog or the `sdk` filter. Any copy's id gives the whole SDK."
      },
      "idempotencyKey": {
       "type": "string",
@@ -5491,7 +5491,7 @@
         "type": "null"
        }
       ],
-      "description": "Apps using it now (the same live count as sdks.detail)."
+      "description": "Apps using it now (the same live count as get_sdk)."
      },
      "coverage": {
       "type": "object",
@@ -5706,7 +5706,7 @@
       "type": "string",
       "maxLength": 24,
       "pattern": "^[a-f0-9]{24}$",
-      "description": "The SDK id (24 hexadecimal characters), as in sdks.search, catalog.sdks or the `sdk` filter. Any copy's id gives the whole SDK."
+      "description": "The SDK id (24 hexadecimal characters), as in list_sdks, search_sdks_catalog or the `sdk` filter. Any copy's id gives the whole SDK."
      },
      "kind": {
       "type": "string",
@@ -5956,9 +5956,9 @@
        "type": "string",
        "maxLength": 24,
        "pattern": "^[a-f0-9]{24}$",
-       "description": "The SDK id (24 hexadecimal characters), as in sdks.search, catalog.sdks or the `sdk` filter. Any copy's id gives the whole SDK."
+       "description": "The SDK id (24 hexadecimal characters), as in list_sdks, search_sdks_catalog or the `sdk` filter. Any copy's id gives the whole SDK."
       },
-      "description": "2 to 4 SDK ids (any copy's id, as in sdks.search), in the order to show them."
+      "description": "2 to 4 SDK ids (any copy's id, as in list_sdks), in the order to show them."
      },
      "idempotencyKey": {
       "type": "string",
@@ -6053,7 +6053,7 @@
            "type": "null"
           }
          ],
-         "description": "Apps using it now (the same live count as sdks.detail)."
+         "description": "Apps using it now (the same live count as get_sdk)."
         },
         "installs": {
          "anyOf": [
@@ -6124,7 +6124,7 @@
            "type": "null"
           }
          ],
-         "description": "Play Store only, as in sdks.adoption; null on the App Store."
+         "description": "Play Store only, as in get_sdk_adoption; null on the App Store."
         },
         "totals": {
          "anyOf": [
@@ -8269,7 +8269,7 @@
       "type": "string",
       "maxLength": 24,
       "pattern": "^[a-f0-9]{24}$",
-      "description": "The SDK id (24 hexadecimal characters), as in sdks.search, catalog.sdks or the `sdk` filter. Any copy's id gives the whole SDK."
+      "description": "The SDK id (24 hexadecimal characters), as in list_sdks, search_sdks_catalog or the `sdk` filter. Any copy's id gives the whole SDK."
      },
      "idempotencyKey": {
       "type": "string",
@@ -8505,7 +8505,7 @@
       "description": "Store whose filters to list: playstore or appstore."
      },
      "subject": {
-      "description": "Which search the filters are for: `apps` (apps.search, the default), `companies` (developers.search) or `sdks` (sdks.search).",
+      "description": "Which search the filters are for: `apps` (search_apps, the default), `companies` (search_companies) or `sdks` (list_sdks).",
       "type": "string",
       "enum": [
        "apps",
@@ -8525,7 +8525,6 @@
     "openWorldHint": false
    },
    "outputSchema": {
-    "type": "object",
     "anyOf": [
      {
       "type": "object",
@@ -9422,7 +9421,8 @@
       ],
       "additionalProperties": false
      }
-    ]
+    ],
+    "type": "object"
    }
   },
   {
@@ -11143,7 +11143,7 @@
        "v"
       ],
       "additionalProperties": false,
-      "description": "The search to follow, as in `apps.search`: `{ v: 1, text?, filters? }`. The order does not matter."
+      "description": "The search to follow, as in `search_apps`: `{ v: 1, text?, filters? }`. The order does not matter."
      },
      "name": {
       "description": "A name to recognize it. Default: the text of the search, or the number of filters.",
@@ -14320,8 +14320,8 @@
    "title": "List what you follow in Radar",
    "description": "Everything your account follows in Radar (follow_in_radar), newest first, 100 per page, with the name it had when followed. Pass `nextCursor` back as `cursor` for the next page. Free.",
    "inputSchema": {
-    "type": "object",
     "default": {},
+    "type": "object",
     "properties": {
      "cursor": {
       "description": "`nextCursor` of the previous page.",
@@ -14414,8 +14414,8 @@
    "title": "Count Radar changes",
    "description": "How many changes what your account follows had since `since` (up to 90 days back; default 7 days): the total, by kind of change and by followed thing (the 100 with most changes). With `scope: \"market\"`, the same count for the whole market without following anything (the 10,000 biggest apps of each store), by kind, with an empty `byFollow`. It never returns the changes themselves: open them with list_radar_changes, with the same `since` and `scope`. Free.",
    "inputSchema": {
-    "type": "object",
     "default": {},
+    "type": "object",
     "properties": {
      "scope": {
       "description": "`following` (default): what your account follows. `market`: without following anything, the changes of the 10,000 biggest apps of each store (by downloads on Google Play, by ratings on the App Store, also removed ones): `removed`, `returned`, `company`, `title`, `sdk_added`, `sdk_removed`; `byFollow` is then empty.",
@@ -14539,8 +14539,8 @@
    "title": "Open Radar changes",
    "description": "The changes of what your account follows, newest first, both stores together, up to 50 per page: what changed (`kind`), in which app or company (with its current name), about which SDK, app, country or saved search when it is a list change, the value before and after, when it was seen (it happened between `previousSeenAt` and `seenAt`) and which followed things bring it. Contact changes never carry the value: open the contact with get_developer_contact. Filter by `since` (up to 90 days back; default 7 days), `store`, `kinds` or one followed thing (`follow`, also a saved search). Pass `nextCursor` back as `cursor` for the next page. get_radar_summary says for free how many there are. `repeated` marks a change your account had already opened. When your included credits, balance or spend caps do not cover a full page, the page is shorter (at least one change). With `scope: \"market\"`, the same for the whole market without following anything: the changes of the 10,000 biggest apps of each store (apps removed or back, a new developer, a new title, SDKs added or dropped), with an empty `follows`. Costs $0.001 per change returned ($0.0001 for one your account already opened; a page with no changes is free), paid first from today's included credits ($0.50 a day with the plan, shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged.",
    "inputSchema": {
-    "type": "object",
     "default": {},
+    "type": "object",
     "properties": {
      "scope": {
       "description": "`following` (default): the changes of what your account follows. `market`: without following anything, the changes of the 10,000 biggest apps of each store (by downloads on Google Play, by ratings on the App Store, also removed ones): `removed`, `returned`, `company`, `title`, `sdk_added`, `sdk_removed`. `follow` does not apply to it.",
@@ -15262,10 +15262,10 @@
    "title": "List charged requests",
    "description": "Every request that went through billing on your account (all API keys, the MCP and the web app), newest first: when it ran, the action, the API key, whether it succeeded, where it was paid from (`included`, `credits` or `unlocked`) and what it cost (`chargedMicros` from your balance and `includedMicros` from the included credits, with the units per action in `lines`). `id` is the `usage.requestId` that the response of that request returned. Filter by `batchId` (one balance movement), `keyId`, `status` or a time range (`from` inclusive, `to` exclusive, ISO 8601); page with `cursor`. Requests show up here within a few seconds. Free.",
    "inputSchema": {
-    "type": "object",
     "default": {
      "limit": 50
     },
+    "type": "object",
     "properties": {
      "batchId": {
       "description": "Only the requests of one balance movement: the `batchId` of a usage entry in the billing history.",
@@ -15274,7 +15274,7 @@
       "maxLength": 64
      },
      "keyId": {
-      "description": "Only the requests made with this API key (its id, as in `usage.status`).",
+      "description": "Only the requests made with this API key (its id, as in `get_usage`).",
       "type": "string",
       "minLength": 1,
       "maxLength": 64

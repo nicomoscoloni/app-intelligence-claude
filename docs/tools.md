@@ -6,7 +6,7 @@ Generated from the tool catalog of this version. Your client always gets the liv
 
 ### search_apps
 
-Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. Pass `nextCursor` back as `cursor` for the next page. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`), Pass `include: ["contact"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs $0.003 per call plus $0.0009 per app returned ($0.00009 for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs $0.03, which is held while the call runs), paid first from today's included credits ($0.50 a day with the plan, shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: ["contact"]`: plus $0.005 for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to $0.15 is held while the call runs and what is not delivered is returned at once (`usage.chargedMicros` is what you paid).
+Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. Pass `nextCursor` back as `cursor` for the next page. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`). Pass `include: ["contact"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs $0.003 per call plus $0.0009 per app returned ($0.00009 for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs $0.03, which is held while the call runs), paid first from today's included credits ($0.50 a day with the plan, shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: ["contact"]`: plus $0.005 for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to $0.15 is held while the call runs and what is not delivered is returned at once (`usage.chargedMicros` is what you paid).
 
 | Parameter | Required | Description |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Search Play Store or App Store apps by text and filters, sorted, 30 apps per pag
 | `query` | Yes | What to search: `{ v: 1, text?, filters? }`. |
 | `sort` | No | Order of the results. Default: `relevance` with `text`; without it, `mau_desc` on the Play Store and `reviews_desc` on the App Store. The filter catalog lists the sorts of each store. |
 | `cursor` | No | `nextCursor` of the previous page, to get the next one, with the same store, query and sort. Omit it (or null) for the first page. |
-| `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never on the daily free quota: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
+| `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ### get_app
@@ -25,7 +25,7 @@ Full data of one app: store listing, ratings, audience estimates (monthly and da
 | --- | --- | --- |
 | `store` | Yes | Store of the app: `playstore` (Google Play) or `appstore` (Apple App Store). |
 | `app` | Yes | The app: `{ bundleId }` on the Play Store, `{ trackId }` on the App Store. |
-| `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never on the daily free quota: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
+| `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ### get_app_audience
@@ -36,7 +36,7 @@ The stored ad-inventory audience of one app: the forecast an ad network gave whe
 | --- | --- | --- |
 | `store` | Yes | Store of the app: `playstore` (Google Play) or `appstore` (Apple App Store). |
 | `app` | Yes | The app: `{ bundleId }` on the Play Store, `{ trackId }` on the App Store. |
-| `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never on the daily free quota: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
+| `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ### get_app_videos
@@ -76,7 +76,7 @@ The store counter of one app over time: on the Play Store the exact install coun
 | --- | --- | --- |
 | `store` | Yes | Store of the app: `playstore` (Google Play) or `appstore` (Apple App Store). |
 | `app` | Yes | The app: `{ bundleId }` on the Play Store, `{ trackId }` on the App Store. |
-| `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never on the daily free quota: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
+| `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ### list_keywords
@@ -135,7 +135,7 @@ Play Store only: how many apps added and removed one SDK each month (any copy's 
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `store` | Yes | Store of the SDK: `playstore` (Google Play) or `appstore` (Apple App Store). |
-| `sdkId` | Yes | The SDK id (24 hexadecimal characters), as in sdks.search, catalog.sdks or the `sdk` filter. Any copy's id gives the whole SDK. |
+| `sdkId` | Yes | The SDK id (24 hexadecimal characters), as in list_sdks, search_sdks_catalog or the `sdk` filter. Any copy's id gives the whole SDK. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ### list_sdk_changes
@@ -145,7 +145,7 @@ Play Store only: the latest apps where an SDK was detected for the first time (`
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `store` | Yes | Store of the SDK: `playstore` (Google Play) or `appstore` (Apple App Store). |
-| `sdkId` | Yes | The SDK id (24 hexadecimal characters), as in sdks.search, catalog.sdks or the `sdk` filter. Any copy's id gives the whole SDK. |
+| `sdkId` | Yes | The SDK id (24 hexadecimal characters), as in list_sdks, search_sdks_catalog or the `sdk` filter. Any copy's id gives the whole SDK. |
 | `kind` | Yes | `added`: apps where the SDK was detected for the first time; `removed`: apps where it stopped being detected. |
 | `since` | No | First UTC day, inclusive. Without dates: the last 365 days. |
 | `until` | No | Last UTC day, inclusive. |
@@ -159,7 +159,7 @@ Play Store only: the latest apps where an SDK was detected for the first time (`
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `store` | Yes | Store of the SDK: `playstore` (Google Play) or `appstore` (Apple App Store). |
-| `sdkIds` | Yes | 2 to 4 SDK ids (any copy's id, as in sdks.search), in the order to show them. |
+| `sdkIds` | Yes | 2 to 4 SDK ids (any copy's id, as in list_sdks), in the order to show them. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ### list_sdks
@@ -181,7 +181,7 @@ One SDK (any copy's id, as in list_sdks or search_sdks_catalog) with description
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `store` | Yes | Store of the SDK: `playstore` (Google Play) or `appstore` (Apple App Store). |
-| `sdkId` | Yes | The SDK id (24 hexadecimal characters), as in sdks.search, catalog.sdks or the `sdk` filter. Any copy's id gives the whole SDK. |
+| `sdkId` | Yes | The SDK id (24 hexadecimal characters), as in list_sdks, search_sdks_catalog or the `sdk` filter. Any copy's id gives the whole SDK. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ## Radar: watch what changes
@@ -203,7 +203,7 @@ Follow an app search (the `store` and `query` of search_apps; the order does not
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `store` | Yes | Store of the search: `playstore` or `appstore`. |
-| `query` | Yes | The search to follow, as in `apps.search`: `{ v: 1, text?, filters? }`. The order does not matter. |
+| `query` | Yes | The search to follow, as in `search_apps`: `{ v: 1, text?, filters? }`. The order does not matter. |
 | `name` | No | A name to recognize it. Default: the text of the search, or the number of filters. |
 
 ### list_radar_searches
@@ -262,7 +262,7 @@ Every request that went through billing on your account (all API keys, the MCP a
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `batchId` | No | Only the requests of one balance movement: the `batchId` of a usage entry in the billing history. |
-| `keyId` | No | Only the requests made with this API key (its id, as in `usage.status`). |
+| `keyId` | No | Only the requests made with this API key (its id, as in `get_usage`). |
 | `from` | No | Only requests at or after this time (ISO 8601). |
 | `to` | No | Only requests before this time (ISO 8601). |
 | `status` | No | Only successful (`ok`) or failed (`failed`, never charged) requests. |
@@ -278,7 +278,7 @@ Everything needed to build a valid search_apps query for a store: the filter ops
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `store` | Yes | Store whose filters to list: playstore or appstore. |
-| `subject` | No | Which search the filters are for: `apps` (apps.search, the default), `companies` (developers.search) or `sdks` (sdks.search). |
+| `subject` | No | Which search the filters are for: `apps` (search_apps, the default), `companies` (search_companies) or `sdks` (list_sdks). |
 
 ### search_sdks_catalog
 
