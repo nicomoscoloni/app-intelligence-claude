@@ -180,6 +180,8 @@ If the client supports OAuth, add only the URL and sign in when it asks. With a 
 
 For clients that only run local servers, or to [limit the tools](../README.md#hosted-or-local). It needs Node.js 20 or later:
 
+The first version isn't on npm yet. Until then, [run it from a clone](../README.md#hosted-or-local).
+
 ```json
 {
   "mcpServers": {

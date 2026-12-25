@@ -155,7 +155,7 @@ The hosted server is the right choice for most people. This repository also has 
 }
 ```
 
-It needs Node.js 20 or later and passes each call to the hosted server.
+It needs Node.js 20 or later and passes each call to the hosted server. The first version isn't on npm yet: until then, clone this repository, run `npm ci && npm run build` and use `"command": "node"` with `"args": ["/path/to/mobsi-mcp/dist/cli.js"]`.
 
 | Option | Variable | What it does |
 | --- | --- | --- |
@@ -288,4 +288,4 @@ Ideas, bug reports and new recipes are welcome: see [CONTRIBUTING.md](CONTRIBUTI
 
 ## License
 
-[MIT](LICENSE). It covers the code in this repository. The data and the hosted service have their own terms.
+[MIT](LICENSE). It covers the code in this repository. The data and the hosted service follow the [MobSI terms](https://app.mobsi.store/terms) and [privacy policy](https://app.mobsi.store/privacy).
