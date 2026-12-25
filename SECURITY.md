@@ -8,7 +8,7 @@ Test only with your own account and API keys, and don't access other people's da
 
 ## If your API key leaks
 
-Revoke it at [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys). It stops working right away.
+Revoke it at [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys). It stops working right away. In the same place you can disconnect an app that signs in with your account.
 
 ## What the local server does
 

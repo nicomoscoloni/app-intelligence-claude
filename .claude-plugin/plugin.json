@@ -9,20 +9,10 @@
   "license": "MIT",
   "keywords": ["app-store", "google-play", "aso", "sdk", "lead-generation"],
   "documentationUrl": "https://app.mobsi.store/docs",
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "MobSI API key",
-      "description": "Create one at https://app.mobsi.store/api-keys. It starts with mbs_.",
-      "sensitive": true,
-      "required": true
-    }
-  },
   "mcpServers": {
     "mobsi": {
       "type": "http",
-      "url": "https://mcp.mobsi.store/",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://mcp.mobsi.store/"
     }
   }
 }

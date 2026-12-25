@@ -1,11 +1,13 @@
 # Set up MobSI in your client
 
-All of these connect to the hosted server, `https://mcp.mobsi.store`, over Streamable HTTP. Create a key at [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys) and set it as `MOBSI_API_KEY` before you start the client.
+All of these connect to the hosted server, `https://mcp.mobsi.store`, over Streamable HTTP. There are two ways to connect:
 
-The key goes in a header: `x-api-key: mbs_...` or `Authorization: Bearer mbs_...`. Clients that only sign in with OAuth, such as ChatGPT's custom connectors, aren't supported yet.
+- **Sign in with your MobSI account (OAuth).** Add the URL with no header, sign in when the client asks and allow access. Each connected app has its own monthly cap, and you can disconnect it in [API keys](https://app.mobsi.store/api-keys). An app you don't use for 30 days has to be allowed again.
+- **An API key**, for scripts, servers and clients without OAuth. Create it at [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys), set it as `MOBSI_API_KEY` before you start the client and send it in a header: `x-api-key: mbs_...` or `Authorization: Bearer mbs_...`.
 
 - [Claude Code](#claude-code)
 - [Claude (web, desktop and mobile)](#claude-web-desktop-and-mobile)
+- [ChatGPT](#chatgpt)
 - [Cursor / Grok Build](#cursor--grok-build)
 - [VS Code / GitHub Copilot](#vs-code--github-copilot)
 - [Codex](#codex)
@@ -17,19 +19,27 @@ The key goes in a header: `x-api-key: mbs_...` or `Authorization: Bearer mbs_...
 
 ## Claude Code
 
+With your account:
+
+```bash
+claude mcp add --transport http --scope user mobsi https://mcp.mobsi.store
+claude mcp login mobsi
+```
+
+With an API key:
+
 ```bash
 claude mcp add --transport http --scope user mobsi https://mcp.mobsi.store --header "Authorization: Bearer $MOBSI_API_KEY"
 ```
 
-`claude mcp list` should show it as connected. To share it with your team, put this in `.mcp.json` at the root of the project. Each person sets their own `MOBSI_API_KEY`:
+`claude mcp list` should show it as connected. To share it with your team, put this in `.mcp.json` at the root of the project. Each person signs in with their own account:
 
 ```json
 {
   "mcpServers": {
     "mobsi": {
       "type": "http",
-      "url": "https://mcp.mobsi.store",
-      "headers": { "Authorization": "Bearer ${MOBSI_API_KEY}" }
+      "url": "https://mcp.mobsi.store"
     }
   }
 }
@@ -48,12 +58,26 @@ Or install the plugin, which brings the server and the [recipes](../README.md#re
 
 1. Open **Customize → Connectors → Add custom connector**.
 2. Name it MobSI and enter `https://mcp.mobsi.store` as the URL.
-3. Choose **API key** as the sign-in, sent as `Authorization: Bearer`, and paste your key.
-4. Turn on MobSI in the tools menu of a chat.
+3. If the form asks for the authentication, choose **Sign in now** and, as the OAuth client, Claude's published identity.
+4. Select **Connect**, sign in to MobSI and allow access.
+5. Turn on MobSI in the connectors menu of a chat.
 
-On Team and Enterprise plans an Owner adds the connector and everyone in the organization uses that key, so give it a monthly cap.
+On Team and Enterprise plans an Owner adds the connector in **Organization settings → Connectors**, and each member connects with their own MobSI account.
 
 [Official guide](https://claude.com/docs/connectors/custom/add-unlisted)
+
+## ChatGPT
+
+In ChatGPT on the web:
+
+1. Open **Plugins**, select **+** and then **Add custom MCP server**.
+2. Name it MobSI, enter `https://mcp.mobsi.store` as the server URL and choose **OAuth**.
+3. Accept the warning about custom servers and select **Create as a plugin**.
+4. Install it, sign in to MobSI and allow access. In a chat, type `@` and choose MobSI.
+
+If you don't see the option to add a server, your plan or your workspace admin may not allow custom servers.
+
+[Official guide](https://developers.openai.com/api/docs/guides/developer-mode)
 
 ## Cursor / Grok Build
 
@@ -138,7 +162,7 @@ Older Windsurf versions read `~/.codeium/windsurf/mcp_config.json` and call the 
 
 ## Any other client
 
-Most clients that support remote servers understand this. The name of the URL field changes in some of them:
+If the client supports OAuth, add only the URL and sign in when it asks. With a key, most clients that support remote servers understand this. The name of the URL field changes in some of them:
 
 ```json
 {
@@ -172,7 +196,7 @@ Add `"--toolsets", "apps,sdks"` or `"--free-only"` to `args` to load fewer tools
 
 ## If it doesn't connect
 
-Test the key from a terminal. It is free and never prints the key:
+If you use a key, test it from a terminal. It is free and never prints the key:
 
 ```bash
 npx -y mobsi-mcp --check
@@ -182,5 +206,6 @@ npx -y mobsi-mcp --check
 | --- | --- |
 | The API key is invalid, revoked or expired | Create a new one and update the variable. Restart the client so it reads it. |
 | The tools appear, but paid ones are refused | They need the API & MCP plan: [app.mobsi.store/billing](https://app.mobsi.store/billing). |
-| A call is refused because of a cap | You reached the monthly cap of the key or the account. Change it in [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys). |
-| The client asks you to sign in with OAuth | It isn't sending the key. Check that `MOBSI_API_KEY` is set where the client starts, not only in your terminal. |
+| A call is refused because of a cap | You reached the monthly cap of the key, the connected app or the account. Change it in [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys). |
+| The client asks you to sign in, but you set a key | It isn't sending the key. Check that `MOBSI_API_KEY` is set where the client starts, not only in your terminal. |
+| A client that was connected asks you to sign in again | You disconnected it, or it wasn't used for 30 days. Sign in and allow access again. |

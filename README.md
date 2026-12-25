@@ -31,19 +31,16 @@ Your agent picks the tools, and every tool says what it costs before it runs.
 
 ## Quick start
 
-**1. Create an API key** at [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys) and save it as an environment variable:
+There is nothing to install: the server is hosted at `https://mcp.mobsi.store`. Clients that support OAuth sign in with your MobSI account, and you can create it on the way. The others use an API key.
 
-```bash
-export MOBSI_API_KEY=mbs_...
-```
-
-**2. Add MobSI to your client.** There is nothing to install: the server is hosted at `https://mcp.mobsi.store`.
+### Sign in with your account
 
 <details open>
 <summary><b>Claude Code</b></summary>
 
 ```bash
-claude mcp add --transport http --scope user mobsi https://mcp.mobsi.store --header "Authorization: Bearer $MOBSI_API_KEY"
+claude mcp add --transport http --scope user mobsi https://mcp.mobsi.store
+claude mcp login mobsi
 ```
 
 Or install the [plugin](#recipes), which also brings the recipes.
@@ -54,10 +51,32 @@ Or install the [plugin](#recipes), which also brings the recipes.
 <summary><b>Claude</b> (web, desktop and mobile)</summary>
 
 1. Open **Customize → Connectors → Add custom connector**.
-2. Enter `https://mcp.mobsi.store` as the URL.
-3. Choose **API key** as the sign-in, sent as `Authorization: Bearer`, and paste your key.
+2. Name it MobSI, enter `https://mcp.mobsi.store` as the URL and choose **Sign in now** if it asks for the authentication.
+3. Select **Connect**, sign in to MobSI and allow access.
 
 </details>
+
+<details>
+<summary><b>ChatGPT</b></summary>
+
+In ChatGPT on the web:
+
+1. Open **Plugins**, select **+** and then **Add custom MCP server**.
+2. Name it MobSI, enter `https://mcp.mobsi.store` as the server URL and choose **OAuth**.
+3. Accept the warning about custom servers and select **Create as a plugin**.
+4. Install it, sign in to MobSI and allow access. In a chat, type `@` and choose MobSI.
+
+</details>
+
+You can see what each connected app spends, give it a monthly cap or disconnect it in [API keys](https://app.mobsi.store/api-keys).
+
+### Use an API key
+
+Create one at [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys) and save it as an environment variable:
+
+```bash
+export MOBSI_API_KEY=mbs_...
+```
 
 <details>
 <summary><b>Cursor / Grok Build</b></summary>
@@ -110,13 +129,15 @@ bearer_token_env_var = "MOBSI_API_KEY"
 </details>
 
 <details>
-<summary><b>Gemini CLI, Devin Desktop and others</b></summary>
+<summary><b>Gemini CLI, Devin Desktop, scripts and others</b></summary>
 
 See [docs/clients.md](docs/clients.md).
 
 </details>
 
-**3. Try it.** Ask your agent: *"Use MobSI to check my plan and balance."* That call is free.
+### Try it
+
+Ask your agent: *"Use MobSI to check my plan and balance."* That call is free.
 
 ## Hosted or local
 
@@ -209,14 +230,14 @@ These were the prices when this version was published. `get_usage` returns the c
 
 ## What it costs
 
-Free tools only need an API key. Paid ones need the **API & MCP plan**, $5 a month, which includes $0.50 of credits every day; beyond that, calls use your prepaid balance. Contacts and new SDK analyses always use the balance.
+Free tools only need an account. Paid ones need the **API & MCP plan**, $5 a month, which includes $0.50 of credits every day; beyond that, calls use your prepaid balance. Contacts and new SDK analyses always use the balance.
 
 You stay in control of the spending:
 
 - Every description has its price, so the agent can tell you what a task costs before starting.
 - Failed calls are never charged, and data you already paid for costs 10% if it hasn't changed.
 - Once you unlock a developer's contact, it is free for your account.
-- You can set a monthly cap for each API key and for the whole account.
+- You can set a monthly cap for each API key, each connected app and the whole account.
 
 ## Recipes
 
@@ -229,12 +250,14 @@ Skills that teach an agent to do a whole job with these tools without wasting cr
 | [sdk-market](skills/sdk-market/SKILL.md) | Measures who is winning and losing apps among SDKs |
 | [app-watch](skills/app-watch/SKILL.md) | Follows apps, companies or searches and sums up what changed |
 
-In Claude Code, install them together with the server. It asks for your API key once:
+In Claude Code, install them together with the server:
 
 ```
 /plugin marketplace add netsocks/mobsi-mcp
 /plugin install mobsi@mobsi
 ```
+
+Then enter `/mcp`, choose mobsi and sign in with your MobSI account.
 
 In other agents that support skills, copy the folders you want from [`skills`](skills).
 
@@ -246,7 +269,7 @@ The [`examples`](examples) folder has short scripts to start from:
 - [`lost_customers.py`](examples/lost_customers.py): apps that dropped an SDK, as CSV (Python).
 - [`ask_claude.py`](examples/ask_claude.py): a question answered by Claude with MobSI data (Claude API).
 
-If you don't need an agent, the same data is in a [REST API](https://app.mobsi.store/docs) with the same key.
+If you don't need an agent, the same data is in a [REST API](https://app.mobsi.store/docs), with an API key.
 
 ## About the data
 

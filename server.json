@@ -16,8 +16,8 @@
       "headers": [
         {
           "name": "x-api-key",
-          "description": "MobSI API key. Create one at https://app.mobsi.store/api-keys",
-          "isRequired": true,
+          "description": "Only if your client can't sign in with OAuth: a MobSI API key from https://app.mobsi.store/api-keys",
+          "isRequired": false,
           "isSecret": true
         }
       ]
