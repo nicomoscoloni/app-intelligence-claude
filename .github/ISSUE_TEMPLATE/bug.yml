@@ -1,0 +1,36 @@
+name: Something doesn't work
+description: A connection, a tool or a recipe that fails
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste your API key. If it got into a log, [revoke it](https://app.mobsi.store/api-keys).
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+      placeholder: Claude Code 2.1, Cursor, Codex…
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: How do you connect?
+      options:
+        - Hosted server (mcp.mobsi.store)
+        - Local server (npx mobsi-mcp)
+        - Claude Code plugin
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you ask, what happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error message
+      description: For the local server, the output of `npx mobsi-mcp --check` helps too.
+      render: text

@@ -22,6 +22,13 @@ export const TOOLS = [
     inputSchema: { type: "object", properties: {} },
   },
   {
+    name: "list_keywords",
+    title: "List keywords",
+    description: "Free, and answers with a list",
+    inputSchema: { type: "object", properties: {} },
+    outputSchema: { type: "array", items: { type: "object" } },
+  },
+  {
     name: "brand_new_tool",
     title: "New",
     description: "Newer than this version",

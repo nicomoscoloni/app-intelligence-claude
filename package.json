@@ -39,8 +39,8 @@
     "check": "biome check .",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && vitest run",
-    "docs": "node scripts/docs.mjs",
-    "docs:check": "node scripts/docs.mjs --check",
+    "docs": "npm run build && node scripts/docs.mjs",
+    "docs:check": "npm run build && node scripts/docs.mjs --check",
     "catalog": "npm run build && node scripts/catalog.mjs && node scripts/docs.mjs",
     "prepublishOnly": "npm run check && npm run typecheck && npm run docs:check && npm test"
   },

@@ -1,0 +1,15 @@
+name: Idea
+description: A tool, a recipe, an example or a client you'd like to see
+labels: [enhancement]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What are you trying to do?
+      description: The job matters more than the solution. For example, "find who to call when an app drops our competitor".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

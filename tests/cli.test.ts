@@ -83,7 +83,7 @@ describe("mobsi-mcp", () => {
     const old = launch(env);
     const { result } = await old.send("initialize", hello);
     expect(result?.instructions).toBe("Live instructions");
-    expect((await old.send("tools/list")).result).toEqual({ tools: TOOLS });
+    expect(toolNames(await old.send("tools/list"))).toEqual(TOOLS.map((tool) => tool.name));
     const oldCall = await old.send("tools/call", args);
     expect(oldCall.result).toMatchObject({ structuredContent: { echo: "appstore" } });
     expect(oldCall.result).not.toHaveProperty("resultType");
@@ -98,13 +98,38 @@ describe("mobsi-mcp", () => {
     });
   });
 
+  it("sends a list as each protocol era expects it", async () => {
+    const fake = await fakeMobsi((_request, response, id) =>
+      ok(response, id, {
+        resultType: "complete",
+        content: [{ type: "text", text: "[]" }],
+        structuredContent: [{ id: "a" }],
+      }),
+    );
+    cleanups.push(fake.close);
+    const env = { MOBSI_API_KEY: "mbs_test", MOBSI_MCP_URL: fake.url.href };
+    const args = { name: "list_keywords", arguments: {} };
+
+    // Before 2026-07-28 structured content has to be an object.
+    const old = launch(env);
+    await old.send("initialize", hello);
+    expect((await old.send("tools/call", args)).result).toMatchObject({
+      structuredContent: { result: [{ id: "a" }] },
+    });
+
+    const current = launch(env);
+    expect((await current.send("tools/call", { ...args, ...modern })).result).toMatchObject({
+      structuredContent: [{ id: "a" }],
+    });
+  });
+
   it("hides what the user left out, and refuses to run it", async () => {
     const fake = await fakeMobsi((_request, response, id) => ok(response, id, { content: [] }));
     cleanups.push(fake.close);
     const { send } = launch({ MOBSI_API_KEY: "mbs_test", MOBSI_MCP_URL: fake.url.href }, ["--free-only"]);
     const { result } = await send("initialize", hello);
     expect(result?.instructions).toContain("limited this server to these tools");
-    expect(toolNames(await send("tools/list"))).toEqual(["get_usage", "brand_new_tool"]);
+    expect(toolNames(await send("tools/list"))).toEqual(["get_usage", "list_keywords", "brand_new_tool"]);
     expect(text(await send("tools/call", { name: "get_app", arguments: {} }))).toContain("Unknown tool");
     expect(fake.calls).toHaveLength(0);
   });

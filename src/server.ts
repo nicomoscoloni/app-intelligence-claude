@@ -61,12 +61,16 @@ export async function createServer({ upstream, catalog: pending, config }: Bridg
         params.arguments ?? {},
         { paid: isPaid(tool), signal: ctx.mcpReq.signal },
       );
-      return {
-        content,
-        ...(structuredContent === undefined ? {} : { structuredContent }),
-        ...(isError === undefined ? {} : { isError }),
-        ...(_meta === undefined ? {} : { _meta }),
-      };
+      // Older clients only accept an object as structured content, so a list goes inside one for them.
+      return server.projectCallToolResult(
+        {
+          content,
+          ...(structuredContent === undefined ? {} : { structuredContent }),
+          ...(isError === undefined ? {} : { isError }),
+          ...(_meta === undefined ? {} : { _meta }),
+        },
+        tool.outputSchema,
+      );
     } catch (error) {
       return failed((error as Error).message);
     }
