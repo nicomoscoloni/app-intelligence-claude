@@ -1,0 +1,28 @@
+{
+  "name": "mobsi",
+  "displayName": "MobSI",
+  "version": "1.0.0",
+  "description": "Google Play and App Store data for your agent: search apps, companies and SDKs, get developer contacts and watch what changes.",
+  "author": { "name": "MobSI", "url": "https://mobsi.store" },
+  "homepage": "https://github.com/netsocks/mobsi-mcp",
+  "repository": "https://github.com/netsocks/mobsi-mcp",
+  "license": "MIT",
+  "keywords": ["app-store", "google-play", "aso", "sdk", "lead-generation"],
+  "documentationUrl": "https://app.mobsi.store/docs",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "MobSI API key",
+      "description": "Create one at https://app.mobsi.store/api-keys. It starts with mbs_.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mobsi": {
+      "type": "http",
+      "url": "https://mcp.mobsi.store/",
+      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+    }
+  }
+}

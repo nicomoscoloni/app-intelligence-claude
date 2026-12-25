@@ -1,0 +1,56 @@
+{
+  "name": "mobsi-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.netsocks/mobsi-mcp",
+  "description": "MCP server for MobSI: search Google Play and App Store apps, companies, SDKs and developer contacts from your AI agent.",
+  "license": "MIT",
+  "author": "MobSI (https://mobsi.store)",
+  "homepage": "https://github.com/netsocks/mobsi-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/netsocks/mobsi-mcp.git"
+  },
+  "bugs": "https://github.com/netsocks/mobsi-mcp/issues",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "app-store",
+    "google-play",
+    "aso",
+    "app-intelligence",
+    "sdk-intelligence",
+    "lead-generation",
+    "ai-agents"
+  ],
+  "type": "module",
+  "bin": {
+    "mobsi-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "catalog"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "biome check .",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && vitest run",
+    "docs": "node scripts/docs.mjs",
+    "docs:check": "node scripts/docs.mjs --check",
+    "catalog": "npm run build && node scripts/catalog.mjs && node scripts/docs.mjs",
+    "prepublishOnly": "npm run check && npm run typecheck && npm run docs:check && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^22",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

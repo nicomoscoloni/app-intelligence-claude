@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.netsocks/mobsi-mcp",
+  "title": "MobSI",
+  "description": "Google Play and App Store data: search apps, companies, SDKs and developer contacts.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mobsi.store",
+  "repository": {
+    "url": "https://github.com/netsocks/mobsi-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.mobsi.store/",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "MobSI API key. Create one at https://app.mobsi.store/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mobsi-mcp",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "MOBSI_API_KEY",
+          "description": "MobSI API key. Create one at https://app.mobsi.store/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "MOBSI_TOOLSETS",
+          "description": "Load only some groups of tools: apps, companies, sdks, radar, account (comma-separated)"
+        }
+      ]
+    }
+  ]
+}

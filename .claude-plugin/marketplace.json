@@ -1,0 +1,13 @@
+{
+  "name": "mobsi",
+  "owner": { "name": "MobSI" },
+  "description": "The MobSI plugin: app store data and research skills.",
+  "plugins": [
+    {
+      "name": "mobsi",
+      "source": "./",
+      "description": "Google Play and App Store data for your agent: search apps, companies and SDKs, get developer contacts and watch what changes.",
+      "category": "research"
+    }
+  ]
+}
