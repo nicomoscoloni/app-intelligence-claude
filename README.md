@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="App Intelligence for Claude: ask which SDKs a mobile app uses, who its users are and what changed, on Google Play and the App Store">
+  <img src="assets/banner.svg" width="100%" alt="App Intelligence for Claude: ask which short-drama apps make the most money, which popular apps were just removed from Google Play, which brand-new games are in the top charts and which AI apps have the most users">
 </p>
 
 <h1 align="center">App Intelligence for Claude</h1>
@@ -355,7 +355,8 @@ If you don't need an agent, the same data is in a [REST API](https://app.mobsi.s
 ## About the data
 
 - **Published by the stores:** installs, ratings and reviews.
-- **Estimated:** monthly users, revenue and audience. Use them to compare apps, not as exact figures.
+- **Estimated:** monthly users, revenue and audience. Use them to compare apps, not as exact figures. Revenue counts ads only, not purchases or subscriptions.
+- **Removed apps:** the data shows that an app is no longer in the store, not who took it down or why.
 - **Detected:** SDKs come from analyzing the app packages, so a date is when the change was detected, not when the app shipped it.
 - **App Store downloads:** Apple doesn't publish them, so the history of an iOS app is its number of reviews.
 - **Market share:** it is measured over the apps MobSI analyzed, not over every app that exists.

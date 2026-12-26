@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="t d">
   <title id="t">App Intelligence for Claude</title>
-  <desc id="d">Mobile app intelligence for Claude. An example question about the SDKs and audience of a competitor, and the tools Claude calls to answer it.</desc>
+  <desc id="d">Questions you can ask Claude about mobile apps: Which short-drama apps make the most money? Which popular apps were just removed from Google Play? Which brand-new games are already in the top charts? Which AI apps have the most users right now?</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0c1f17"/>
@@ -11,25 +11,27 @@
   <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="64" y="164" font-size="54" font-weight="700" fill="#ffffff">App Intelligence</text>
     <text x="64" y="232" font-size="54" font-weight="700" fill="#5fd6a8">for Claude</text>
-    <text x="64" y="292" font-size="24" fill="#cfe5db">See what any mobile app is made of,</text>
-    <text x="64" y="324" font-size="24" fill="#cfe5db">who uses it and what changed.</text>
+    <text x="64" y="292" font-size="24" fill="#cfe5db">Ask what is really going on</text>
+    <text x="64" y="324" font-size="24" fill="#cfe5db">in the app stores.</text>
     <text x="64" y="396" font-size="19" fill="#8fb5a4">Google Play + App Store · MCP server</text>
+    <text x="64" y="422" font-size="15" fill="#8fb5a4">Money and user figures are estimates.</text>
   </g>
   <rect x="560" y="64" width="584" height="352" rx="16" fill="#07130e" stroke="#2b5a45"/>
   <circle cx="590" cy="94" r="6" fill="#3b6b56"/>
   <circle cx="612" cy="94" r="6" fill="#3b6b56"/>
   <circle cx="634" cy="94" r="6" fill="#3b6b56"/>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="18">
-    <text x="590" y="150" fill="#ffffff">&gt; Which SDKs does my competitor</text>
-    <text x="590" y="178" fill="#ffffff">  use, and where are its users?</text>
-    <text x="590" y="228" fill="#5fd6a8">● search_apps</text>
-    <text x="830" y="228" fill="#8fb5a4">find the app</text>
-    <text x="590" y="262" fill="#5fd6a8">● get_app</text>
-    <text x="830" y="262" fill="#8fb5a4">SDKs and ratings</text>
-    <text x="590" y="296" fill="#5fd6a8">● get_app_audience</text>
-    <text x="830" y="296" fill="#8fb5a4">users by country</text>
-    <text x="590" y="330" fill="#5fd6a8">● follow_in_radar</text>
-    <text x="830" y="330" fill="#8fb5a4">watch what changes</text>
-    <text x="590" y="380" fill="#cfe5db">One answer, in plain language.</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" fill="#ffffff">
+    <text x="590" y="146" fill="#5fd6a8">&gt;</text>
+    <text x="616" y="146">Which short-drama apps make</text>
+    <text x="616" y="172">the most money?</text>
+    <text x="590" y="216" fill="#5fd6a8">&gt;</text>
+    <text x="616" y="216">Which popular apps were just</text>
+    <text x="616" y="242">removed from Google Play?</text>
+    <text x="590" y="286" fill="#5fd6a8">&gt;</text>
+    <text x="616" y="286">Which brand-new games are already</text>
+    <text x="616" y="312">in the top charts?</text>
+    <text x="590" y="356" fill="#5fd6a8">&gt;</text>
+    <text x="616" y="356">Which AI apps have the most users</text>
+    <text x="616" y="382">right now?</text>
   </g>
 </svg>
