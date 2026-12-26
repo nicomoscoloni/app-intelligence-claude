@@ -19,7 +19,7 @@ describe.skipIf(process.platform === "win32")("sign-in offer of the plugin", () 
     writeFileSync(claude, `#!/bin/sh\necho "  Status: ${status}"\nexit ${exitCode}\n`, { mode: 0o755 });
     return execFileSync("sh", [script], {
       encoding: "utf8",
-      env: { ...process.env, CLAUDE_CODE_EXECPATH: claude, CLAUDE_PLUGIN_DATA: join(dir, "data") },
+      env: { ...process.env, PATH: `${dir}:/usr/bin:/bin`, CLAUDE_PLUGIN_DATA: join(dir, "data") },
     });
   }
 
@@ -38,5 +38,12 @@ describe.skipIf(process.platform === "win32")("sign-in offer of the plugin", () 
     expect(run("× Failed to connect")).toBe("");
     expect(run("", 1)).toBe("");
     expect(run("! Needs authentication")).not.toBe("");
+  });
+
+  it("still offers it once when `claude` isn't in the PATH", () => {
+    const env = { PATH: "/usr/bin:/bin", CLAUDE_PLUGIN_DATA: join(dir, "data") };
+    const start = () => execFileSync("sh", [script], { encoding: "utf8", env });
+    expect(JSON.parse(start()).systemMessage).toContain("If you haven't signed in to MobSI yet");
+    expect(start()).toBe("");
   });
 });
