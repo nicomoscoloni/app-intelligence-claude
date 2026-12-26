@@ -1,37 +1,132 @@
 <p align="center">
-  <img src="assets/logo.svg" width="72" alt="App Spy for Claude">
+  <img src="assets/banner.svg" width="100%" alt="App Spy for Claude: ask which SDKs a mobile app uses, who its users are and what changed, on Google Play and the App Store">
 </p>
 
 <h1 align="center">App Spy for Claude</h1>
 
-**App Spy for Claude is a mobile app intelligence MCP server for Claude Code, claude.ai, Cursor and other MCP clients.** Use it for competitor analysis, SDK detection, ASO and app market research: ask which SDKs any Android or iOS app uses, who its users are, how many downloads it gets and how it ranks on Google Play and the App Store.
+<p align="center">
+  <b>Spy on any mobile app by asking Claude.</b><br>
+  SDKs, audience, downloads, rankings and changes, on Google Play and the App Store.
+</p>
 
 <p align="center">
-  <a href="https://app.mobsi.store/api-keys">Get an API key</a> ·
+  <a href="https://github.com/nicomoscoloni/app-spy-for-claude/stargazers"><img src="https://img.shields.io/github/stars/nicomoscoloni/app-spy-for-claude?style=flat-square&color=29a678" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29a678?style=flat-square" alt="MIT license"></a>
+  <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-29a678?style=flat-square" alt="MCP server"></a>
+  <img src="https://img.shields.io/badge/stores-Google%20Play%20%2B%20App%20Store-29a678?style=flat-square" alt="Google Play and App Store">
+</p>
+
+<p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="#tools">Tools</a> ·
-  <a href="docs/clients.md">All clients</a> ·
+  <a href="#what-you-can-ask">What you can ask</a> ·
   <a href="#recipes">Recipes</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="examples">Examples</a>
+  <a href="#set-it-up-in-your-client">All clients</a> ·
+  <a href="#all-the-tools">Tools</a> ·
+  <a href="#faq">FAQ</a>
 </p>
 
 ---
 
-The data comes from [MobSI](https://app.mobsi.store), so you need a MobSI account: Claude and ChatGPT sign in with it, and other clients use an API key. This is not an official Anthropic product, and Anthropic doesn't endorse it. Claude is a trademark of Anthropic.
+**App Spy for Claude is an open source MCP server for mobile app intelligence.** It connects Claude Code, claude.ai, ChatGPT, Cursor and other MCP clients to data about Android and iOS apps: the SDKs inside them, their audience, their downloads, their store rankings and the companies behind them. Use it for competitor analysis, SDK detection, ASO, market research and sales prospecting.
 
-Ask things like:
-
-- *"Find finance apps in Brazil with over a million installs that show ads but don't use AppLovin. Who should I write to?"*
-- *"Which apps stopped using our competitor's SDK this month?"*
-- *"Compare these three apps: downloads, audience by country, ad networks and who is behind them."*
-- *"Follow our five competitors. What did they change since last Monday?"*
-
-Your agent picks the tools it needs for each question.
+The data comes from [MobSI](https://app.mobsi.store), so you need a MobSI account. This is not an official Anthropic product.
 
 ## Quick start
 
-There is nothing to install: the server is hosted at `https://mcp.mobsi.store`. Clients that support OAuth sign in with your MobSI account, and you can create it on the way. The others use an API key.
+**Claude Code**, with the server and four ready-made recipes:
+
+```
+/plugin marketplace add nicomoscoloni/app-spy-for-claude
+/plugin install mobsi@mobsi
+```
+
+Then enter `/mcp`, choose mobsi and sign in with your MobSI account. You can create the account on the way.
+
+**Claude on the web, desktop or mobile:** open **Customize → Connectors → Add custom connector** and enter `https://mcp.mobsi.store`.
+
+**ChatGPT, Cursor, VS Code, Codex, Gemini CLI and others:** see [Set it up in your client](#set-it-up-in-your-client).
+
+Now ask something:
+
+> Which SDKs does the Duolingo Android app use, and in which countries are its users?
+
+## Why use it
+
+An app's store page shows its description and its rating. It doesn't show which analytics, ads or payment SDKs are inside, where its users are, or what the team changed last week. Finding out usually means several tools, a few exports and a spreadsheet.
+
+With App Spy you ask in plain language. Claude picks the tools, combines the answers and tells you which numbers are estimates.
+
+| You want to know | Looking it up by hand | With App Spy for Claude |
+| --- | --- | --- |
+| Which SDKs an app uses | Download the package and inspect it | Ask for the app by name |
+| How a competitor is growing | Write down its installs every week | Ask for its history by day and by month |
+| Who dropped a rival SDK | Hard to see from outside | Ask for the apps that removed it |
+| What changed in five apps | Open five store pages and compare | Follow them once and ask what is new |
+
+## What you can ask
+
+These are example questions. Replace the names with the apps, SDKs and countries you care about.
+
+### Analyze a competitor
+
+> Compare these three language apps: installs, growth, audience by country and main SDKs. What does each one have that the others lack?
+
+### Detect the SDKs in an app
+
+> Which analytics, attribution and ad SDKs does this app use? Here is its Google Play link.
+
+### Find customers for your SDK
+
+> Find finance apps in Brazil with over a million installs that show ads but don't use AppLovin. Who should I write to?
+
+### See who is winning a market
+
+> Compare RevenueCat and Adapty on Google Play: how many apps use each one, how many use both, and who gained more apps this year?
+
+### Research an app category
+
+> Which are the biggest meditation apps on the App Store, which companies make them, and in which countries are they strongest?
+
+### Watch for changes
+
+> Follow our five competitors. What did they change since last Monday?
+
+## What you get
+
+| Area | What it covers | Google Play | App Store |
+| --- | --- | :---: | :---: |
+| **App profile** | Listing, ratings, permissions and estimated users | ✅ | ✅ |
+| **SDKs** | The SDKs found inside the app, and which apps use each one | ✅ | ✅ |
+| **SDK trends** | Apps that added or removed an SDK, month by month | ✅ | — |
+| **Audience** | Estimated split by country, gender, age and device | ✅ | ✅ |
+| **Growth** | Store counters over time | Installs | Reviews |
+| **Companies** | Who is behind an app, its other apps and its published contact | ✅ | ✅ |
+| **Radar** | Changes in the apps, companies, SDKs and searches you follow | ✅ | ✅ |
+
+Not every app has every piece of data. When something is missing, it means "no data", not zero.
+
+## Recipes
+
+Recipes are [Agent Skills](https://agentskills.io) that teach your agent to do a whole job with these tools, in the right order and without waste.
+
+| Recipe | Use it to | Try saying |
+| --- | --- | --- |
+| [**app-teardown**](skills/app-teardown/SKILL.md) | Analyze an app next to its competitors | *"Do a teardown of this app"* |
+| [**find-app-leads**](skills/find-app-leads/SKILL.md) | Turn your ideal customer into a list of apps, with a reason to contact each one | *"Find apps that need our SDK"* |
+| [**sdk-market**](skills/sdk-market/SKILL.md) | Measure which SDKs are winning and losing apps | *"Who is gaining share in attribution?"* |
+| [**app-watch**](skills/app-watch/SKILL.md) | Follow competitors and sum up what changed | *"What's new with the apps I follow?"* |
+
+The Claude Code plugin includes them. In other agents that support skills, add them with:
+
+```bash
+npx skills add nicomoscoloni/app-spy-for-claude -g
+```
+
+That command adds the recipes only, so connect the server too.
+
+## Set it up in your client
+
+There is nothing to install: the server is hosted at `https://mcp.mobsi.store`. Clients that support OAuth sign in with your MobSI account. The others use an API key.
 
 ### Sign in with your account
 
@@ -43,7 +138,7 @@ claude mcp add --transport http --scope user mobsi https://mcp.mobsi.store
 claude mcp login mobsi
 ```
 
-Or install the [plugin](#recipes), which also brings the recipes.
+This connects the server only. The [plugin](#quick-start) also brings the recipes.
 
 </details>
 
@@ -135,11 +230,28 @@ See [docs/clients.md](docs/clients.md).
 
 </details>
 
-### Try it
+### Check that it works
 
-Ask your agent: *"Use MobSI to check my plan and balance."* That call is free.
+Ask your agent: *"Use MobSI to check my plan and balance."* That call is free. If it fails, see [If it doesn't connect](docs/clients.md#if-it-doesnt-connect).
 
-## Hosted or local
+## How it works
+
+```mermaid
+flowchart LR
+  A["You ask a question"] --> B["Claude or another MCP client"]
+  B -->|picks the tools| C["MobSI MCP server"]
+  C --> D["Google Play and<br/>App Store data"]
+  D --> C
+  C -->|structured results| B
+  B --> E["One answer"]
+```
+
+1. **You ask** in plain language, in any language your agent speaks.
+2. **Your agent picks the tools**, such as `search_apps` to find an app and `get_app` to read it.
+3. **The server returns structured data**, not a web page to scrape.
+4. **Your agent writes the answer**, and you can keep asking.
+
+## Hosted or local server
 
 The hosted server is the right choice for most people. This repository also has a small local server, for clients that can't connect to a remote one and for when you want to limit what the agent can do:
 
@@ -163,7 +275,9 @@ It needs Node.js 20 or later and passes each call to the hosted server. The firs
 | `--free-only` | `MOBSI_FREE_ONLY=1` | Hides every tool that can spend credits. |
 | `--check` | | Tests your key and prints your plan and balance. Free. |
 
-## Tools
+## All the tools
+
+Your agent chooses among them on its own. You only need this list to know what is possible.
 
 <!-- tools:start (generated by npm run docs) -->
 
@@ -228,28 +342,6 @@ It needs Node.js 20 or later and passes each call to the hosted server. The firs
 
 Some tools are paid: `get_usage` shows your plan, your balance and the current prices. Parameters and details are in [docs/tools.md](docs/tools.md).
 
-## Recipes
-
-Skills that teach an agent to do a whole job with these tools without wasting credits:
-
-| Skill | What it does |
-| --- | --- |
-| [find-app-leads](skills/find-app-leads/SKILL.md) | Turns your ideal customer into a list of apps with a reason to contact each one |
-| [app-teardown](skills/app-teardown/SKILL.md) | Analyzes an app next to its competitors |
-| [sdk-market](skills/sdk-market/SKILL.md) | Measures who is winning and losing apps among SDKs |
-| [app-watch](skills/app-watch/SKILL.md) | Follows apps, companies or searches and sums up what changed |
-
-In Claude Code, install them together with the server:
-
-```
-/plugin marketplace add nicomoscoloni/app-spy-for-claude
-/plugin install mobsi@mobsi
-```
-
-Then enter `/mcp`, choose mobsi and sign in with your MobSI account.
-
-In other agents that support skills, copy the folders you want from [`skills`](skills).
-
 ## Build with it
 
 The [`examples`](examples) folder has short scripts to start from:
@@ -262,32 +354,46 @@ If you don't need an agent, the same data is in a [REST API](https://app.mobsi.s
 
 ## About the data
 
-- Installs, ratings and reviews are what the stores publish. Monthly users, ad revenue and audience are **estimates**.
-- SDKs come from analyzing the app packages, so dates are when a change was detected.
-- The App Store doesn't publish downloads. Its history is the number of reviews.
-- Contacts are the ones developers publish in their store listing. When you write to them, follow the anti-spam and privacy laws that apply to them.
+- **Published by the stores:** installs, ratings and reviews.
+- **Estimated:** monthly users, revenue and audience. Use them to compare apps, not as exact figures.
+- **Detected:** SDKs come from analyzing the app packages, so a date is when the change was detected, not when the app shipped it.
+- **App Store downloads:** Apple doesn't publish them, so the history of an iOS app is its number of reviews.
+- **Market share:** it is measured over the apps MobSI analyzed, not over every app that exists.
+- **Contacts:** they are the ones developers publish in their store listing. When you write to them, follow the anti-spam and privacy laws that apply to them.
 
 ## FAQ
 
-### How do I see which SDKs an app uses?
+### What is App Spy for Claude?
 
-Connect the server and ask Claude *"Which SDKs does this app use?"* with the app's name or store link. `get_app` returns the SDKs found by analyzing the app package. If you need the latest version checked again, `request_sdk_analysis` does it on demand.
+It is an open source MCP server and a set of skills that let Claude and other AI agents look up data about mobile apps: SDKs, audience, downloads, rankings, companies and changes, on Google Play and the App Store.
+
+### How do I find out which SDKs an app uses?
+
+Connect the server and ask *"Which SDKs does this app use?"* with the app's name or store link. The answer comes from analyzing the app package. If you need the latest version checked, ask for a new analysis: it usually takes a few minutes.
 
 ### How do I analyze a competitor's app with Claude?
 
-Name the apps and ask for a comparison of their SDKs, audience, ratings and downloads. The [app-teardown](skills/app-teardown/SKILL.md) recipe does the whole job, and Radar tells you what changed later.
+Name the apps and ask Claude to compare their SDKs, audience, ratings and growth. The [app-teardown](skills/app-teardown/SKILL.md) recipe does the whole job and ends with a comparison table.
 
 ### Can I see how many downloads an app has?
 
-On Google Play, yes: installs over time, by day and by month. The App Store doesn't publish downloads, so for iOS apps you get the number of reviews over time instead.
+On Google Play, yes: the install counter over time, by day and by month. The App Store doesn't publish downloads, so for iOS apps you get the number of reviews over time.
 
 ### Can I use it for ASO and keyword research?
 
-Yes. `list_keywords` shows the keywords tracked in a country, and `search_apps` finds apps by their rank.
+Yes, for part of it. You can compare store listings and ratings, see store chart rankings and follow the changes in your competitors' listings. Keyword ranks depend on the country and may still be empty: ask your agent to run `list_keywords`, which is free, to see what is covered.
 
-### Does it work with Cursor, ChatGPT and other MCP clients?
+### How do I find apps that use a certain SDK?
 
-Yes. It works with any client that supports remote MCP servers, and there is a local server for the ones that don't. See [all clients](docs/clients.md).
+Ask for them with any other condition you need, such as *"Android games with over a million installs that use Unity Ads"*. You can also ask for the apps that don't use an SDK, or that recently removed it on Google Play.
+
+### Can I monitor competitor apps automatically?
+
+You can follow apps, companies, SDKs and searches with Radar, which records their changes. Ask *"What changed since last Monday?"* whenever you want the summary. Changes count from the moment you follow something.
+
+### Does it work with ChatGPT, Cursor and other AI agents?
+
+Yes. It works with any client that supports remote MCP servers, and there is a [local server](#hosted-or-local-server) for the ones that don't.
 
 ### Do I need an API key?
 
@@ -299,7 +405,7 @@ The code is open source under the MIT license, and some tools are free with an a
 
 ### Is this an official Claude or Anthropic product?
 
-No. It is an independent MCP server that works with Claude.
+No. It is an independent project that works with Claude, and Anthropic doesn't endorse it. Claude is a trademark of Anthropic.
 
 ## Security
 
@@ -308,6 +414,10 @@ Your key goes only to `mcp.mobsi.store`, over HTTPS. The local server has no tel
 ## Contributing
 
 Ideas, bug reports and new recipes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Support the project
+
+If App Spy saves you an afternoon of research, [give it a star](https://github.com/nicomoscoloni/app-spy-for-claude) so other people can find it. You can also [open an issue](https://github.com/nicomoscoloni/app-spy-for-claude/issues) with a question it should answer.
 
 ## License
 
