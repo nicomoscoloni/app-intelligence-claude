@@ -14,9 +14,10 @@ MobSI's money estimate counts **ads only**. Many apps, short dramas included, li
 3. **Look for the niche in the top grossing chart** of its category, with sort `ranking_asc`:
 
    ```json search_apps
-   {"store": "playstore", "query": {"v": 1, "text": "drama", "filters": [{"op": "ranking", "country": "US", "chart": "top_grossing", "category": "ENTERTAINMENT", "top": 200}]}, "sort": "ranking_asc"}
+   {"store": "playstore", "query": {"v": 1, "text": "drama", "filters": [{"op": "ranking", "country": "US", "chart": "top_grossing", "category": "ENTERTAINMENT", "top": 100}, {"op": "published", "value": true}]}, "sort": "ranking_asc"}
    ```
 
+   A page holds 30 apps. If `total` is higher, the list is cut: follow `nextCursor` only if the user agrees to pay for another page.
 4. **Look for it in the whole store**, sorted by the estimate:
 
    ```json search_apps
@@ -30,8 +31,8 @@ MobSI's money estimate counts **ads only**. Many apps, short dramas included, li
 ## The post
 
 - A headline with the most surprising true fact.
-- Five to ten rows: position, app, company and country, top grossing position, estimated monthly money from ads, estimated monthly users.
+- Five to ten rows: position, app, company and its country if known, top grossing position, estimated monthly money from ads, estimated monthly users.
 - One line on what the winners have in common, only if the data shows it.
-- A last line: `Source: MobSI, <date>. Money from ads and users are estimates. Purchases and subscriptions are not included.`
+- A last line: `Source: MobSI, <date>. Money from ads and users are worldwide estimates. Purchases and subscriptions are not included.`
 
 A missing value is "no data", never zero. Don't call an app the top earner on the estimate alone: say "top by estimated money from ads".
