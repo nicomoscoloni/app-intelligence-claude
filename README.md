@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="App Spy for Claude: ask which SDKs a mobile app uses, who its users are and what changed, on Google Play and the App Store">
+  <img src="assets/banner.svg" width="100%" alt="App Intelligence for Claude: ask which SDKs a mobile app uses, who its users are and what changed, on Google Play and the App Store">
 </p>
 
-<h1 align="center">App Spy for Claude</h1>
+<h1 align="center">App Intelligence for Claude</h1>
 
 <p align="center">
-  <b>Spy on any mobile app by asking Claude.</b><br>
+  <b>Research any mobile app by asking Claude.</b><br>
   SDKs, audience, downloads, rankings and changes, on Google Play and the App Store.
 </p>
 
 <p align="center">
-  <a href="https://github.com/nicomoscoloni/app-spy-for-claude/stargazers"><img src="https://img.shields.io/github/stars/nicomoscoloni/app-spy-for-claude?style=flat-square&color=29a678" alt="GitHub stars"></a>
+  <a href="https://github.com/nicomoscoloni/app-intelligence-claude/stargazers"><img src="https://img.shields.io/github/stars/nicomoscoloni/app-intelligence-claude?style=flat-square&color=29a678" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29a678?style=flat-square" alt="MIT license"></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-29a678?style=flat-square" alt="MCP server"></a>
   <img src="https://img.shields.io/badge/stores-Google%20Play%20%2B%20App%20Store-29a678?style=flat-square" alt="Google Play and App Store">
@@ -27,7 +27,7 @@
 
 ---
 
-**App Spy for Claude is an open source MCP server for mobile app intelligence.** It connects Claude Code, claude.ai, ChatGPT, Cursor and other MCP clients to data about Android and iOS apps: the SDKs inside them, their audience, their downloads, their store rankings and the companies behind them. Use it for competitor analysis, SDK detection, ASO, market research and sales prospecting.
+**App Intelligence for Claude is an open source MCP server for mobile app intelligence.** It connects Claude Code, claude.ai, ChatGPT, Cursor and other MCP clients to data about Android and iOS apps: the SDKs inside them, their audience, their downloads, their store rankings and the companies behind them. Use it for competitor analysis, SDK detection, ASO, market research and sales prospecting.
 
 The data comes from [MobSI](https://app.mobsi.store), so you need a MobSI account. This is not an official Anthropic product.
 
@@ -36,7 +36,7 @@ The data comes from [MobSI](https://app.mobsi.store), so you need a MobSI accoun
 **Claude Code**, with the server and four ready-made recipes:
 
 ```
-/plugin marketplace add nicomoscoloni/app-spy-for-claude
+/plugin marketplace add nicomoscoloni/app-intelligence-claude
 /plugin install mobsi@mobsi
 ```
 
@@ -54,9 +54,9 @@ Now ask something:
 
 An app's store page shows its description and its rating. It doesn't show which analytics, ads or payment SDKs are inside, where its users are, or what the team changed last week. Finding out usually means several tools, a few exports and a spreadsheet.
 
-With App Spy you ask in plain language. Claude picks the tools, combines the answers and tells you which numbers are estimates.
+With App Intelligence you ask in plain language. Claude picks the tools, combines the answers and tells you which numbers are estimates.
 
-| You want to know | Looking it up by hand | With App Spy for Claude |
+| You want to know | Looking it up by hand | With App Intelligence for Claude |
 | --- | --- | --- |
 | Which SDKs an app uses | Download the package and inspect it | Ask for the app by name |
 | How a competitor is growing | Write down its installs every week | Ask for its history by day and by month |
@@ -119,7 +119,7 @@ Recipes are [Agent Skills](https://agentskills.io) that teach your agent to do a
 The Claude Code plugin includes them. In other agents that support skills, add them with:
 
 ```bash
-npx skills add nicomoscoloni/app-spy-for-claude -g
+npx skills add nicomoscoloni/app-intelligence-claude -g
 ```
 
 That command adds the recipes only, so connect the server too.
@@ -267,7 +267,7 @@ The hosted server is the right choice for most people. This repository also has 
 }
 ```
 
-It needs Node.js 20 or later and passes each call to the hosted server. The first version isn't on npm yet: until then, clone this repository, run `npm ci && npm run build` and use `"command": "node"` with `"args": ["/path/to/app-spy-for-claude/dist/cli.js"]`.
+It needs Node.js 20 or later and passes each call to the hosted server. The first version isn't on npm yet: until then, clone this repository, run `npm ci && npm run build` and use `"command": "node"` with `"args": ["/path/to/app-intelligence-claude/dist/cli.js"]`.
 
 | Option | Variable | What it does |
 | --- | --- | --- |
@@ -363,7 +363,7 @@ If you don't need an agent, the same data is in a [REST API](https://app.mobsi.s
 
 ## FAQ
 
-### What is App Spy for Claude?
+### What is App Intelligence for Claude?
 
 It is an open source MCP server and a set of skills that let Claude and other AI agents look up data about mobile apps: SDKs, audience, downloads, rankings, companies and changes, on Google Play and the App Store.
 
@@ -417,7 +417,7 @@ Ideas, bug reports and new recipes are welcome: see [CONTRIBUTING.md](CONTRIBUTI
 
 ## Support the project
 
-If App Spy saves you an afternoon of research, [give it a star](https://github.com/nicomoscoloni/app-spy-for-claude) so other people can find it. You can also [open an issue](https://github.com/nicomoscoloni/app-spy-for-claude/issues) with a question it should answer.
+If this project saves you an afternoon of research, [give it a star](https://github.com/nicomoscoloni/app-intelligence-claude) so other people can find it. You can also [open an issue](https://github.com/nicomoscoloni/app-intelligence-claude/issues) with a question it should answer.
 
 ## License
 

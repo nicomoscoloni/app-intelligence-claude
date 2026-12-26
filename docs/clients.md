@@ -48,7 +48,7 @@ claude mcp add --transport http --scope user mobsi https://mcp.mobsi.store --hea
 Or install the plugin, which brings the server and the [recipes](../README.md#recipes):
 
 ```
-/plugin marketplace add nicomoscoloni/app-spy-for-claude
+/plugin marketplace add nicomoscoloni/app-intelligence-claude
 /plugin install mobsi@mobsi
 ```
 
