@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Four recipes that end in a post ready to share: `top-earners`, `removed-apps`, `breakout-hits` and `app-battle`.
+
 ## 1.1.0
 
 - The Claude Code plugin offers the MobSI sign-in in the first session after installing it.

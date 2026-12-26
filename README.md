@@ -36,7 +36,7 @@ This is not an official Anthropic product.
 
 ## Quick start
 
-**Claude Code**, with the server and four ready-made recipes:
+**Claude Code**, with the server and eight ready-made recipes:
 
 ```
 /plugin marketplace add nicomoscoloni/app-intelligence-claude
@@ -119,7 +119,18 @@ Recipes are [Agent Skills](https://agentskills.io) that teach your agent to do a
 | [**sdk-market**](skills/sdk-market/SKILL.md) | Measure which SDKs are winning and losing apps | *"Who is gaining share in attribution?"* |
 | [**app-watch**](skills/app-watch/SKILL.md) | Follow competitors and sum up what changed | *"What's new with the apps I follow?"* |
 
-The Claude Code plugin includes them. In other agents that support skills, add them with:
+### Made to share
+
+These end in a post you can publish, with the source and the limits of the data in the last line.
+
+| Recipe | Use it to | Try saying |
+| --- | --- | --- |
+| [**top-earners**](skills/top-earners/SKILL.md) | Rank the apps that make the most money in a niche | *"Which short-drama apps make the most money?"* |
+| [**removed-apps**](skills/removed-apps/SKILL.md) | Find the big apps that just left the store | *"Which popular apps were just removed from Google Play?"* |
+| [**breakout-hits**](skills/breakout-hits/SKILL.md) | Find new apps and games that are already in the top charts | *"Which brand-new games are already in the top charts?"* |
+| [**app-battle**](skills/app-battle/SKILL.md) | Put two rivals head to head, with a scorecard | *"Duolingo vs Babbel: who wins?"* |
+
+The Claude Code plugin includes all eight. In other agents that support skills, add them with:
 
 ```bash
 npx skills add nicomoscoloni/app-intelligence-claude -g
