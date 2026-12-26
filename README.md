@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="assets/logo.svg" width="72" alt="MobSI">
+  <img src="assets/logo.svg" width="72" alt="App Spy for Claude">
 </p>
 
-<h1 align="center">MobSI MCP server</h1>
+<h1 align="center">App Spy for Claude</h1>
 
-<p align="center">
-  Google Play and App Store data for your AI agent.<br>
-  Search apps and companies, see the SDKs inside them, reach their developers and watch what changes.
-</p>
+**App Spy for Claude is a mobile app intelligence MCP server for Claude Code, claude.ai, Cursor and other MCP clients.** Use it for competitor analysis, SDK detection, ASO and app market research: ask which SDKs any Android or iOS app uses, who its users are, how many downloads it gets and how it ranks on Google Play and the App Store.
 
 <p align="center">
   <a href="https://app.mobsi.store/api-keys">Get an API key</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#tools">Tools and prices</a> ·
+  <a href="#tools">Tools</a> ·
   <a href="docs/clients.md">All clients</a> ·
   <a href="#recipes">Recipes</a> ·
+  <a href="#faq">FAQ</a> ·
   <a href="examples">Examples</a>
 </p>
 
 ---
+
+The data comes from [MobSI](https://app.mobsi.store), so you need a MobSI account: Claude and ChatGPT sign in with it, and other clients use an API key. This is not an official Anthropic product, and Anthropic doesn't endorse it. Claude is a trademark of Anthropic.
 
 Ask things like:
 
@@ -27,7 +27,7 @@ Ask things like:
 - *"Compare these three apps: downloads, audience by country, ad networks and who is behind them."*
 - *"Follow our five competitors. What did they change since last Monday?"*
 
-Your agent picks the tools, and every tool says what it costs before it runs.
+Your agent picks the tools it needs for each question.
 
 ## Quick start
 
@@ -155,7 +155,7 @@ The hosted server is the right choice for most people. This repository also has 
 }
 ```
 
-It needs Node.js 20 or later and passes each call to the hosted server. The first version isn't on npm yet: until then, clone this repository, run `npm ci && npm run build` and use `"command": "node"` with `"args": ["/path/to/mobsi-mcp/dist/cli.js"]`.
+It needs Node.js 20 or later and passes each call to the hosted server. The first version isn't on npm yet: until then, clone this repository, run `npm ci && npm run build` and use `"command": "node"` with `"args": ["/path/to/app-spy-for-claude/dist/cli.js"]`.
 
 | Option | Variable | What it does |
 | --- | --- | --- |
@@ -169,75 +169,64 @@ It needs Node.js 20 or later and passes each call to the hosted server. The firs
 
 **Apps**
 
-| Tool | What it does | Price |
-| --- | --- | --- |
-| [`search_apps`](docs/tools.md#search_apps) | Find apps by text, category, country, size, revenue, rating, SDKs, permissions, rankings and more | $0.003 + $0.0009 per app |
-| [`get_app`](docs/tools.md#get_app) | Everything about one app: listing, ratings, estimated users and revenue, SDKs, ad networks | $0.005 per call |
-| [`get_app_audience`](docs/tools.md#get_app_audience) | Who uses an app: country, gender, age and device, with ad impressions and CPM | $0.015 per call |
-| [`get_app_videos`](docs/tools.md#get_app_videos) | The YouTube videos that promote an app, by views | $0.0009 per video |
-| [`request_sdk_analysis`](docs/tools.md#request_sdk_analysis) | Analyze the latest version of an app again, on demand | $0.05 per call |
-| [`get_sdk_analysis_status`](docs/tools.md#get_sdk_analysis_status) | How that analysis is going | Free |
-| [`get_app_downloads`](docs/tools.md#get_app_downloads) | Installs (or App Store reviews) over time, by day and by month | $0.008 per call |
-| [`list_keywords`](docs/tools.md#list_keywords) | Keywords tracked in a country, to search apps by their rank | Free |
+| Tool | What it does |
+| --- | --- |
+| [`search_apps`](docs/tools.md#search_apps) | Find apps by text, category, country, size, revenue, rating, SDKs, permissions, rankings and more |
+| [`get_app`](docs/tools.md#get_app) | Everything about one app: listing, ratings, estimated users and revenue, SDKs, ad networks |
+| [`get_app_audience`](docs/tools.md#get_app_audience) | Who uses an app: country, gender, age and device, with ad impressions and CPM |
+| [`get_app_videos`](docs/tools.md#get_app_videos) | The YouTube videos that promote an app, by views |
+| [`request_sdk_analysis`](docs/tools.md#request_sdk_analysis) | Analyze the latest version of an app again, on demand |
+| [`get_sdk_analysis_status`](docs/tools.md#get_sdk_analysis_status) | How that analysis is going |
+| [`get_app_downloads`](docs/tools.md#get_app_downloads) | Installs (or App Store reviews) over time, by day and by month |
+| [`list_keywords`](docs/tools.md#list_keywords) | Keywords tracked in a country, to search apps by their rank |
 
 **Companies and contacts**
 
-| Tool | What it does | Price |
-| --- | --- | --- |
-| [`search_companies`](docs/tools.md#search_companies) | Find app companies by name, country, size and number of apps | $0.003 + $0.0009 per company |
-| [`get_company`](docs/tools.md#get_company) | One company: its totals, its profile and what its apps add up to | $0.005 per call |
-| [`get_developer_contact`](docs/tools.md#get_developer_contact) | The email, phones, website and address a developer publishes | $0.005 per call |
+| Tool | What it does |
+| --- | --- |
+| [`search_companies`](docs/tools.md#search_companies) | Find app companies by name, country, size and number of apps |
+| [`get_company`](docs/tools.md#get_company) | One company: its totals, its profile and what its apps add up to |
+| [`get_developer_contact`](docs/tools.md#get_developer_contact) | The email, phones, website and address a developer publishes |
 
 **SDKs**
 
-| Tool | What it does | Price |
-| --- | --- | --- |
-| [`get_sdk_adoption`](docs/tools.md#get_sdk_adoption) | Apps that added and removed an SDK, month by month | $0.008 per call |
-| [`list_sdk_changes`](docs/tools.md#list_sdk_changes) | Which apps just added or dropped an SDK | $0.003 + $0.0009 per app |
-| [`compare_sdks`](docs/tools.md#compare_sdks) | Two to four SDKs side by side: apps, overlap and trend | $0.03 per call |
-| [`list_sdks`](docs/tools.md#list_sdks) | SDKs by category, with how many apps use each one | $0.005 per call |
-| [`get_sdk`](docs/tools.md#get_sdk) | One SDK: what it is and how many apps use it now | $0.005 per call |
+| Tool | What it does |
+| --- | --- |
+| [`get_sdk_adoption`](docs/tools.md#get_sdk_adoption) | Apps that added and removed an SDK, month by month |
+| [`list_sdk_changes`](docs/tools.md#list_sdk_changes) | Which apps just added or dropped an SDK |
+| [`compare_sdks`](docs/tools.md#compare_sdks) | Two to four SDKs side by side: apps, overlap and trend |
+| [`list_sdks`](docs/tools.md#list_sdks) | SDKs by category, with how many apps use each one |
+| [`get_sdk`](docs/tools.md#get_sdk) | One SDK: what it is and how many apps use it now |
 
 **Radar: watch what changes**
 
-| Tool | What it does | Price |
-| --- | --- | --- |
-| [`follow_in_radar`](docs/tools.md#follow_in_radar) | Follow an app, a company or an SDK | Free |
-| [`follow_search_in_radar`](docs/tools.md#follow_search_in_radar) | Follow a search: know when an app starts or stops matching it | Free |
-| [`list_radar_searches`](docs/tools.md#list_radar_searches) | The searches you follow | Free |
-| [`unfollow_in_radar`](docs/tools.md#unfollow_in_radar) | Stop following something | Free |
-| [`list_radar_follows`](docs/tools.md#list_radar_follows) | What you follow | Free |
-| [`get_radar_summary`](docs/tools.md#get_radar_summary) | How many changes there are, by kind | Free |
-| [`list_radar_changes`](docs/tools.md#list_radar_changes) | The changes themselves: before, after and when | $0.001 per change |
+| Tool | What it does |
+| --- | --- |
+| [`follow_in_radar`](docs/tools.md#follow_in_radar) | Follow an app, a company or an SDK |
+| [`follow_search_in_radar`](docs/tools.md#follow_search_in_radar) | Follow a search: know when an app starts or stops matching it |
+| [`list_radar_searches`](docs/tools.md#list_radar_searches) | The searches you follow |
+| [`unfollow_in_radar`](docs/tools.md#unfollow_in_radar) | Stop following something |
+| [`list_radar_follows`](docs/tools.md#list_radar_follows) | What you follow |
+| [`get_radar_summary`](docs/tools.md#get_radar_summary) | How many changes there are, by kind |
+| [`list_radar_changes`](docs/tools.md#list_radar_changes) | The changes themselves: before, after and when |
 
 **Your account**
 
-| Tool | What it does | Price |
-| --- | --- | --- |
-| [`list_charged_requests`](docs/tools.md#list_charged_requests) | Every charged call: when, by which key and how much | Free |
+| Tool | What it does |
+| --- | --- |
+| [`list_charged_requests`](docs/tools.md#list_charged_requests) | Every charged call: when, by which key and how much |
 
 **Helpers, always on**
 
-| Tool | What it does | Price |
-| --- | --- | --- |
-| [`list_filter_options`](docs/tools.md#list_filter_options) | The filters each search accepts, with their values | Free |
-| [`search_sdks_catalog`](docs/tools.md#search_sdks_catalog) | SDK ids by name, to use in filters | Free |
-| [`get_usage`](docs/tools.md#get_usage) | Your plan, balance, spending caps and current prices | Free |
+| Tool | What it does |
+| --- | --- |
+| [`list_filter_options`](docs/tools.md#list_filter_options) | The filters each search accepts, with their values |
+| [`search_sdks_catalog`](docs/tools.md#search_sdks_catalog) | SDK ids by name, to use in filters |
+| [`get_usage`](docs/tools.md#get_usage) | Your plan, balance, spending caps and current prices |
 
 <!-- tools:end -->
 
-These were the prices when this version was published. `get_usage` returns the current ones. Parameters and details are in [docs/tools.md](docs/tools.md).
-
-## What it costs
-
-Free tools only need an account. Paid ones need the **API & MCP plan**, $5 a month, which includes $0.50 of credits every day; beyond that, calls use your prepaid balance. Contacts and new SDK analyses always use the balance.
-
-You stay in control of the spending:
-
-- Every description has its price, so the agent can tell you what a task costs before starting.
-- Failed calls are never charged, and data you already paid for costs 10% if it hasn't changed.
-- Once you unlock a developer's contact, it is free for your account.
-- You can set a monthly cap for each API key, each connected app and the whole account.
+Some tools are paid: `get_usage` shows your plan, your balance and the current prices. Parameters and details are in [docs/tools.md](docs/tools.md).
 
 ## Recipes
 
@@ -253,7 +242,7 @@ Skills that teach an agent to do a whole job with these tools without wasting cr
 In Claude Code, install them together with the server:
 
 ```
-/plugin marketplace add netsocks/mobsi-mcp
+/plugin marketplace add nicomoscoloni/app-spy-for-claude
 /plugin install mobsi@mobsi
 ```
 
@@ -277,6 +266,40 @@ If you don't need an agent, the same data is in a [REST API](https://app.mobsi.s
 - SDKs come from analyzing the app packages, so dates are when a change was detected.
 - The App Store doesn't publish downloads. Its history is the number of reviews.
 - Contacts are the ones developers publish in their store listing. When you write to them, follow the anti-spam and privacy laws that apply to them.
+
+## FAQ
+
+### How do I see which SDKs an app uses?
+
+Connect the server and ask Claude *"Which SDKs does this app use?"* with the app's name or store link. `get_app` returns the SDKs found by analyzing the app package. If you need the latest version checked again, `request_sdk_analysis` does it on demand.
+
+### How do I analyze a competitor's app with Claude?
+
+Name the apps and ask for a comparison of their SDKs, audience, ratings and downloads. The [app-teardown](skills/app-teardown/SKILL.md) recipe does the whole job, and Radar tells you what changed later.
+
+### Can I see how many downloads an app has?
+
+On Google Play, yes: installs over time, by day and by month. The App Store doesn't publish downloads, so for iOS apps you get the number of reviews over time instead.
+
+### Can I use it for ASO and keyword research?
+
+Yes. `list_keywords` shows the keywords tracked in a country, and `search_apps` finds apps by their rank.
+
+### Does it work with Cursor, ChatGPT and other MCP clients?
+
+Yes. It works with any client that supports remote MCP servers, and there is a local server for the ones that don't. See [all clients](docs/clients.md).
+
+### Do I need an API key?
+
+Not in Claude or ChatGPT, where you sign in with your MobSI account. Cursor, VS Code, Codex and scripts use a [MobSI API key](https://app.mobsi.store/api-keys).
+
+### Is it free?
+
+The code is open source under the MIT license, and some tools are free with an account. The others need a paid MobSI plan. To load only the free ones in the local server, use `--free-only`.
+
+### Is this an official Claude or Anthropic product?
+
+No. It is an independent MCP server that works with Claude.
 
 ## Security
 
