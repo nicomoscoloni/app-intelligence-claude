@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- The Claude Code plugin offers the MobSI sign-in in the first session after installing it.
+
 ## 1.0.0
 
 First version.

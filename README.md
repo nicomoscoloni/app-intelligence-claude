@@ -40,9 +40,9 @@ The data comes from [MobSI](https://app.mobsi.store), so you need a MobSI accoun
 /plugin install mobsi@mobsi
 ```
 
-Then enter `/mcp`, choose mobsi and sign in with your MobSI account. You can create the account on the way.
+Start a new session and Claude tells you how to sign in: enter `/mcp`, choose mobsi and use your MobSI account. You can create the account on the way.
 
-**Claude on the web, desktop or mobile:** open **Customize → Connectors → Add custom connector** and enter `https://mcp.mobsi.store`.
+**Claude on the web, desktop or mobile:** open **Customize → Connectors → Add custom connector** and enter `https://mcp.mobsi.store`. If it asks for the authentication, choose **Sign in now**, then select **Connect** and sign in to MobSI.
 
 **ChatGPT, Cursor, VS Code, Codex, Gemini CLI and others:** see [Set it up in your client](#set-it-up-in-your-client).
 

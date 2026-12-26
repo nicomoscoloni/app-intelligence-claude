@@ -1,0 +1,17 @@
+{
+  "description": "Offers the MobSI sign-in once, in the first session after installing the plugin.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/offer-login.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
