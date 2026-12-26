@@ -20,6 +20,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-you-can-ask">What you can ask</a> ·
   <a href="#recipes">Recipes</a> ·
+  <a href="#an-alternative-to-similarweb-sensor-tower-and-appmagic">Compare</a> ·
   <a href="#set-it-up-in-your-client">All clients</a> ·
   <a href="#all-the-tools">Tools</a> ·
   <a href="#faq">FAQ</a>
@@ -29,7 +30,9 @@
 
 **App Intelligence for Claude is an open source MCP server for mobile app intelligence.** It connects Claude Code, claude.ai, ChatGPT, Cursor and other MCP clients to data about Android and iOS apps: the SDKs inside them, their audience, their downloads, their store rankings and the companies behind them. Use it for competitor analysis, SDK detection, ASO, market research and sales prospecting.
 
-The data comes from [MobSI](https://app.mobsi.store), so you need a MobSI account. This is not an official Anthropic product.
+**Looking for an alternative to Similarweb, Sensor Tower or AppMagic for mobile app research?** The plugin is open source and free to install. The data comes from [MobSI](https://app.mobsi.store), with free and paid tools, so you need a MobSI account. See [how it compares](#an-alternative-to-similarweb-sensor-tower-and-appmagic).
+
+This is not an official Anthropic product.
 
 ## Quick start
 
@@ -134,6 +137,26 @@ npx skills add nicomoscoloni/app-intelligence-claude -g
 ```
 
 That command adds the recipes only, so connect the server too.
+
+## An alternative to Similarweb, Sensor Tower and AppMagic
+
+App Intelligence for Claude starts from a question in your chat instead of a dashboard. It covers mobile apps only, and it doesn't replace everything these platforms do:
+
+| Tool | What it is known for | Choose it when | Choose App Intelligence for Claude when |
+| --- | --- | --- | --- |
+| [**Similarweb**](https://www.similarweb.com) | Website traffic, plus app intelligence that includes the former 42matters | You need web traffic, or web and app data together | You only research apps and want to ask in plain language |
+| [**Sensor Tower**](https://sensortower.com) | Download and revenue estimates and ad creatives. It acquired data.ai in 2024 | You need revenue estimates that include purchases, or the ads a company runs | You want to ask about SDKs, audience and changes without leaving Claude |
+| [**AppMagic**](https://appmagic.rocks) | Download and revenue estimates for mobile apps and games, and for Steam. Part of Sensor Tower since 2026 | You need revenue estimates, or you also follow PC games | You want SDKs, audience and changes in one chat |
+| [**AppTweak**](https://www.apptweak.com) | ASO: keyword research and rankings | Keywords are your main job | You care more about what is inside an app and who makes it |
+| [**Appfigures**](https://appfigures.com) | Analytics for your own apps, plus market research | You want to track your own sales and reviews | You research apps that aren't yours |
+
+Several of these also connect to AI assistants through their own MCP servers, usually for their customers.
+
+**What is free and what isn't:** the code is open source under the [MIT license](LICENSE) and free to install and change. The data is a hosted service from MobSI: some tools are free with an account and the others need a paid plan.
+
+**What it doesn't have:** website traffic, revenue from purchases and subscriptions, and ad creatives.
+
+Compared in December 2026 with what each company publishes. Products change, so check their sites, and [tell us](https://github.com/nicomoscoloni/app-intelligence-claude/issues) if something is out of date. All names belong to their owners, and none of these companies is related to this project.
 
 ## Set it up in your client
 
@@ -414,6 +437,10 @@ Not in Claude or ChatGPT, where you sign in with your MobSI account. Cursor, VS 
 ### Is it free?
 
 The code is open source under the MIT license, and some tools are free with an account. The others need a paid MobSI plan. To load only the free ones in the local server, use `--free-only`.
+
+### Is there an open source alternative to Similarweb or Sensor Tower for app research?
+
+App Intelligence for Claude is an open source plugin that covers part of what they do for mobile apps: SDKs, estimated audience, installs, chart rankings, companies and changes. The data comes from MobSI, which has free and paid tools. It doesn't cover website traffic or revenue from purchases. See [how it compares](#an-alternative-to-similarweb-sensor-tower-and-appmagic).
 
 ### Is this an official Claude or Anthropic product?
 
