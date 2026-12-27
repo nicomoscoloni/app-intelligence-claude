@@ -28,7 +28,7 @@
 
 ---
 
-**App Intelligence for Claude is an open source MCP server for mobile app intelligence.** It connects Claude Code, claude.ai, ChatGPT, Cursor and other MCP clients to data about Android and iOS apps: the SDKs inside them, their audience, their downloads, their store rankings and the companies behind them. Use it for competitor analysis, SDK detection, ASO, market research and sales prospecting.
+**App Intelligence for Claude is an open source MCP server for mobile app intelligence.** It connects Claude Code to data about Android and iOS apps: the SDKs inside them, their audience, their downloads, their store rankings and the companies behind them. Use it for competitor analysis, SDK detection, ASO, market research and sales prospecting.
 
 **Looking for an alternative to Similarweb, Sensor Tower or AppMagic for mobile app research?** The plugin is open source and free to install. The data comes from [MobSI](https://app.mobsi.store), with free and paid tools, so you need a MobSI account. See [how it compares](#an-alternative-to-similarweb-sensor-tower-and-appmagic).
 
