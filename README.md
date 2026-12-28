@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/app-intelligence-banner.svg" width="100%" alt="App Intelligence for Claude: ask which short-drama apps make the most money, which popular apps were just removed from Google Play, which brand-new games are in the top charts and which AI apps have the most users">
+  <img src="assets/app-intelligence-header.gif" width="100%" alt="App Intelligence for Claude. See inside any app, just ask Claude: which apps were removed last week, which drama apps make the most money and which SDK is best for my app">
 </p>
 
 <h1 align="center">App Intelligence for Claude</h1>
