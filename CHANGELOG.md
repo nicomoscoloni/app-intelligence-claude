@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Five recipes: `review-insights`, `fastest-growing`, `app-ideas`, `ad-accounts` and `share-card`.
+- The tool catalog includes `search_reviews`, `search_publishers` and `get_publisher`.
+- The other recipes cover stuck install counters, launches compared at the same age and apps with similar names.
+
 ## 1.2.0
 
 - Four recipes that end in a post ready to share: `top-earners`, `removed-apps`, `breakout-hits` and `app-battle`.

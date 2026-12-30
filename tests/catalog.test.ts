@@ -15,7 +15,7 @@ describe("the bundled catalog", () => {
   it("knows which tools can spend credits", () => {
     for (const tool of tools) {
       // The descriptions come from the server: a paid one says what it costs.
-      expect(isPaid(tool), tool.name).toBe(/Costs \$/.test(tool.description ?? ""));
+      expect(isPaid(tool), tool.name).toBe(/Costs [\d.]+ credits?/.test(tool.description ?? ""));
     }
   });
 });

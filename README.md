@@ -36,7 +36,7 @@ This is not an official Anthropic product.
 
 ## Quick start
 
-**Claude Code**, with the server and eight ready-made recipes:
+**Claude Code**, with the server and thirteen ready-made recipes:
 
 ```
 /plugin marketplace add nicomoscoloni/app-intelligence-claude
@@ -90,6 +90,10 @@ These are example questions. Replace the names with the apps, SDKs and countries
 
 > Which are the biggest meditation apps on the App Store, which companies make them, and in which countries are they strongest?
 
+### Read what users say
+
+> What do people complain about in the reviews of this app? Which of those complaints does its main rival not have?
+
 ### Watch for changes
 
 > Follow our five competitors. What did they change since last Monday?
@@ -103,6 +107,8 @@ These are example questions. Replace the names with the apps, SDKs and countries
 | **SDK trends** | Apps that added or removed an SDK, month by month | ✅ | — |
 | **Audience** | Estimated split by country, gender, age and device | ✅ | ✅ |
 | **Growth** | Store counters over time | Installs | Reviews |
+| **Reviews** | The text of store reviews, by words, stars, date and language or country | ✅ | ✅ |
+| **Ad accounts** | The accounts an app uses in ad networks, and the other apps that share them | ✅ | ✅ |
 | **Companies** | Who is behind an app, its other apps and its published contact | ✅ | ✅ |
 | **Radar** | Changes in the apps, companies, SDKs and searches you follow | ✅ | ✅ |
 
@@ -118,6 +124,9 @@ Recipes are [Agent Skills](https://agentskills.io) that teach your agent to do a
 | [**find-app-leads**](skills/find-app-leads/SKILL.md) | Turn your ideal customer into a list of apps, with a reason to contact each one | *"Find apps that need our SDK"* |
 | [**sdk-market**](skills/sdk-market/SKILL.md) | Measure which SDKs are winning and losing apps | *"Who is gaining share in attribution?"* |
 | [**app-watch**](skills/app-watch/SKILL.md) | Follow competitors and sum up what changed | *"What's new with the apps I follow?"* |
+| [**review-insights**](skills/review-insights/SKILL.md) | Read what users complain about, in one app or in the whole store | *"What do users hate about this app?"* |
+| [**app-ideas**](skills/app-ideas/SKILL.md) | Find apps that earn, are simple to build and where newcomers get in | *"Which profitable apps are easy to replicate?"* |
+| [**ad-accounts**](skills/ad-accounts/SKILL.md) | Find the apps and developers that share an ad account | *"Which other apps use this AdMob id?"* |
 
 ### Made to share
 
@@ -129,8 +138,10 @@ These end in a post you can publish, with the source and the limits of the data 
 | [**removed-apps**](skills/removed-apps/SKILL.md) | Find the big apps that just left the store | *"Which popular apps were just removed from Google Play?"* |
 | [**breakout-hits**](skills/breakout-hits/SKILL.md) | Find new apps and games that are already in the top charts | *"Which brand-new games are already in the top charts?"* |
 | [**app-battle**](skills/app-battle/SKILL.md) | Put two rivals head to head, with a scorecard | *"Duolingo vs Babbel: who wins?"* |
+| [**fastest-growing**](skills/fastest-growing/SKILL.md) | See who gained the most installs this week | *"Which AI app is growing the fastest?"* |
+| [**share-card**](skills/share-card/SKILL.md) | Turn any result into an image and a text for social media | *"Make an image of this for X"* |
 
-The Claude Code plugin includes all eight. In other agents that support skills, add them with:
+The Claude Code plugin includes all thirteen. In other agents that support skills, add them with:
 
 ```bash
 npx skills add nicomoscoloni/app-intelligence-claude -g
@@ -321,8 +332,9 @@ Your agent chooses among them on its own. You only need this list to know what i
 | --- | --- |
 | [`search_apps`](docs/tools.md#search_apps) | Find apps by text, category, country, size, revenue, rating, SDKs, permissions, rankings and more |
 | [`get_app`](docs/tools.md#get_app) | Everything about one app: listing, ratings, estimated users and revenue, SDKs, ad networks |
-| [`get_app_audience`](docs/tools.md#get_app_audience) | Who uses an app: country, gender, age and device, with ad impressions and CPM |
+| [`get_app_audience`](docs/tools.md#get_app_audience) | Who uses an app: monthly users, country, gender, age and device |
 | [`get_app_videos`](docs/tools.md#get_app_videos) | The YouTube videos that promote an app, by views |
+| [`search_reviews`](docs/tools.md#search_reviews) | What users write in store reviews, by words, stars, date and language or country |
 | [`request_sdk_analysis`](docs/tools.md#request_sdk_analysis) | Analyze the latest version of an app again, on demand |
 | [`get_sdk_analysis_status`](docs/tools.md#get_sdk_analysis_status) | How that analysis is going |
 | [`get_app_downloads`](docs/tools.md#get_app_downloads) | Installs (or App Store reviews) over time, by day and by month |
@@ -335,6 +347,8 @@ Your agent chooses among them on its own. You only need this list to know what i
 | [`search_companies`](docs/tools.md#search_companies) | Find app companies by name, country, size and number of apps |
 | [`get_company`](docs/tools.md#get_company) | One company: its totals, its profile and what its apps add up to |
 | [`get_developer_contact`](docs/tools.md#get_developer_contact) | The email, phones, website and address a developer publishes |
+| [`search_publishers`](docs/tools.md#search_publishers) | Ad accounts, such as an AdMob publisher id, by id or by name |
+| [`get_publisher`](docs/tools.md#get_publisher) | One ad account: how many apps use it and which companies make them |
 
 **SDKs**
 
@@ -390,6 +404,7 @@ If you don't need an agent, the same data is in a [REST API](https://app.mobsi.s
 
 - **Published by the stores:** installs, ratings and reviews.
 - **Estimated:** monthly users, revenue and audience. Use them to compare apps, not as exact figures. Revenue counts ads only, not purchases or subscriptions.
+- **Reviews:** opinions of users. Not all of them are available, so read the counts as minimums.
 - **Removed apps:** the data shows that an app is no longer in the store, not who took it down or why.
 - **Detected:** SDKs come from analyzing the app packages, so a date is when the change was detected, not when the app shipped it.
 - **App Store downloads:** Apple doesn't publish them, so the history of an iOS app is its number of reviews.
@@ -421,6 +436,10 @@ Yes, for part of it. You can compare store listings and ratings, see store chart
 ### How do I find apps that use a certain SDK?
 
 Ask for them with any other condition you need, such as *"Android games with over a million installs that use Unity Ads"*. You can also ask for the apps that don't use an SDK, or that recently removed it on Google Play.
+
+### Can I search app reviews with Claude?
+
+Yes. Ask for the complaints about one app, or for the apps whose users mention something, such as *"Which apps do users call a scam?"*. You can filter by words, stars and dates, and by language on Google Play or country on the App Store. Not every review is available, so the counts are minimums, and a review is an opinion, not proof.
 
 ### Can I monitor competitor apps automatically?
 

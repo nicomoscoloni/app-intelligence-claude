@@ -27,6 +27,6 @@ Find the apps that went from launch to the top charts in weeks.
 
 ## Be accurate
 
-- This is a snapshot of the chart, so don't say an app is climbing or falling.
+- This is a snapshot of the chart, so don't say an app is climbing or falling. To see its growth, use [fastest-growing](../fastest-growing/SKILL.md).
 - A release date can belong to a relaunch or a test in a few countries. If an app has far more installs than its age explains, mention it.
 - Don't say that an app bought its installs. The data doesn't show it.

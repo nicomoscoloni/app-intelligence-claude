@@ -6,9 +6,10 @@ description: Analyze a mobile app or compare it with its competitors using MobSI
 # App teardown
 
 1. **Identify the app.** Use its package name (Google Play) or numeric id (App Store) from the store URL. With only a name, call `search_apps` with `text`, and confirm when more than one app could be it.
-2. **Read it once.** `get_app` has the listing, ratings, audience estimates, permissions, SDKs and ad networks. Add only what the question needs:
+2. **Read it once.** `get_app` has the listing, ratings, audience estimates, permissions, SDKs and ad networks. Its `revenueByMonth` and `publishers` show the estimated money from ads over time and the ad accounts it uses. Add only what the question needs:
    - growth: `get_app_downloads`
    - who uses it and where: `get_app_audience`
+   - what users complain about: `search_reviews` (see [review-insights](../review-insights/SKILL.md))
    - the company: `get_company` with the app's `developer.id`
 3. **Pick competitors with the user.** Suggest three to five: on Google Play, the similar apps in `get_app`; otherwise `search_apps` by category, sorted by monthly users. Then make the same calls for each, and say beforehand how many that is.
 4. **Write the answer, not a data dump:**

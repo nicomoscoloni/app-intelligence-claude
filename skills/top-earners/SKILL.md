@@ -26,7 +26,7 @@ MobSI's money estimate counts **ads only**. Many apps, short dramas included, li
 
    Text only matches the app title and the developer name, so it misses apps with other names. If the user names one that is missing, look it up too.
 5. **Keep only the apps that belong.** Judge by title and developer, drop the rest and list any you aren't sure about. Put first the apps in the top grossing chart, in chart order, and then the others by the estimate. Never add the two signals together.
-6. **Check the outliers.** The estimate depends on `audience.cpm`. When an app's CPM is many times higher than the rest of the list, its money is probably inflated: mark it and don't build the headline on it.
+6. **Compare figures read on the same day.** MobSI updates them, so don't mix this list with one from another date.
 
 ## The post
 

@@ -7,7 +7,7 @@ description: Put two rival apps head to head with MobSI data, round by round, wi
 
 Two apps, five rounds, one scorecard. The numbers are worldwide unless a round names a country.
 
-1. **Identify both apps in the same store.** Use their store links or ids. With only names, call `search_apps` with `text` and confirm if more than one app could be it. Comparing one app on Google Play with another on the App Store isn't fair, because the stores publish different counters. Users exist on Google Play only, so prefer it when both apps are there.
+1. **Identify both apps in the same store.** Use their store links or ids. With only names, call `search_apps` with `text` and confirm if more than one app could be it. Rivals can have several apps with similar names, such as Grok and Grok Bot, so say which one you compare. Comparing one app on Google Play with another on the App Store isn't fair, because the stores publish different counters. Users exist on Google Play only, so prefer it when both apps are there.
 2. **Say what it costs.** The battle takes `get_app`, `get_app_downloads` and `get_app_audience` for each app, six calls. Take the prices from `get_usage` (free) and wait for a yes. Without the audience round it is four calls.
 3. **Make the same calls for both**, for example:
 
@@ -26,6 +26,8 @@ Two apps, five rounds, one scorecard. The numbers are worldwide unless a round n
    | Money | Best top grossing position in the same country and category, using a country where both appear |
 
    Size, Momentum and Reach are a tie within 5%. A round without data for both apps doesn't count: write "no data" and score the others. Never fill a gap with a guess.
+
+   For Momentum, use the same dates for both apps, and check that the first and last day aren't a repeat of the day before: Google Play's counter gets stuck and catches up later. If one app is only months old, add how many installs the other had at the same age, when the history goes back that far.
 
 ## The post
 
