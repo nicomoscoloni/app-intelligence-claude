@@ -1,84 +1,119 @@
 ---
 name: aso-report
-description: App store optimization report of one app with MobSI data - exact positions in the store searches MobSI follows and in the charts, next to its rivals, how many apps compete for the same title words, and what to change in the listing. Use for questions about ASO, keywords, search or chart positions, or the title and description of an app. For the full picture of an app, use my-app-report.
+description: Professional app store optimization report of one app - real keywords with its position and its rivals' in each country, who owns the first places, the full listing compared (texts, icon, screenshots, video, rating), what reviews say, new texts ready to copy and a plan to measure it. Use for questions about ASO, keywords, search or chart positions, or how to improve a store listing. For downloads, money and audience, use my-app-report.
 ---
 
 # ASO report
 
-The user gives an app id or a store link and learns where it appears, who is above it and what to change in its listing. Everything comes from MobSI.
+The user gives an app id or a store link. The report must answer three questions: where does the app appear today, why do others appear above it, and what should change first. A list of missing data is not a report: if MobSI doesn't have something, get it from the public store page, and say where each number comes from.
 
-## 1. Read the listing
+It needs web access to `play.google.com` for the search, the suggestions and the listings. Without it, say at the start that the report covers only charts, the words MobSI follows and the texts, and offer to go on. The search steps are for Google Play. For the App Store, cover the listing, the rating and the charts.
 
-Say what the calls cost (`get_usage` is free) and wait for a yes. Then call `get_app` for the app. Take from it the title, `summary`, `description`, category, `rankings` and `keywords`. If either of the last two is `null`, the app wasn't found in any chart or search that MobSI follows. That is a result, not an error.
+Say what the MobSI calls cost (`get_usage` is free) and wait for a yes. The public pages are free. Read each page once and don't send more than a few requests at a time.
 
-Look for the same app in the other store with the `title` filter. On the App Store, use the `trackId` of the result in `get_app`.
+## 1. The app, its countries and its language
 
-The title and the text usually come in English, even for an app written for another language. Tell the user, and ask for the local listing if it matters.
+Call `get_app` and `get_app_audience`. Pick the two or three countries with most users and work in **their language**. MobSI usually returns the texts in English, so read the local listing on the store page: `https://play.google.com/store/apps/details?id=<id>&hl=<language>&gl=<country>`. The short description is in the `description` meta tag.
 
-## 2. Choose the rivals and the countries
+Look for the app in the other store too, with the `title` filter, and compare both listings.
 
-Take four or five rivals from the category, by users, with the main word of the title:
+## 2. Find the words people use
 
-```json search_apps
-{"store": "playstore", "query": {"v": 1, "filters": [{"op": "published", "value": true}, {"op": "category", "include": ["ENTERTAINMENT", "VIDEO_PLAYERS"]}, {"op": "title", "values": ["anime", "animes"]}]}, "sort": "mau_desc"}
-```
+Build 30 to 40 searches. Don't invent them:
 
-Take the countries from `get_app_audience`, up to four. If it is empty, use the ones in `rankings`, or ask.
+- **Suggestions of the store.** What Google Play suggests when someone types a word is what people search for. Try the main word alone, followed by each letter, and with verbs ("watch", "download", "app to"), in each country. Read the suggestions by typing in the search box with a browser, or with the request that the page itself makes.
+- **Titles of the rivals.** The words that several of them repeat.
+- **Reviews.** How users describe the app and what they ask for.
+- **The words MobSI follows**, with `list_keywords` (free).
 
-## 3. Positions in the store search
+Include the name of the app. Note where it comes in the suggestions, because a well-known name is an asset.
 
-`list_keywords` (free, Google Play only) says which words MobSI follows in each country, about fifty. Read the list of each country and keep the words that a user of this app would write. Look for the word in the language of the country.
+## 3. Positions, for the app and for everybody else
 
-For each one, ask for the app and its rivals together. `keyword_asc` puts the best position first, and `rank` is the exact position:
+Start with the words MobSI follows. `rank` is the exact position:
 
 ```json search_apps
 {"store": "playstore", "query": {"v": 1, "filters": [{"op": "keyword", "keyword": "asistente de ia", "country": "ES", "top": 50}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "keyword_asc"}
 ```
 
-With the `appId` filter you pay only for the apps that you compare. Without it, you get the whole list of the search.
+For the rest, read `https://play.google.com/store/search?q=<words>&c=apps&hl=<language>&gl=<country>` and number the apps in order, without repeating any. Save the **whole list** of every search, not only the position of the app. Then work out:
 
-- An app that isn't in the answer isn't among the results that MobSI read, up to 50. Don't write that it doesn't appear in the store.
-- If no word fits the app, say so and name the words that are missing. Don't fill the table with words that have nothing to do with it.
-- Never present the order of a `text` or `title` search as the position in the store. MobSI orders those by likeness or by users.
+- in how many searches without a brand the app is among the first 10, in each country
+- the same count for every other app. **The ones with the highest count are the real rivals**, and they are often not the biggest ones
+- which small apps are above the app, comparing the installs in the store
+- which words the first three have in their titles that the app doesn't. It is a sign, not proof
 
-## 4. Positions in the charts
+If an app isn't in the list, write that it isn't among the results shown, and how many there were. The order of a `text` or `title` search in MobSI is not the position in the store.
 
-It works for both stores. Use the category of the app and `top_free`, and `top_grossing` if it sells something:
+## 4. Choose the words to attack
+
+Sort them in three groups and say where each word goes (title, short description, full description or screenshot):
+
+1. **First:** the app is between 6 and 20, the word describes it well and the store suggests it.
+2. **Next:** it fits, but the app is far down or absent.
+3. **Leave out:** the results are another kind of app, the word isn't true for the app, or it is the brand of someone else.
+
+There is no search volume in these sources. Say it, and don't make up a number or a score that looks like one.
+
+## 5. Charts
+
+The position in the charts of both stores, for the app and its rivals. `top` goes up to 200 on Google Play and 100 on the App Store:
 
 ```json search_apps
 {"store": "playstore", "query": {"v": 1, "filters": [{"op": "ranking", "country": "AR", "chart": "top_free", "category": "PRODUCTIVITY", "top": 200}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "ranking_asc"}
 ```
 
-`top` goes up to 200 on Google Play and 100 on the App Store. If the app isn't there, write "outside the first 200". To see which apps of the niche do get in, change `appId` for a `title` filter.
+If nobody but a giant is there, one sentence is enough.
 
-## 5. Competition for the words
+## 6. Compare the whole listing
 
-For each important word of the title, and for the ones the user is thinking of adding, the `title` filter gives in `total` how many apps use it. Ordered by `mau_desc`, it shows who has the users. Say:
+Take three rivals: the leader, one of the app's size and one that grows. Compare title and its length, short description, full description, screenshots, video and local rating.
 
-- how many apps use it, and the place of the app among them **by users**
-- whether the ones on top are giants or apps of its size
-- other apps with the same name, which can confuse people
+**Look at the images.** Download the icon and the screenshots and open them. For each app, say what a person understands in three seconds: is there text, does it name a benefit, is it readable, does it look old? Look for dates, blurred parts, names of other companies and a size under 1080 pixels. If you can't see images, say so and don't judge them.
 
-A word with few apps isn't always a good one: maybe nobody searches for it. MobSI doesn't have the search volume, so say it. Prefer words that rivals with users already have in their title.
+Check against the rules of Google Play:
 
-The `description` filter does the same for the whole text. `title` has no typo tolerance, so include the plural and the words of the local language.
+- title up to 30 characters, short description up to 80, full description up to 4,000
+- no "free", "no ads", rankings, prices or emoji in the title
+- no brands of others, no lists of keywords, no testimonials without a name
+- two to eight phone screenshots, with text under 20% of the image, and at least four of 1080 pixels to be recommended by the store
 
-`availableIn` shows if an app is offered in a country, but it has no data for some apps. If an app is missing there, don't say that it isn't available.
+The App Store has 30 characters for the name, 30 for the subtitle and 100 for the keyword field, which only the developer can see.
 
-## 6. The report
+## 7. Rating and reviews
 
-Write it in the user's language, with the main finding first:
+Use `search_reviews`. If its `total` is 0, read the newest ones on the store page, about 150. Read the ones with 1 and 2 stars one by one and count the themes by hand. Give:
 
-1. **Summary** in two sentences.
-2. **Search:** one row per word and country, one column per app, with exact positions.
-3. **Charts:** one row per country and chart, one column per app.
-4. **Words of the title:** apps that use each one, the place of the app by users, and who is on top.
-5. **The listing:** length of the title, words that are missing, mistakes in the text, and the differences with the other store. Google Play allows 30 characters in the title and 80 in the short description. The App Store allows 30 in the name and 30 in the subtitle.
-6. **What to change:** three actions, in order. Give one or two titles ready to copy, with their number of characters. Only use words that are true for the app, and no brands of others.
-7. **What is missing:** words that MobSI doesn't follow, and data without an answer.
+- the main complaint, with how many of the critical reviews mention it and a short quote
+- what people like most, in their words: that is what the screenshots should say
+- the share with an answer from the developer, next to the leader
 
-End with `Source: MobSI, <date>. Users are estimates.` and what the calls cost.
+A problem that stops people from using the app goes above any change in the texts.
 
-If the user wants a word that MobSI doesn't follow and you can open web pages, offer to read the public search of Google Play as [my-app-report](../my-app-report/SKILL.md) explains. Put those positions in another table with their source.
+## 8. Write the new listing
 
-Then offer to follow the positions. `follow_search_in_radar` (free) with a `keyword` or `ranking` filter records each day which apps enter or leave those positions. See [app-watch](../app-watch/SKILL.md).
+Give it ready to copy, in the language of the users and with the number of characters counted by a program:
+
+- one title and one alternative
+- the short and the full description, with the words of the first group in natural sentences
+- the order of the screenshots, with the text of each one
+- an idea for the icon, only if it has a problem
+
+Use only functions that the listing or the reviews confirm, and list what the user has to check before publishing. If the app offers content of others, remind them that they need the rights, without accusing them.
+
+## 9. The report
+
+Write it in the user's language, as a document if you can make one:
+
+1. **Summary:** the finding in one sentence with its numbers, and a table with three to five changes in order: what, why and effort.
+2. **Words:** a table for each group, one row per word and one column per country.
+3. **Who owns the first places:** apps by number of searches in the first 10, with their installs.
+4. **The listing next to its rivals,** with the concrete problems.
+5. **Rating and reviews.**
+6. **The new listing.**
+7. **Plan:** texts first and images later, so each effect can be seen, with about four weeks between them. Play Console can test icon, screenshots and descriptions. Add today's figures and a goal for each one, and say that a goal is not a forecast.
+8. **Sources and limits:** MobSI or the store page for each block, and the date. Positions change by day and by person. Conversion and installs by search are only in the developer's console.
+
+Before you send it, reread it as the owner of the app would. If a section doesn't lead to a change, cut it.
+
+Then offer to repeat the same searches in four weeks, and to follow the app and its rivals with [app-watch](../app-watch/SKILL.md).

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+
+- `aso-report` is rebuilt: real searches taken from the suggestions of the store, positions of the app and all its rivals by country, the listing compared with its images, what reviews say, new texts ready to copy and a plan to measure them.
+
 ## 1.7.0
 
 - New recipe: `aso-report`, with exact positions in store searches and charts, the competition for each word and what to change in the listing.
