@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- `my-app-report` works for apps without charts, release date or written reviews, and compares the money per user.
+
 ## 1.5.0
 
 - New recipe: `my-app-report`, a full report of one app from its id.

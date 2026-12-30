@@ -1,7 +1,7 @@
 {
   "name": "mobsi",
   "displayName": "MobSI",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Google Play and App Store data for your agent: search apps, companies and SDKs, get developer contacts and watch what changes.",
   "author": { "name": "MobSI", "url": "https://mobsi.store" },
   "homepage": "https://github.com/netsocks/mobsi-mcp",
