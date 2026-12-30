@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- New recipe: `transferred-apps`, for apps that moved to another developer account.
+
 ## 1.3.0
 
 - Five recipes: `review-insights`, `fastest-growing`, `app-ideas`, `ad-accounts` and `share-card`.

@@ -36,7 +36,7 @@ This is not an official Anthropic product.
 
 ## Quick start
 
-**Claude Code**, with the server and thirteen ready-made recipes:
+**Claude Code**, with the server and fourteen ready-made recipes:
 
 ```
 /plugin marketplace add nicomoscoloni/app-intelligence-claude
@@ -126,6 +126,7 @@ Recipes are [Agent Skills](https://agentskills.io) that teach your agent to do a
 | [**app-watch**](skills/app-watch/SKILL.md) | Follow competitors and sum up what changed | *"What's new with the apps I follow?"* |
 | [**review-insights**](skills/review-insights/SKILL.md) | Read what users complain about, in one app or in the whole store | *"What do users hate about this app?"* |
 | [**app-ideas**](skills/app-ideas/SKILL.md) | Find apps that earn, are simple to build and where newcomers get in | *"Which profitable apps are easy to replicate?"* |
+| [**transferred-apps**](skills/transferred-apps/SKILL.md) | Find apps that moved to another developer account, a sign of a possible sale | *"Which apps were sold last week?"* |
 | [**ad-accounts**](skills/ad-accounts/SKILL.md) | Find the apps and developers that share an ad account | *"Which other apps use this AdMob id?"* |
 
 ### Made to share
@@ -141,7 +142,7 @@ These end in a post you can publish, with the source and the limits of the data 
 | [**fastest-growing**](skills/fastest-growing/SKILL.md) | See who gained the most installs this week | *"Which AI app is growing the fastest?"* |
 | [**share-card**](skills/share-card/SKILL.md) | Turn any result into an image and a text for social media | *"Make an image of this for X"* |
 
-The Claude Code plugin includes all thirteen. In other agents that support skills, add them with:
+The Claude Code plugin includes all fourteen. In other agents that support skills, add them with:
 
 ```bash
 npx skills add nicomoscoloni/app-intelligence-claude -g
