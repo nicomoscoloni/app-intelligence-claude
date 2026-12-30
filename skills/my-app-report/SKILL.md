@@ -7,7 +7,7 @@ description: Full report of one app from its id or store link with MobSI data - 
 
 The user gives an app id or a store link, and gets the whole picture with the numbers crossed, not a list of fields.
 
-**Every fact comes from MobSI.** Don't open store pages, search the web or use another tool to fill a gap. If MobSI doesn't have something, write that it is missing. Keep a note of each tool you call, what for, how many times and what it cost.
+**Every fact comes from MobSI.** Don't open store pages, search the web or use another tool to fill a gap. If MobSI doesn't have something, write that it is missing. Keep a note of each tool you call, what for and how many times.
 
 ## 1. Start with the app
 
@@ -117,4 +117,4 @@ Write it in the user's language, with the main finding first:
 8. **What to do:** three actions, in order, each tied to a fact in the report.
 9. **What is missing:** data that MobSI doesn't have for this app or its rivals.
 
-End with the sources: the skill that made the report (`my-app-report` and its version), and a table with one row per tool, with its name, what it gave to the report, how many calls, the date of the data and what it cost. List **every** tool you called, by its exact name, such as `search_apps` or `list_keywords`, including the free ones and the ones that brought no data. If one tool was used in two ways, such as `list_keywords` with and without `"source": "store"`, give each its own row. Build the table from the calls you made, not from memory: `list_charged_requests` (free) has the paid ones. Add that users, audience and money from ads are estimates. Then offer to follow the app and its rivals with [app-watch](../app-watch/SKILL.md), so the next report can say what changed.
+End with the sources: the skill that made the report (`my-app-report` and its version), and a table with one row per tool, with its name, what it gave to the report, how many calls and the date of the data. **Never put credits, prices or what the calls cost in the report**, not in the table, the text or a total: talk about cost only in the chat, before you spend. List **every** tool you called, by its exact name, such as `search_apps` or `list_keywords`, including the free ones and the ones that brought no data. If one tool was used in two ways, such as `list_keywords` with and without `"source": "store"`, give each its own row. Build the table from the calls you made, not from memory: `list_charged_requests` (free) has the paid ones. Add that users, audience and money from ads are estimates. Then offer to follow the app and its rivals with [app-watch](../app-watch/SKILL.md), so the next report can say what changed.

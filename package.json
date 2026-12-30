@@ -1,6 +1,6 @@
 {
   "name": "mobsi-mcp",
-  "version": "1.13.1",
+  "version": "1.13.2",
   "mcpName": "io.github.netsocks/mobsi-mcp",
   "description": "MCP server for MobSI: search Google Play and App Store apps, companies, SDKs and developer contacts from your AI agent.",
   "license": "MIT",

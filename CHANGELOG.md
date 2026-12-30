@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.2
+
+- Reports never include credits, prices or what the calls cost. The cost is only mentioned in the chat, before spending.
+
 ## 1.13.1
 
 - Reports name every MobSI tool they used by its exact name, with the free ones and the ones without data included.

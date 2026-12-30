@@ -12,6 +12,6 @@ Turn a description of the ideal customer into a list of apps with a reason to co
 3. **Check the size of the list.** Call `search_apps` once with the filters and read `total`. Show the user the first matches, how many there are and what the full list would cost, using the prices from `get_usage`. If there are thousands, suggest one or two filters that narrow it.
 4. **Page only after a yes.** Each page is a paid call. Stop at the number of leads the user asked for.
 5. **Contacts last.** Rows show a masked preview, so drop apps without the contact field the user needs first. Then say how many contacts you would unlock and the cost, and wait for a yes. For a whole page, repeat the search with `include: ["contact"]`; for a few developers, use `get_developer_contact`. A contact already unlocked is free.
-6. **Deliver a table:** app, company, country, size, why it matches, contact. End with what the calls cost (`usage` in each result).
+6. **Deliver a table:** app, company, country, size, why it matches, contact. Never put credits or what the calls cost in the table or its notes.
 
 The contacts are what developers publish on their store listings. Remind the user once that outreach has to follow the anti-spam and privacy rules of the recipient's country, and leave out anyone who asked not to be contacted.

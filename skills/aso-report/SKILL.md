@@ -30,7 +30,7 @@ Work through the steps in order. Each one ends in something to change, not in a 
 
 The only other source is the user: Play Console, App Store Connect or Apple Ads data that they share. Mark it as theirs.
 
-Keep a note of each tool you call, what for, how many times and what it cost, because the report ends with that list. Say what the calls cost (`get_usage` is free) and wait for a yes.
+Keep a note of each tool you call, what for, and how many times, because the report ends with that list. Before you spend, say in the chat what the calls cost (`get_usage` is free) and wait for a yes.
 
 ## 1. Know the app
 
@@ -263,7 +263,7 @@ Write it in the user's language, as a document if you can make one:
 7. **Rating and reviews:** themes and answers ready to use.
 8. **Charts and featuring.**
 9. **Plan:** rounds, hypotheses and KPIs.
-10. **Sources and limits:** the skill that made the report (`aso-report` and its version), and a table with one row per tool: its name, what it gave to the report, how many calls, the date of the data and what it cost. List **every** tool you called, by its exact name, such as `search_apps` or `list_keywords`, including the free ones and the ones that brought no data. If one tool was used in two ways, such as `list_keywords` with and without `"source": "store"`, give each its own row. Build the table from the calls you made, not from memory: `list_charged_requests` (free) has the paid ones. Then what MobSI doesn't have for this app. Positions change by day and by person. What is an opinion says so. If the app offers content of others, remind the user that they need the rights, without accusing them.
+10. **Sources and limits:** the skill that made the report (`aso-report` and its version), and a table with one row per tool: its name, what it gave to the report, how many calls and the date of the data. **Never put credits, prices or what the calls cost in the report**, not in the table, the text or a total: talk about cost only in the chat, before you spend. List **every** tool you called, by its exact name, such as `search_apps` or `list_keywords`, including the free ones and the ones that brought no data. If one tool was used in two ways, such as `list_keywords` with and without `"source": "store"`, give each its own row. Build the table from the calls you made, not from memory: `list_charged_requests` (free) has the paid ones. Then what MobSI doesn't have for this app. Positions change by day and by person. What is an opinion says so. If the app offers content of others, remind the user that they need the rights, without accusing them.
 
 Before you send it, check that every figure is tied to a MobSI tool or to data of the user, that no text goes over its limit, that every keyword of the first group is in some field, and that every promise is true. If a section doesn't lead to a change, cut it.
 
