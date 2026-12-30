@@ -33,6 +33,6 @@ MobSI's money estimate counts **ads only**. Many apps, short dramas included, li
 - A headline with the most surprising true fact.
 - Five to ten rows: position, app, company and its country if known, top grossing position, estimated monthly money from ads, estimated monthly users.
 - One line on what the winners have in common, only if the data shows it.
-- A last line: `Source: MobSI, <date>. Money from ads and users are worldwide estimates. Purchases and subscriptions are not included.`
+- A last line: `Source: MobSI (<exact name of every tool used>), <date>. Money from ads and users are worldwide estimates. Purchases and subscriptions are not included.`
 
 A missing value is "no data", never zero. Don't call an app the top earner on the estimate alone: say "top by estimated money from ads".

@@ -263,7 +263,7 @@ Write it in the user's language, as a document if you can make one:
 7. **Rating and reviews:** themes and answers ready to use.
 8. **Charts and featuring.**
 9. **Plan:** rounds, hypotheses and KPIs.
-10. **Sources and limits:** the skill that made the report (`aso-report` and its version), and a table with one row per tool: its name, what it gave to the report, how many calls, the date of the data and what it cost. Then what MobSI doesn't have for this app. Positions change by day and by person. What is an opinion says so. If the app offers content of others, remind the user that they need the rights, without accusing them.
+10. **Sources and limits:** the skill that made the report (`aso-report` and its version), and a table with one row per tool: its name, what it gave to the report, how many calls, the date of the data and what it cost. List **every** tool you called, by its exact name, such as `search_apps` or `list_keywords`, including the free ones and the ones that brought no data. If one tool was used in two ways, such as `list_keywords` with and without `"source": "store"`, give each its own row. Build the table from the calls you made, not from memory: `list_charged_requests` (free) has the paid ones. Then what MobSI doesn't have for this app. Positions change by day and by person. What is an opinion says so. If the app offers content of others, remind the user that they need the rights, without accusing them.
 
 Before you send it, check that every figure is tied to a MobSI tool or to data of the user, that no text goes over its limit, that every keyword of the first group is in some field, and that every promise is true. If a section doesn't lead to a change, cut it.
 

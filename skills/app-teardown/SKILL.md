@@ -17,4 +17,4 @@ description: Analyze a mobile app or compare it with its competitors using MobSI
    - a comparison table: installs, monthly users, growth in the last 90 days, rating, ad revenue estimate, main SDKs
    - what this app has that the others lack, and the other way around
 
-Say which numbers are estimates (users, revenue, audience) and which are store counters (installs, ratings, reviews). The App Store does not publish downloads, so its history is the review count. A missing value means "no data", never zero.
+Say which numbers are estimates (users, revenue, audience) and which are store counters (installs, ratings, reviews). The App Store does not publish downloads, so its history is the review count. A missing value means "no data", never zero. End with the sources: MobSI and the exact name of every tool you called.

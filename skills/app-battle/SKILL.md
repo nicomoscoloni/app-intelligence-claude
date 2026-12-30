@@ -35,6 +35,6 @@ Two apps, five rounds, one scorecard. The numbers are worldwide unless a round n
 - The scorecard: round, both numbers, winner.
 - **The plot twist:** the one fact that goes against the final score.
 - **Under the hood:** two or three SDKs that one uses and the other doesn't, and the countries where each one is strongest. If an app's audience comes back `empty`, use its best chart positions and say so.
-- A last line: `Source: MobSI, <date>. Users and audience are estimates.`
+- A last line: `Source: MobSI (<exact name of every tool used>), <date>. Users and audience are estimates.`
 
 Keep it playful about the apps and fair to the people who make them. If the score is close, say so instead of inventing a knockout.

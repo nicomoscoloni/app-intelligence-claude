@@ -23,7 +23,7 @@ Find the apps that went from launch to the top charts in weeks.
 - A headline with the most striking launch, such as its age in days and its position.
 - Five to ten rows: chart position, app, company and its country if known, days since release, installs worldwide, rating.
 - One line on what stands out: a company with two hits, a repeated theme, a country that dominates.
-- A last line: `Source: MobSI, <date>. Latest reading of the chart: <store, country, chart, category>.`
+- A last line: `Source: MobSI (<exact name of every tool used>), <date>. Latest reading of the chart: <store, country, chart, category>.`
 
 ## Be accurate
 

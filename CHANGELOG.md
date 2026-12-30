@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1
+
+- Reports name every MobSI tool they used by its exact name, with the free ones and the ones without data included.
+
 ## 1.13.0
 
 - `aso-report` reads the listing and the screenshots of each country with `country` in `get_app`, and collects keywords from the suggestions of the store with `list_keywords`.

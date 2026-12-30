@@ -31,7 +31,7 @@ Find the biggest apps that are no longer in the store and tell the story without
 - Five to ten rows: app, company and its country if known, installs, estimated monthly users, day the removal was seen.
 - With fewer than five apps, write a shorter post about the ones you have. Don't fill the list with old removals.
 - The pattern, if there is one.
-- A last line: `Source: MobSI, <date>. The data shows that an app is no longer in the store, not who removed it or why.`
+- A last line: `Source: MobSI (<exact name of every tool used>), <date>. The data shows that an app is no longer in the store, not who removed it or why.`
 
 ## Be fair
 

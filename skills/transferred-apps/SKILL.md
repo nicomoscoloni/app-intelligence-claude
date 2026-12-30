@@ -55,6 +55,6 @@ For the ones that matter, two paid calls help:
 - A headline with the number of transfers and the biggest one.
 - A table: app, store, from, to, installs (or ratings on the App Store), date seen, reading (possible sale, reorganization, new name, unclear) and announcement if there is one.
 - What stands out, such as one buyer with several apps.
-- A last line: `Source: MobSI, <first day> to <last day>. A change of developer account doesn't prove a sale.`
+- A last line: `Source: MobSI (<exact name of every tool used>), <first day> to <last day>. A change of developer account doesn't prove a sale.`
 
 Write "moved to" or "changed developer account". Use "sold" or "acquired" only with a public source, and never give a price that nobody published.
