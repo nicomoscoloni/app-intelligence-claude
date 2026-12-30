@@ -1,10 +1,22 @@
 # Changelog
 
-## 1.5.0
+## 1.7.0
 
 - The first session after installing the plugin asks to create a free MobSI account, and says what it includes: 7 days with $1 of credits every day, no card.
 - The local server gives the sign-up link when there is no API key.
-- The README and the client guide explain the free days.
+- The README and the client guide explain the free days: daily credits, email confirmation and the plan.
+
+## 1.6.0
+
+- `my-app-report` shows the position of the app and its competitors in the store search, for their names and for searches without a brand.
+
+## 1.5.1
+
+- `my-app-report` works for apps without charts, release date or written reviews, and compares the money per user.
+
+## 1.5.0
+
+- New recipe: `my-app-report`, a full report of one app from its id.
 
 ## 1.4.0
 
