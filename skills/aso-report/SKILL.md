@@ -1,57 +1,63 @@
 ---
 name: aso-report
-description: Professional app store optimization report of one app - real keywords with its position and its rivals' in each country, who owns the first places, the full listing compared (texts, icon, screenshots, video, rating), what reviews say, new texts ready to copy and a plan to measure it. Use for questions about ASO, keywords, search or chart positions, or how to improve a store listing. For downloads, money and audience, use my-app-report.
+description: Full app store optimization (ASO) of one app on Google Play and the App Store - keywords people use, its position and its rivals', title and descriptions ready to copy, icon, screenshots and video with a brief for the designer, A/B tests, ratings and reviews, featuring, and a plan with hypotheses and KPIs. Use for questions about ASO, keywords, search or chart positions, app visibility, getting featured, or how to improve a store listing. For downloads, money and audience, use my-app-report.
 ---
 
 # ASO report
 
-The user gives an app id or a store link. The report must answer three questions: where does the app appear today, why do others appear above it, and what should change first. A list of missing data is not a report: if MobSI doesn't have something, get it from the public store page, and say where each number comes from.
+The user gives an app id or a store link. ASO has two jobs, and the report covers both:
 
-It needs web access to `play.google.com` for the search, the suggestions and the listings. Without it, say at the start that the report covers only charts, the words MobSI follows and the texts, and offer to go on. The search steps are for Google Play. For the App Store, cover the listing, the rating and the charts.
+- **Be found:** the texts decide for which searches the store shows the app.
+- **Be chosen:** the icon, screenshots, video, rating and reviews decide if people install it.
 
-Say what the MobSI calls cost (`get_usage` is free) and wait for a yes. The public pages are free. Read each page once and don't send more than a few requests at a time.
+Work through the steps in order. Each one ends in something to change, not in a list of data. If the user asks for only one part, such as the texts or the icon, do step 1 and that part.
 
-## 1. The app, its countries and its language
+## 0. Sources and cost
 
-Call `get_app` and `get_app_audience`. Pick the two or three countries with most users and work in **their language**. MobSI usually returns the texts in English, so read the local listing on the store page: `https://play.google.com/store/apps/details?id=<id>&hl=<language>&gl=<country>`. The short description is in the `description` meta tag.
+- **MobSI:** the listing, charts, audience, reviews and the keywords it follows.
+- **Public pages of Google Play:** suggestions, search results, local listings and images. Free. Read each page once, a few at a time.
+- **The user:** Play Console, App Store Connect or Apple Ads data, if they want to share it.
 
-Look for the app in the other store too, with the `title` filter, and compare both listings.
+Say what the MobSI calls cost (`get_usage` is free) and wait for a yes. Without web access to `play.google.com`, say at the start that the report covers only charts, the words MobSI follows and the texts.
 
-## 2. Is ASO worth it for this app?
+## 1. Know the app
 
-Answer it before the details, with the three factors of the [ASO Index 2022](https://asodesk.com/blog/wp-content/themes/asodesk/img/content/ASO-Index-2022-Which-apps-need-ASO.pdf) by Asodesk: how many downloads of the category come from the search, how many searches have no brand, and how many people who see an app download it. Averages of seven countries:
+Call `get_app` and `get_app_audience`. Then write in a few lines:
 
-| Category | From search | Without a brand | Conversion |
-| --- | --- | --- | --- |
-| Education | 71.24% | 62.93% | 4.60% |
-| Entertainment | 35.71% | 43.71% | 2.81% |
-| Finance | 78.98% | 46.87% | 5.24% |
-| Health & Fitness | 30.52% | 70.53% | 3.58% |
-| Lifestyle | 26.58% | 31.82% | 3.26% |
-| Music | 88.05% | 49.29% | 3.94% |
-| Photo & Video | 61.21% | 51.12% | 3.91% |
-| Productivity | 51.53% | 46.86% | 4.13% |
-| Shopping | 73.21% | 42.60% | 2.41% |
-| Social Networking | 57.61% | 29.61% | 2.98% |
-| Utilities | 67.37% | 64.54% | 4.77% |
-| Average | 64.7% | 45.83% | 3.81% |
+- what the app does, which problem it solves and for whom
+- why someone would choose it over another one
+- the two or three countries with most users, and **their language**. Everything after this is in that language
+- the goal: more visibility, more installs from the people who already see it, or both
 
-The PDF has the other categories and the figures of the USA, the UK, China, Japan, France, Spain and Australia. They are from the **App Store in 2022**. Say so every time, and never show them as data of the app or of Google Play. Then look at the niche: if the suggestions for its main word are names of apps, people search by brand, and if they are phrases, there is room.
+MobSI usually returns the texts in English, so read the local listing: `https://play.google.com/store/apps/details?id=<id>&hl=<language>&gl=<country>`. The short description is in the `description` meta tag. Look for the app in the other store too, with the `title` filter.
 
-End with what it means: work more on words, on conversion or on the brand.
+## 2. Collect the keywords
 
-## 3. Find the words people use
+Gather 40 to 60 candidates per language, from five places:
 
-Build 40 to 60 searches, at least half of them with four words or more. Don't invent them:
+1. **Common sense.** The tasks, problems and needs from step 1, as a person would type them. Searches in a store are short and look for an app, not for information.
+2. **Suggestions of the store.** Type each word in the search of Google Play, alone, followed by each letter and with verbs. Do it in each country. Don't use web search suggestions: people there look for information.
+3. **Rivals.** Words that repeat in their titles, short descriptions and full descriptions.
+4. **Reviews.** How users call the app and what they ask for.
+5. **`list_keywords`** (free), the words MobSI follows in each country.
 
-- **Suggestions of the store.** What Google Play suggests when someone types a word is what people search for. Try the main word alone, followed by each letter, and with verbs ("watch", "download", "app to"), in each country. Read the suggestions by typing in the search box with a browser, or with the request that the page itself makes.
-- **Titles of the rivals.** The words that several of them repeat.
-- **Reviews.** How users describe the app and what they ask for.
-- **The words MobSI follows**, with `list_keywords` (free).
+Then combine the words that work into new phrases, and check them in the suggestions too.
 
-Include the name of the app. Note where it comes in the suggestions, because a well-known name is an asset.
+If few words come up, the niche is new, unpopular or people search by brand. Say which one it is. For the App Store, suggest that the user looks at the keyword ideas in Apple Ads.
 
-## 4. Positions, for the app and for everybody else
+## 3. Clean and sort the keywords
+
+**Remove** what isn't relevant. Open the results of each search: if the apps there do something else, the word is out, even if it is popular. Remove brands of others and words that aren't true for the app.
+
+**Classify** the rest:
+
+- **Demand:** high, medium or low. Neither MobSI nor the public pages have search volume. If the user has it from an ASO tool, or the popularity of Apple Ads (from 5 to 100), use it and say so. Without it, call it a guess, and base it on whether the store suggests the word, how early, and in how many countries. Never invent a number.
+- **Length:** one or two words, or three and more. Short ones have more demand and more rivals. Long ones say better what the person wants.
+- **Brand or function:** a person who types a function is still choosing.
+
+**Prioritize:** relevance first, then demand, then how hard it is. A new or small app starts with the long, precise ones. An app that is already on the first page goes for the bigger ones.
+
+## 4. Positions and real rivals
 
 Start with the words MobSI follows. `rank` is the exact position:
 
@@ -59,91 +65,170 @@ Start with the words MobSI follows. `rank` is the exact position:
 {"store": "playstore", "query": {"v": 1, "filters": [{"op": "keyword", "keyword": "asistente de ia", "country": "ES", "top": 50}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "keyword_asc"}
 ```
 
-For the rest, read `https://play.google.com/store/search?q=<words>&c=apps&hl=<language>&gl=<country>` and number the apps in order, without repeating any. Save the **whole list** of every search, not only the position of the app. Then work out:
+For the rest, read `https://play.google.com/store/search?q=<words>&c=apps&hl=<language>&gl=<country>` and number the apps in order, without ads and without repeating any. Save the **whole list** of every search. Then work out, for each country:
 
-- in how many searches without a brand the app is first, 2 to 5, 6 to 10, 11 to 20, lower or absent, in each country. The first five places give good visibility, and up to 20 there is potential
-- the same for short and for long searches
-- who comes first for the name of the app. Someone else there is a problem to solve
-- the count of the first 10 for every other app. **The ones with the highest count are the real rivals**, and they are often not the biggest ones
-- which small apps are above the app, comparing the installs in the store
-- which words the first three have in their titles that the app doesn't. It is a sign, not proof
+- in how many searches the app is first, 2 to 5, 6 to 10, 11 to 20, lower or absent
+- the same count for every other app. **The ones with the highest count are the real rivals**, and often they aren't the ones the user has in mind
+- who comes first for the name of the app
+- which words the first three have in the title that the app doesn't. It is a sign, not proof
+
+Give each word its next step:
+
+| Position today | What to do |
+| --- | --- |
+| 1 to 5 | Keep it. Don't take it out of the texts |
+| 6 to 20 | Push it first: move it to a field with more weight |
+| 21 or lower | Add it to the short or full description and wait for the next round |
+| Absent and relevant | It is missing from the texts or it is too hard. Try a longer version of it |
 
 If an app isn't in the list, write that it isn't among the results shown, and how many there were. The order of a `text` or `title` search in MobSI is not the position in the store.
 
-## 5. Choose the words to attack
+## 5. Write the texts
 
-Sort them in groups and say where each word goes (title, short description, full description or screenshot):
+Fields don't weigh the same, so the best words go to the title. Count the characters with a program, use as many as you can and never go over.
 
-1. **With a good position:** the app is between 6 and 20 and the word describes it well.
-2. **With less competition:** few rivals are among the first 10. Open the list before you trust it: a word without rivals can belong to giants such as Netflix.
-3. **Of the rivals:** most of them are there and the app isn't. Look for the word that repeats.
-4. **Leave out:** the results are another kind of app, the word isn't true for the app, or it is the brand of someone else.
+### Google Play
 
-There is no search volume in these sources. Say it, and don't make up a number or a score that looks like one.
+| Field | Limit | Counts for the search |
+| --- | --- | --- |
+| Title | 30 | Yes, the most |
+| Short description | 80 | Yes |
+| Full description | 4,000 | Yes |
 
-## 6. Charts
+- **Title:** brand plus the most important keyword, easy to remember. No emoji, no capitals unless the brand has them, and no "best", "top", "free" or "no ads".
+- **Short description:** it continues the title and tells the main benefit with one or two keywords. It can repeat a word of the title if it reads well. Google asks for no emoji and no calls such as "download now", so use the benefit to convince.
+- **Full description:** between 2,000 and 2,500 characters is a good length. Answer in order what the app does, which problem it solves, how it makes life easier and why it is worth it. The first lines matter most. Then short sections with lists, and a way to contact the developer.
+- **Repetition:** the same keyword about once every 250 characters at most. Write the exact phrase, not only its loose words. Count each keyword with a program, and rewrite if it sounds forced.
+- Leave out lists of words, other apps, offers, awards, number of installs, testimonials without a name and anything the app doesn't do.
 
-The position in the charts of both stores, for the app and its rivals. `top` goes up to 200 on Google Play and 100 on the App Store:
+### App Store
+
+| Field | Limit | Counts for the search |
+| --- | --- | --- |
+| Name | 30 | Yes, the most |
+| Subtitle | 30 | Yes |
+| Keyword field | 100 | Yes, and only the developer sees it |
+| Promotional text | 170 | No. It can change without a new version |
+| Description | 4,000 | No. Write it only to convince |
+
+- Apple joins words of the name, subtitle and keyword field **of the same language**. So write single words, separated by commas and without spaces, and check that every important phrase can be formed.
+- Don't repeat a word between the three fields. Leave out the category, plurals of words you already have, "app", and filler such as "the", "for" or "with".
+- Plurals don't work the same in every language. If the plural is an important search, check it.
+- **More languages, more space.** Most countries read two or more languages, each one with its own fields: for example, Mexico also reads English (UK), and the United States also reads Spanish (Mexico). Check the current list before using it. Words of different languages don't join, so keep both halves of a phrase in the same one.
+- MobSI doesn't have the keyword field. Ask the user for it, or propose a new one.
+
+### For both
+
+Give one title and one alternative, and a table with each keyword and the field where it went. Adapt the texts to each country with the words of its own suggestions, don't only translate them. Use only functions that the listing or the reviews confirm.
+
+Check for the usual mistakes, in the current listing and in yours: no keywords in the title, empty subtitle, repeated words in the App Store, stuffed description on Google Play, screenshots without captions, one language for every country.
+
+## 6. Icon, screenshots and video
+
+People who search by function choose with their eyes. Download the images of the app and of three rivals (the leader, one of the same size and one that grows) and **open them**. If you can't see images, say so and don't judge them.
+
+For each app: what does a person understand in three seconds? Is it clear, simple, logical, current, and do the icon, the screenshots and the app look like the same product?
+
+- **Icon:** one simple idea that works very small and on light and dark backgrounds, in the colors of the brand. It doesn't have to be the logo. Avoid text. Put it next to the icons of the first ten results: it either follows the code of the niche or clearly breaks it. Both are valid, and in between it gets lost.
+- **Screenshots:** the first ones appear in the search, so they carry the main benefit. One idea in each, in order of importance, with a short caption about what the person gets. Vertical shows more at a glance, and horizontal suits games. Show the real app. On Google Play: two to eight for phones, at least four of 1080 pixels to be recommended, text under 20% of the image and no "download now".
+- **Video:** real use from the first seconds, understandable without sound. On Google Play only the first 30 seconds play on their own.
+- Look for dates, blurred parts and names of other companies.
+- Plan versions for holidays or seasons, if the niche has them.
+
+### Brief for the designer
+
+If something has to change, write it so that a designer can start today:
+
+1. who the user is, what they like and what they want to solve
+2. what to make, for which store, with sizes
+3. each screenshot in order: screen of the app, caption and a second option for the caption
+4. two color options that work for the icon and the screenshots together
+5. examples from rivals and from other niches, with what to take from each one
+6. what is needed: original screens, logo, fonts and brand rules
+
+### A/B tests
+
+Propose the first two tests. One element at a time, with options that are really different, for at least one full week and without campaigns or holidays in the middle. Compare before, during and after. Google Play has experiments in Play Console, and the App Store has product page optimization. A small app may not have enough visits for a clear answer, and no test is a guarantee.
+
+## 7. Rating and reviews
+
+They change the conversion and also the position. Some people filter by 4 stars or more, so under 4.0 this goes before the texts.
+
+Use `search_reviews`. If its `total` is 0, read the newest ones on the store page, about 150. Read the ones with 1 and 2 stars one by one and give:
+
+- the rating next to the rivals, in each country
+- the main complaints, with how many of the critical reviews mention each one and a short quote
+- what people like most, in their words: use it in the screenshots
+- the share with an answer from the developer, next to the leader
+
+Then the plan:
+
+- **Answer** fast, starting with the negative ones and after every update. Each answer is personal and polite, admits the mistake, says what was fixed and never argues. Everybody who opens the page reads it. Write answers for the three most common complaints.
+- **Ask for a rating** after the person finishes something that went well, such as a level or a task. Never on the first opening, during the tutorial or in the middle of something urgent. Don't insist, and use the dialog of each store. Don't ask "do you like the app?" before it, because Google doesn't allow it.
+- **Report** spam and offensive reviews. Never buy reviews or offer something for them.
+
+A problem that stops people from using the app goes above any change in the listing.
+
+## 8. Charts and featuring
+
+Not everybody comes from the search. People also find apps in charts, similar apps and collections. See the charts of both stores for the app and its rivals. `top` goes up to 200 on Google Play and 100 on the App Store:
 
 ```json search_apps
 {"store": "playstore", "query": {"v": 1, "filters": [{"op": "ranking", "country": "AR", "chart": "top_free", "category": "PRODUCTIVITY", "top": 200}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "ranking_asc"}
 ```
 
-If nobody but a giant is there, one sentence is enough.
+MobSI doesn't say if an app was featured. Judge if it is ready to ask for it, and mark what is missing:
 
-## 7. Compare the whole listing
+- rating of 4.0 or more, and recent and constant updates
+- stable and fast. The user can see it in Android vitals
+- good design, easy to use and accessible
+- a careful listing, translated and adapted to each country
+- something new to tell: a launch, a big update, a season or a technology of the platform
 
-Take three rivals: the leader, one of the app's size and one that grows. Compare title and its length, short description, full description, screenshots, video and local rating.
+If it is ready, draft the request: what the app does and why now, what is new, the story of the team, countries and languages, how it earns money, marketing plans and links. On the App Store it goes in Featuring Nominations of App Store Connect, at least two weeks before and up to three months for a bigger chance. Nobody can promise it. If the app isn't ready, one sentence is enough.
 
-**Look at the images.** Download the icon and the screenshots and open them. For each app, say what a person understands in three seconds: is there text, does it name a benefit, is it readable, does it look old? Look for dates, blurred parts, names of other companies and a size under 1080 pixels. If you can't see images, say so and don't judge them.
+## 9. Measure and repeat
 
-Check against the rules of Google Play:
+ASO is a cycle: research, write, publish, measure and change again.
 
-- title up to 30 characters, short description up to 80, full description up to 4,000
-- no "free", "no ads", rankings, prices or emoji in the title
-- no brands of others, no lists of keywords, no testimonials without a name
-- two to eight phone screenshots, with text under 20% of the image, and at least four of 1080 pixels to be recommended by the store
+**KPIs,** with today's figure and a goal. A goal is not a forecast:
 
-The App Store has 30 characters for the name, 30 for the subtitle and 100 for the keyword field, which only the developer can see. There, the description doesn't count for the search. Don't repeat words between the three fields, and leave out words such as "app", "free" or "the".
+- from outside: searches in the first 5, 10 and 20, position in charts, rating, share of critical reviews and share answered
+- from the console of the user: impressions, visits to the page, installs, conversion and retention. Ask for them, separated by search and browse. Without them, say that the conversion is unknown
 
-## 8. Rating and reviews
+**Read the result:**
 
-Use `search_reviews`. If its `total` is 0, read the newest ones on the store page, about 150. Read the ones with 1 and 2 stars one by one and count the themes by hand. Give:
+| What happens | What to change |
+| --- | --- |
+| Few impressions | Keywords and texts |
+| Many impressions, few visits or installs | Icon, first screenshots and rating |
+| Many installs, low retention | The app, or a listing that promises something else |
 
-- the main complaint, with how many of the critical reviews mention it and a short quote
-- what people like most, in their words: that is what the screenshots should say
-- the share with an answer from the developer, next to the leader
+**Rounds:**
 
-A problem that stops people from using the app goes above any change in the texts.
+1. Publish the new texts and see for which searches the app appears.
+2. After about four weeks, keep the words that respond, move them to stronger fields and change the ones that didn't move.
+3. Work on the images with A/B tests.
 
-## 9. Write the new listing
+Also repeat it when a season comes, when a rival changes its listing or when a paid campaign starts. Don't change texts and images at the same time, or nobody will know what worked.
 
-Give it ready to copy, in the language of the users and with the number of characters counted by a program:
-
-- one title and one alternative
-- the short and the full description, with the words of the first groups in natural sentences
-- the order of the screenshots, with the text of each one
-- the name, subtitle and keyword field of the App Store, if the app is there
-- a version for each country, if they use different words
-- an idea for the icon, only if it has a problem
-
-Use only functions that the listing or the reviews confirm, and list what the user has to check before publishing. If the app offers content of others, remind them that they need the rights, without accusing them.
+**Hypotheses.** Write three to five as "if we change X, Y will improve, because Z", with the figure that proves it and the date to look at it. Test each one alone, and then together. Look for them in: icon, first screenshots, title, short description, structure of the full description, keyword field, "what's new", size of the app and how often it updates next to its rivals, names of in-app purchases and events, answers to reviews, and new countries.
 
 ## 10. The report
 
 Write it in the user's language, as a document if you can make one:
 
-1. **Summary:** the finding in one sentence with its numbers, and a table with three to five changes in order: what, why and effort.
-2. **Is ASO worth it:** the three factors of the category and what they mean for the app.
-3. **Visibility:** the searches by range of position, one column per country.
-4. **Words:** a table for each group, one row per word and one column per country.
-5. **Who owns the first places:** apps by number of searches in the first 10, with their installs.
-6. **The listing next to its rivals,** with the concrete problems.
-7. **Rating and reviews.**
-8. **The new listing.**
-9. **Plan in three rounds:** appear in more searches, focus on the ones that respond, and then get more installs from them. Texts first and images later, with about four weeks between them. Play Console can test icon, screenshots and descriptions. Add three or four hypotheses with the way to check each one, and today's figures with a goal. A goal is not a forecast.
-10. **Sources and limits:** MobSI, the store page or Asodesk for each block, and the date. Positions change by day and by person. Impressions, visits, installs and conversion are only in the developer's console, so ask for them.
+1. **Summary:** the main finding with its numbers, and three to five changes in order, with why and how much effort.
+2. **The app and its audience.**
+3. **Keywords:** a table with word, demand, length, position in each country, who is above and where it goes.
+4. **Visibility and real rivals.**
+5. **New texts, ready to copy,** for each store, with the characters counted.
+6. **Images:** problems, brief for the designer and first tests.
+7. **Rating and reviews:** themes and answers ready to use.
+8. **Charts and featuring.**
+9. **Plan:** rounds, hypotheses and KPIs.
+10. **Sources and limits:** where each figure comes from and its date. Positions change by day and by person. What is an opinion says so. If the app offers content of others, remind the user that they need the rights, without accusing them.
 
-Before you send it, reread it as the owner of the app would. If a section doesn't lead to a change, cut it.
+Before you send it, check that no text goes over its limit, that every keyword of the first group is in some field, and that every promise is true. If a section doesn't lead to a change, cut it.
 
 Then offer to repeat the same searches in four weeks, and to follow the app and its rivals with [app-watch](../app-watch/SKILL.md).

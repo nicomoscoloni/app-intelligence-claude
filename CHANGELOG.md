@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.10.0
+
+- `aso-report` covers the whole cycle: collecting and sorting keywords, positions and real rivals, texts for each store, icon and screenshots with a brief for the designer, A/B tests, ratings and reviews, featuring, and a plan with hypotheses and KPIs.
+
 ## 1.9.0
 
-- `aso-report` follows the method of the ASO Index by Asodesk: whether ASO is worth it for the category, visibility by range of position, groups of keywords and a plan in three rounds.
+- `aso-report` shows the visibility by range of position, groups the keywords and gives a plan in three rounds.
 
 ## 1.8.0
 

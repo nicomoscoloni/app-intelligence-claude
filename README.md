@@ -121,7 +121,7 @@ Recipes are [Agent Skills](https://agentskills.io) that teach your agent to do a
 | Recipe | Use it to | Try saying |
 | --- | --- | --- |
 | [**my-app-report**](skills/my-app-report/SKILL.md) | Get the full picture of one app from its id: growth, updates, rivals, search positions, audience and reviews | *"Give me a full report of com.example.app"* |
-| [**aso-report**](skills/aso-report/SKILL.md) | See where it appears in store searches, who is above it and why, and get a new listing ready to copy | *"How is the ASO of com.example.app?"* |
+| [**aso-report**](skills/aso-report/SKILL.md) | Find the right keywords, see who is above it and why, and get new texts, a brief for the images and a plan to measure it | *"How is the ASO of com.example.app?"* |
 | [**app-teardown**](skills/app-teardown/SKILL.md) | Analyze an app next to its competitors | *"Do a teardown of this app"* |
 | [**find-app-leads**](skills/find-app-leads/SKILL.md) | Turn your ideal customer into a list of apps, with a reason to contact each one | *"Find apps that need our SDK"* |
 | [**sdk-market**](skills/sdk-market/SKILL.md) | Measure which SDKs are winning and losing apps | *"Who is gaining share in attribution?"* |
