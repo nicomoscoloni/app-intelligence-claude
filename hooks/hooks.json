@@ -1,5 +1,5 @@
 {
-  "description": "Offers the MobSI sign-in once, in the first session after installing the plugin.",
+  "description": "Asks for the free MobSI sign-up once, in the first session after installing the plugin.",
   "hooks": {
     "SessionStart": [
       {

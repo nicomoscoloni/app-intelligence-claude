@@ -8,7 +8,7 @@ import { VERSION } from "./version.js";
 /** How long a client waits at startup for the live tools before it gets the bundled ones. */
 const CATALOG_TIMEOUT_MS = 5_000;
 
-export const NO_KEY_MESSAGE = `No MobSI API key is configured. Create one at ${APP_URL}/api-keys, set it as MOBSI_API_KEY in the configuration of this MCP server and restart the client. Paid tools also need the API & MCP plan (${APP_URL}/billing).`;
+export const NO_KEY_MESSAGE = `No MobSI API key is configured. If the user has no MobSI account, ask them to create a free one at ${APP_URL}/sign-up: it needs no card and includes 7 days of the MCP with $1 of credits every day. Then create a key at ${APP_URL}/api-keys, set it as MOBSI_API_KEY in the configuration of this MCP server and restart the client. After the free days, paid tools need the API & MCP plan (${APP_URL}/billing).`;
 
 const failed = (text: string): CallToolResult => ({ isError: true, content: [{ type: "text", text }] });
 
