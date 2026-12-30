@@ -3,7 +3,7 @@
   "name": "io.github.netsocks/mobsi-mcp",
   "title": "MobSI",
   "description": "Google Play and App Store data: search apps, companies, SDKs and developer contacts.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "websiteUrl": "https://mobsi.store",
   "repository": {
     "url": "https://github.com/netsocks/mobsi-mcp",
@@ -27,7 +27,7 @@
     {
       "registryType": "npm",
       "identifier": "mobsi-mcp",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {

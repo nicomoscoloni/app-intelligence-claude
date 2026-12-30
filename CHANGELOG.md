@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- New recipe: `my-app-report`, a full report of one app from its id.
+
 ## 1.4.0
 
 - New recipe: `transferred-apps`, for apps that moved to another developer account.
