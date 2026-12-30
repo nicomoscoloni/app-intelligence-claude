@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- `aso-report` follows the method of the ASO Index by Asodesk: whether ASO is worth it for the category, visibility by range of position, groups of keywords and a plan in three rounds.
+
 ## 1.8.0
 
 - `aso-report` is rebuilt: real searches taken from the suggestions of the store, positions of the app and all its rivals by country, the listing compared with its images, what reviews say, new texts ready to copy and a plan to measure them.

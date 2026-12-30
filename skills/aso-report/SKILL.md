@@ -17,9 +17,32 @@ Call `get_app` and `get_app_audience`. Pick the two or three countries with most
 
 Look for the app in the other store too, with the `title` filter, and compare both listings.
 
-## 2. Find the words people use
+## 2. Is ASO worth it for this app?
 
-Build 30 to 40 searches. Don't invent them:
+Answer it before the details, with the three factors of the [ASO Index 2022](https://asodesk.com/blog/wp-content/themes/asodesk/img/content/ASO-Index-2022-Which-apps-need-ASO.pdf) by Asodesk: how many downloads of the category come from the search, how many searches have no brand, and how many people who see an app download it. Averages of seven countries:
+
+| Category | From search | Without a brand | Conversion |
+| --- | --- | --- | --- |
+| Education | 71.24% | 62.93% | 4.60% |
+| Entertainment | 35.71% | 43.71% | 2.81% |
+| Finance | 78.98% | 46.87% | 5.24% |
+| Health & Fitness | 30.52% | 70.53% | 3.58% |
+| Lifestyle | 26.58% | 31.82% | 3.26% |
+| Music | 88.05% | 49.29% | 3.94% |
+| Photo & Video | 61.21% | 51.12% | 3.91% |
+| Productivity | 51.53% | 46.86% | 4.13% |
+| Shopping | 73.21% | 42.60% | 2.41% |
+| Social Networking | 57.61% | 29.61% | 2.98% |
+| Utilities | 67.37% | 64.54% | 4.77% |
+| Average | 64.7% | 45.83% | 3.81% |
+
+The PDF has the other categories and the figures of the USA, the UK, China, Japan, France, Spain and Australia. They are from the **App Store in 2022**. Say so every time, and never show them as data of the app or of Google Play. Then look at the niche: if the suggestions for its main word are names of apps, people search by brand, and if they are phrases, there is room.
+
+End with what it means: work more on words, on conversion or on the brand.
+
+## 3. Find the words people use
+
+Build 40 to 60 searches, at least half of them with four words or more. Don't invent them:
 
 - **Suggestions of the store.** What Google Play suggests when someone types a word is what people search for. Try the main word alone, followed by each letter, and with verbs ("watch", "download", "app to"), in each country. Read the suggestions by typing in the search box with a browser, or with the request that the page itself makes.
 - **Titles of the rivals.** The words that several of them repeat.
@@ -28,7 +51,7 @@ Build 30 to 40 searches. Don't invent them:
 
 Include the name of the app. Note where it comes in the suggestions, because a well-known name is an asset.
 
-## 3. Positions, for the app and for everybody else
+## 4. Positions, for the app and for everybody else
 
 Start with the words MobSI follows. `rank` is the exact position:
 
@@ -38,24 +61,27 @@ Start with the words MobSI follows. `rank` is the exact position:
 
 For the rest, read `https://play.google.com/store/search?q=<words>&c=apps&hl=<language>&gl=<country>` and number the apps in order, without repeating any. Save the **whole list** of every search, not only the position of the app. Then work out:
 
-- in how many searches without a brand the app is among the first 10, in each country
-- the same count for every other app. **The ones with the highest count are the real rivals**, and they are often not the biggest ones
+- in how many searches without a brand the app is first, 2 to 5, 6 to 10, 11 to 20, lower or absent, in each country. The first five places give good visibility, and up to 20 there is potential
+- the same for short and for long searches
+- who comes first for the name of the app. Someone else there is a problem to solve
+- the count of the first 10 for every other app. **The ones with the highest count are the real rivals**, and they are often not the biggest ones
 - which small apps are above the app, comparing the installs in the store
 - which words the first three have in their titles that the app doesn't. It is a sign, not proof
 
 If an app isn't in the list, write that it isn't among the results shown, and how many there were. The order of a `text` or `title` search in MobSI is not the position in the store.
 
-## 4. Choose the words to attack
+## 5. Choose the words to attack
 
-Sort them in three groups and say where each word goes (title, short description, full description or screenshot):
+Sort them in groups and say where each word goes (title, short description, full description or screenshot):
 
-1. **First:** the app is between 6 and 20, the word describes it well and the store suggests it.
-2. **Next:** it fits, but the app is far down or absent.
-3. **Leave out:** the results are another kind of app, the word isn't true for the app, or it is the brand of someone else.
+1. **With a good position:** the app is between 6 and 20 and the word describes it well.
+2. **With less competition:** few rivals are among the first 10. Open the list before you trust it: a word without rivals can belong to giants such as Netflix.
+3. **Of the rivals:** most of them are there and the app isn't. Look for the word that repeats.
+4. **Leave out:** the results are another kind of app, the word isn't true for the app, or it is the brand of someone else.
 
 There is no search volume in these sources. Say it, and don't make up a number or a score that looks like one.
 
-## 5. Charts
+## 6. Charts
 
 The position in the charts of both stores, for the app and its rivals. `top` goes up to 200 on Google Play and 100 on the App Store:
 
@@ -65,7 +91,7 @@ The position in the charts of both stores, for the app and its rivals. `top` goe
 
 If nobody but a giant is there, one sentence is enough.
 
-## 6. Compare the whole listing
+## 7. Compare the whole listing
 
 Take three rivals: the leader, one of the app's size and one that grows. Compare title and its length, short description, full description, screenshots, video and local rating.
 
@@ -78,9 +104,9 @@ Check against the rules of Google Play:
 - no brands of others, no lists of keywords, no testimonials without a name
 - two to eight phone screenshots, with text under 20% of the image, and at least four of 1080 pixels to be recommended by the store
 
-The App Store has 30 characters for the name, 30 for the subtitle and 100 for the keyword field, which only the developer can see.
+The App Store has 30 characters for the name, 30 for the subtitle and 100 for the keyword field, which only the developer can see. There, the description doesn't count for the search. Don't repeat words between the three fields, and leave out words such as "app", "free" or "the".
 
-## 7. Rating and reviews
+## 8. Rating and reviews
 
 Use `search_reviews`. If its `total` is 0, read the newest ones on the store page, about 150. Read the ones with 1 and 2 stars one by one and count the themes by hand. Give:
 
@@ -90,29 +116,33 @@ Use `search_reviews`. If its `total` is 0, read the newest ones on the store pag
 
 A problem that stops people from using the app goes above any change in the texts.
 
-## 8. Write the new listing
+## 9. Write the new listing
 
 Give it ready to copy, in the language of the users and with the number of characters counted by a program:
 
 - one title and one alternative
-- the short and the full description, with the words of the first group in natural sentences
+- the short and the full description, with the words of the first groups in natural sentences
 - the order of the screenshots, with the text of each one
+- the name, subtitle and keyword field of the App Store, if the app is there
+- a version for each country, if they use different words
 - an idea for the icon, only if it has a problem
 
 Use only functions that the listing or the reviews confirm, and list what the user has to check before publishing. If the app offers content of others, remind them that they need the rights, without accusing them.
 
-## 9. The report
+## 10. The report
 
 Write it in the user's language, as a document if you can make one:
 
 1. **Summary:** the finding in one sentence with its numbers, and a table with three to five changes in order: what, why and effort.
-2. **Words:** a table for each group, one row per word and one column per country.
-3. **Who owns the first places:** apps by number of searches in the first 10, with their installs.
-4. **The listing next to its rivals,** with the concrete problems.
-5. **Rating and reviews.**
-6. **The new listing.**
-7. **Plan:** texts first and images later, so each effect can be seen, with about four weeks between them. Play Console can test icon, screenshots and descriptions. Add today's figures and a goal for each one, and say that a goal is not a forecast.
-8. **Sources and limits:** MobSI or the store page for each block, and the date. Positions change by day and by person. Conversion and installs by search are only in the developer's console.
+2. **Is ASO worth it:** the three factors of the category and what they mean for the app.
+3. **Visibility:** the searches by range of position, one column per country.
+4. **Words:** a table for each group, one row per word and one column per country.
+5. **Who owns the first places:** apps by number of searches in the first 10, with their installs.
+6. **The listing next to its rivals,** with the concrete problems.
+7. **Rating and reviews.**
+8. **The new listing.**
+9. **Plan in three rounds:** appear in more searches, focus on the ones that respond, and then get more installs from them. Texts first and images later, with about four weeks between them. Play Console can test icon, screenshots and descriptions. Add three or four hypotheses with the way to check each one, and today's figures with a goal. A goal is not a forecast.
+10. **Sources and limits:** MobSI, the store page or Asodesk for each block, and the date. Positions change by day and by person. Impressions, visits, installs and conversion are only in the developer's console, so ask for them.
 
 Before you send it, reread it as the owner of the app would. If a section doesn't lead to a change, cut it.
 
