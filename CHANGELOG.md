@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.0
+
+- `aso-report` reads the listing and the screenshots of each country with `country` in `get_app`, and collects keywords from the suggestions of the store with `list_keywords`.
+- `aso-report`, `my-app-report` and `review-insights` narrow the reviews before asking for them, because each review returned is charged.
+- The catalog and the tool docs are up to date with the server.
+
 ## 1.12.0
 
 - `aso-report` and `my-app-report` take every fact from MobSI and never open store pages or search the web. What MobSI does not have is written as missing.

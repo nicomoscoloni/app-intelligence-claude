@@ -32,16 +32,16 @@ Prefer rivals with users in the same countries or the same language, and include
 
 Leave out the developer's other apps, or show them apart. Skip copies with almost no installs.
 
-Then give the total and wait for a yes. For each app, the app itself included: `get_app`, `get_app_downloads` and `get_app_audience`. For the reviews: about ten pages for the main app and one for each competitor. Updates per quarter take one more page of reviews per month. Offer a short version without the last two. Before giving the total, ask for one page of reviews of the main app: if `total` is 0, take the reviews and the updates out of the plan.
+Then give the total and wait for a yes. For each app, the app itself included: `get_app`, `get_app_downloads` and `get_app_audience`. For the reviews: about ten pages for the main app and one for each competitor. Updates per quarter take one more search of reviews per month. Reviews are charged one by one, so a full page of 50 is among the most expensive calls: take the price from `get_usage`. Offer a short version without the last two. Before giving the total, ask for the reviews of the main app from the last few days: if `total` is 0 even for a longer period, take the reviews and the updates out of the plan.
 
 ## 3. Get the data
 
 **Downloads.** `get_app_downloads` for all. Compare installs **per day** in the current month with the same month a year ago, because the month is partial and there are seasons. Add the installs per day of each quarter. Use `gained`, which already leaves out the corrections of the store listed in `adjustments`. If a rival has less than a year of data, say since when instead of giving a yearly change. On the App Store the counter is reviews, so say it.
 
-**Releases and updates.** `released` and `updated` come in `get_app`. MobSI has no list of past versions, but each review says the version of the app. Read one page per month, the newest of each, and take the highest version:
+**Releases and updates.** `released` and `updated` come in `get_app`. MobSI has no list of past versions, but each review says the version of the app. Read the last days of each month and take the highest version. Use a shorter window if the app gets many reviews:
 
 ```json search_reviews
-{"store": "playstore", "app": {"bundleId": "com.example.app"}, "since": "2026-01-01", "until": "2026-01-31", "sort": "newest"}
+{"store": "playstore", "app": {"bundleId": "com.example.app"}, "since": "2026-01-30", "until": "2026-01-31", "sort": "newest"}
 ```
 
 - If the numbers go one by one, such as 3.64, 3.65 and 3.66, the updates of a quarter are the last number minus the one at the end of the quarter before. Say it is worked out from the version numbers.
@@ -73,7 +73,7 @@ Do it in the one to three countries that matter most to the app. `search_apps` w
 {"store": "playstore", "query": {"v": 1, "filters": [{"op": "keyword", "keyword": "asistente de ia", "country": "ES"}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "keyword_asc"}
 ```
 
-Each word and country is one call, so include them in the total before asking for a yes. `list_keywords` (free) gives ideas of words.
+Each word and country is one call, so include them in the total before asking for a yes. `list_keywords` gives ideas of words: free, the ones that MobSI reads every day, and with `"source": "store"` (paid), what the search box of the store suggests for the start of a word.
 
 Then:
 

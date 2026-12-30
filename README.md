@@ -341,7 +341,7 @@ Your agent chooses among them on its own. You only need this list to know what i
 | [`request_sdk_analysis`](docs/tools.md#request_sdk_analysis) | Analyze the latest version of an app again, on demand |
 | [`get_sdk_analysis_status`](docs/tools.md#get_sdk_analysis_status) | How that analysis is going |
 | [`get_app_downloads`](docs/tools.md#get_app_downloads) | Installs (or App Store reviews) over time, by day and by month |
-| [`list_keywords`](docs/tools.md#list_keywords) | Keywords tracked in a country, to search apps by their rank |
+| [`list_keywords`](docs/tools.md#list_keywords) | What the store suggests while someone types, and the keywords tracked in a country |
 
 **Companies and contacts**
 

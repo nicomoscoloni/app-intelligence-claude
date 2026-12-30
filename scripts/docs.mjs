@@ -26,7 +26,7 @@ const SUMMARIES = {
   get_app_downloads: "Installs (or App Store reviews) over time, by day and by month",
   request_sdk_analysis: "Analyze the latest version of an app again, on demand",
   get_sdk_analysis_status: "How that analysis is going",
-  list_keywords: "Keywords tracked in a country, to search apps by their rank",
+  list_keywords: "What the store suggests while someone types, and the keywords tracked in a country",
   search_reviews: "What users write in store reviews, by words, stars, date and language or country",
   search_companies: "Find app companies by name, country, size and number of apps",
   get_company: "One company: its totals, its profile and what its apps add up to",

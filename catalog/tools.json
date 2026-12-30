@@ -1,10 +1,10 @@
 {
- "instructions": "MobSI sells Play Store and App Store data per call (apps, the companies that publish them, the SDKs inside them, and the ad publishers they earn through), paid from the account's prepaid credits. 1,000 credits = $1. Prices, balances, caps and what each call cost are in credits; the `Micros` fields next to them are the same amounts in micro-dollars (1 credit = 1,000). A new account uses the MCP free for its first 7 days, with 1,000 credits a day, and starts with 200 credits in its balance to try developer contacts and SDK analyses; after the free days, paid calls need the API & MCP plan ($5.00 a month, 3,000 credits a day). A call refused with subscription_required or email_verification_required brings the link that fixes it: show it to the user. Paid calls are first paid from the included credits of the day (reset at 00:00 UTC) and then from the balance; a developer contact (get_developer_contact) always costs 5 credits from the balance and is free again once unlocked, and a new SDK analysis (request_sdk_analysis) 50 credits from the balance, returned if the analysis fails. Each paid result includes `usage` with what that call cost. get_usage shows the balance, today's included credits and the monthly spend caps of this API key and of the account, and list_charged_requests lists every charged request one by one (its id is the `usage.requestId` of that call): a paid call that would go over a cap fails with key_spend_limit_reached or account_spend_limit_reached and nothing is charged (only the account owner can raise a cap). To search: call list_filter_options for the store first, with `subject` apps (the default), companies, sdks or publishers, and build `query.filters` from it. In search_apps filters can be combined with nested `and`, `or` and `not` groups (`{ operator, value: [...] }`), so one search can ask for alternatives instead of paying for several. search_apps and get_app are for apps, get_app_downloads for an app's download history, get_app_audience for its audience by country, gender, age and device, get_app_videos for its YouTube videos, search_reviews for its store reviews (or those of every app in the store) by words, stars, language or country and dates, and request_sdk_analysis to have its SDKs analyzed again from its latest version (paid, it ends in minutes; follow it with get_sdk_analysis_status, free); search_companies and get_company for companies (developers); list_sdks and get_sdk for SDKs with their app counts, get_sdk_adoption for how many apps added and removed an SDK each month, list_sdk_changes for the latest of those apps, and compare_sdks to put 2 to 4 SDKs side by side; search_publishers and get_publisher for ad publishers (accounts in ad networks), by a Google publisher id (`pub-…`), an AdMob app id or a name: the `publisher` filter of search_apps gives their apps, and its `admobAppIdKind` filter the apps left with Google's test id or an invalid one. Use search_sdks_catalog (free) to get SDK ids for the `sdk` filter of search_apps, and list_keywords (free) for the keywords we read every day in a country. To know how apps rank in the store search for any keyword, on the Play Store or the App Store, call search_apps with its `keyword` filter: it reads the store at that moment and gives each position in `rank`. For the contacts of many apps call search_apps with `include: [\"contact\"]` (up to 30 apps per page, one charge per developer whose contact the call unlocks; contacts already unlocked are free), or get_developer_contact for a single developer. Ask the user before running many paid calls. To watch apps, companies or SDKs over time: follow_in_radar follows one and follow_search_in_radar follows an app search (free, like unfollow_in_radar, list_radar_follows and list_radar_searches; a keyword followed with follow_in_radar is searched in the store every day with the account's credits, so follow only the ones the user asked for), get_radar_summary counts their changes for free, and list_radar_changes opens them (1 credit per change, 0.2 credits for one already opened); with `scope: \"market\"` both work on the biggest apps of each store without following them. Paid tools take an optional `idempotencyKey` (a new UUID per call): if a call times out, retry it with the same key and the same arguments to get its result without paying twice.",
+ "instructions": "MobSI sells Play Store and App Store data per call (apps, the companies that publish them, the SDKs inside them, and the ad publishers they earn through), paid from the account's prepaid credits. 1,000 credits = $1. Prices, balances, caps and what each call cost are in credits; the `Micros` fields next to them are the same amounts in micro-dollars (1 credit = 1,000). A new account uses the MCP free for its first 7 days, with 1,000 credits a day, and starts with 200 credits in its balance to try developer contacts and SDK analyses; after the free days, paid calls need the API & MCP plan ($5.00 a month, 3,000 credits a day). A call refused with subscription_required or email_verification_required brings the link that fixes it: show it to the user. Paid calls are first paid from the included credits of the day (reset at 00:00 UTC) and then from the balance; a developer contact (get_developer_contact) always costs 5 credits from the balance and is free again once unlocked, and a new SDK analysis (request_sdk_analysis) 50 credits from the balance, returned if the analysis fails. Each paid result includes `usage` with what that call cost (except list_keywords, which returns a plain list). get_usage shows the balance, today's included credits and the monthly spend caps of this API key and of the account, and list_charged_requests lists every charged request one by one (its id is the `usage.requestId` of that call): a paid call that would go over a cap fails with key_spend_limit_reached or account_spend_limit_reached and nothing is charged (only the account owner can raise a cap). To search: call list_filter_options for the store first, with `subject` apps (the default), companies, sdks or publishers, and build `query.filters` from it. In search_apps filters can be combined with nested `and`, `or` and `not` groups (`{ operator, value: [...] }`), so one search can ask for alternatives instead of paying for several. search_apps and get_app are for apps (get_app with `country` also reads the app's page in the store of that country), get_app_downloads for an app's download history, get_app_audience for its audience by country, gender, age and device, get_app_videos for its YouTube videos, search_reviews for its store reviews (or those of every app in the store) by words, stars, language or country and dates, and request_sdk_analysis to have its SDKs analyzed again from its latest version (paid, it ends in minutes; follow it with get_sdk_analysis_status, free); search_companies and get_company for companies (developers); list_sdks and get_sdk for SDKs with their app counts, get_sdk_adoption for how many apps added and removed an SDK each month, list_sdk_changes for the latest of those apps, and compare_sdks to put 2 to 4 SDKs side by side; search_publishers and get_publisher for ad publishers (accounts in ad networks), by a Google publisher id (`pub-…`), an AdMob app id or a name: the `publisher` filter of search_apps gives their apps, and its `admobAppIdKind` filter the apps left with Google's test id or an invalid one. Use search_sdks_catalog (free) to get SDK ids for the `sdk` filter of search_apps, and list_keywords (free) for the keywords we read every day in a country; list_keywords with `source: \"store\"` (1 credit) reads what the store's search box suggests while someone types. To know how apps rank in the store search for any keyword, on the Play Store or the App Store, call search_apps with its `keyword` filter: it reads the store at that moment and gives each position in `rank`. For the contacts of many apps call search_apps with `include: [\"contact\"]` (up to 30 apps per page, one charge per developer whose contact the call unlocks; contacts already unlocked are free), or get_developer_contact for a single developer. Ask the user before running many paid calls. To watch apps, companies or SDKs over time: follow_in_radar follows one and follow_search_in_radar follows an app search (free, like unfollow_in_radar, list_radar_follows and list_radar_searches; a keyword followed with follow_in_radar is searched in the store every day with the account's credits, so follow only the ones the user asked for), get_radar_summary counts their changes for free, and list_radar_changes opens them (1 credit per change, 0.2 credits for one already opened); with `scope: \"market\"` both work on the biggest apps of each store without following them. Paid tools take an optional `idempotencyKey` (a new UUID per call): if a call times out, retry it with the same key and the same arguments to get its result without paying twice.",
  "tools": [
   {
    "name": "search_apps",
    "title": "Search apps",
-   "description": "Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. All of them must match; to combine them another way, use groups as items: `{ operator: \"or\", value: [...] }`, `{ operator: \"and\", value: [...] }` and `{ operator: \"not\", value: [...] }`, which nest. `query` can also be one node, `{ operator: \"and\", value: [{ operator: \"installs\", value: { min: 1000000 } }, ...] }`. Pass `nextCursor` back as `cursor` for the next page. To see how apps rank in the store's own search for any keyword, on either store and today, use the `keyword` filter, like `{ op: \"keyword\", keyword: \"photo editor\", country: \"US\" }`: the store is read at that moment if nobody looked it up today, rows come in the store's order with their position in `rank`, and `keywordSearches` brings the date of the reading and how many apps the store returned. To follow one app, add the `appId` filter. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`). Pass `include: [\"contact\"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs 3 credits per call plus 0.9 credits per app returned (0.18 credits for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs 30 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 150 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).",
+   "description": "Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. All of them must match; to combine them another way, use groups as items: `{ operator: \"or\", value: [...] }`, `{ operator: \"and\", value: [...] }` and `{ operator: \"not\", value: [...] }`, which nest. `query` can also be one node, `{ operator: \"and\", value: [{ operator: \"installs\", value: { min: 1000000 } }, ...] }`. Pass `nextCursor` back as `cursor` for the next page. To see how apps rank in the store's own search for any keyword, on either store and today, use the `keyword` filter, like `{ op: \"keyword\", keyword: \"photo editor\", country: \"US\" }`: the store is read at that moment if nobody looked it up today, rows come in the store's order with their position in `rank`, and `keywordSearches` brings the date of the reading and how many apps the store returned. To follow one app, add the `appId` filter. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`). Pass `include: [\"contact\"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs 3 credits per call plus 2 credits per app returned (0.4 credits for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs 63 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 150 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -2452,7 +2452,7 @@
   {
    "name": "get_app",
    "title": "Get app details",
-   "description": "Full data of one app: store listing, ratings, estimates (monthly and daily users, ad revenue and CPM), whether it is still published, permissions, the SDKs it uses and, on the Play Store, its ad networks (from app-ads.txt) and the apps the store recommends with it. With `include: [\"contact\"]` it also brings the developer's full contact (`contact`) and unlocks that developer for your account. Identify it by `bundleId`, or by `trackId` on the App Store. `sdks.items` has one entry per SDK of the store's SDK catalog (copies of the same SDK merged, sorted by name; any id works in the `sdk` filter of search_apps and in get_sdk); `sdks.unresolved` counts detected ids the catalog does not have, and `sdks.status` is `catalog_unavailable` (with no items) when the catalog could not be read, which does not fail the call. With `keywords` (up to 5, each a keyword and a country) it also brings `keywordHistory`: the app's position in the store's search for each one, day by day, over the last 90 days. It has the days that keyword was read, which is every day while it is followed with follow_in_radar; for its position right now use the `keyword` filter of search_apps. Costs 5 credits per call (1 credit if your account already paid for this app's details and its data has not changed since), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 5 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).",
+   "description": "Full data of one app: store listing, ratings, estimates (monthly and daily users, ad revenue and CPM), whether it is still published, permissions, the SDKs it uses and, on the Play Store, its ad networks (from app-ads.txt) and the apps the store recommends with it. With `include: [\"contact\"]` it also brings the developer's full contact (`contact`) and unlocks that developer for your account. Identify it by `bundleId`, or by `trackId` on the App Store. `sdks.items` has one entry per SDK of the store's SDK catalog (copies of the same SDK merged, sorted by name; any id works in the `sdk` filter of search_apps and in get_sdk); `sdks.unresolved` counts detected ids the catalog does not have, and `sdks.status` is `catalog_unavailable` (with no items) when the catalog could not be read, which does not fail the call. With `keywords` (up to 5, each a keyword and a country) it also brings `keywordHistory`: the app's position in the store's search for each one, day by day, over the last 90 days. It has the days that keyword was read, which is every day while it is followed with follow_in_radar; for its position right now use the `keyword` filter of search_apps. With `country` (and `language`, if you want another one than the country's) it also reads the app's page in the store of that country right now and returns it in `localized`: title, descriptions, what's new, price, rating and screenshots as people see them there, which developers can change by country. Costs 5 credits per call (1 credit if your account already paid for this app's details and its data has not changed since, except with `country`), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 5 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -2567,6 +2567,16 @@
        ],
        "additionalProperties": false
       }
+     },
+     "country": {
+      "description": "ISO 3166-1 alpha-2 country, such as `AR`: also reads the app's page in the store of that country right now, and returns it in `localized`.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+     },
+     "language": {
+      "description": "With `country`: the language to read that page in, such as `es` or `pt-BR`. Without it, the country's main language on the Play Store and the store's own default for the country on the App Store.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|\\d{3}))?$"
      },
      "idempotencyKey": {
       "type": "string",
@@ -2973,7 +2983,8 @@
        {
         "type": "null"
        }
-      ]
+      ],
+      "description": "Ratings by number of stars. On the App Store it comes from an older reading than `ratings`, so it may add up to less: use it as proportions."
      },
      "audience": {
       "anyOf": [
@@ -3980,6 +3991,163 @@
        ],
        "additionalProperties": false
       }
+     },
+     "localized": {
+      "description": "Only when you asked for a `country`: the app's page in the store of that country. The fields outside `localized` are the ones we keep for the app, whatever the country.",
+      "type": "object",
+      "properties": {
+       "country": {
+        "type": "string",
+        "maxLength": 500
+       },
+       "language": {
+        "anyOf": [
+         {
+          "type": "string",
+          "maxLength": 500
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The language asked for. `null` on the App Store when the page came in the store's own default for that country, because you did not ask for one or Apple does not know it."
+       },
+       "readAt": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+        "description": "When the store was read: at most an hour ago."
+       },
+       "available": {
+        "type": "boolean",
+        "description": "Whether the store offers the app in that country. When it does not, the rest can be null."
+       },
+       "title": {
+        "anyOf": [
+         {
+          "type": "string",
+          "maxLength": 500
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "summary": {
+        "anyOf": [
+         {
+          "type": "string",
+          "maxLength": 500
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Short description (Play Store only)."
+       },
+       "description": {
+        "anyOf": [
+         {
+          "type": "string",
+          "maxLength": 20000
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "whatsNew": {
+        "anyOf": [
+         {
+          "type": "string",
+          "maxLength": 20000
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "price": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "currency": {
+        "anyOf": [
+         {
+          "type": "string",
+          "maxLength": 500
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "free": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "score": {
+        "description": "Average rating shown in that country.",
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "ratings": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "App Store: ratings from that country. Play Store: the store shows the count for all countries."
+       },
+       "screenshots": {
+        "maxItems": 30,
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 2048,
+         "format": "uri"
+        }
+       },
+       "tabletScreenshots": {
+        "maxItems": 30,
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 2048,
+         "format": "uri"
+        },
+        "description": "iPad screenshots (App Store only)."
+       }
+      },
+      "required": [
+       "country",
+       "language",
+       "readAt",
+       "available",
+       "title",
+       "summary",
+       "description",
+       "whatsNew",
+       "price",
+       "currency",
+       "free",
+       "score",
+       "ratings",
+       "screenshots",
+       "tabletScreenshots"
+      ],
+      "additionalProperties": false
      },
      "contactAvailable": {
       "type": "object",
@@ -5166,7 +5334,7 @@
   {
    "name": "search_reviews",
    "title": "Search store reviews",
-   "description": "Reviews from the Play Store or the App Store, with their date: one app's (`app`) or every app's in the store, 50 per page. Filter by words in the review (`text`, accents and case ignored), stars, language (Play Store, which shows reviews by language) or country (App Store, which keeps only the latest 500 per country), dates, whether the developer answered, and the app's category, company or whether it is a game. Each review has its stars, title (App Store), text, version of the app, \"helpful\" votes, date and the developer's answer (Play Store); never the reviewer's name. Where the review or the developer's answer repeats that name, it is replaced by `[name]` (a nickname or a different spelling can slip through). An edited review shows its latest text and date. Sort by `newest` (default), `oldest`, `most_liked` or `relevance` to `text`. With `app` and no `cursor`, `breakdown` counts the matching reviews by star and by language or country. `total` counts up to 10000. Pass `nextCursor` back as `cursor`, with the same filters and sort, for the next page. We keep reading new reviews of the apps with the most ratings first, so recent reviews of small apps can be missing. For the app itself use get_app. Costs 3 credits per call plus 0.1 credits per review returned (a search with no results costs only the fixed part; a full page of 50 reviews costs 8 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged.",
+   "description": "Reviews from the Play Store or the App Store, with their date: one app's (`app`) or every app's in the store, 50 per page. Filter by words in the review (`text`, accents and case ignored), stars, language (Play Store, which shows reviews by language) or country (App Store, which keeps only the latest 500 per country), dates, whether the developer answered, and the app's category, company or whether it is a game. Each review has its stars, title (App Store), text, version of the app, \"helpful\" votes, date and the developer's answer (Play Store); never the reviewer's name. Where the review or the developer's answer repeats that name, it is replaced by `[name]` (a nickname or a different spelling can slip through). An edited review shows its latest text and date. Sort by `newest` (default), `oldest`, `most_liked` or `relevance` to `text`. With `app` and no `cursor`, `breakdown` counts the matching reviews by star and by language or country. `total` counts up to 10000. Pass `nextCursor` back as `cursor`, with the same filters and sort, for the next page. We keep reading new reviews of the apps with the most ratings first, so recent reviews of small apps can be missing. For the app itself use get_app. Costs 3 credits per call plus 1.5 credits per review returned (0.3 credits for a review your account already paid for, if it has not changed since; a search with no results costs only the fixed part; a full page of 50 reviews costs 78 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -6956,7 +7124,7 @@
   {
    "name": "list_sdk_changes",
    "title": "List apps that added or removed an SDK",
-   "description": "The latest apps where an SDK was detected for the first time (`kind: \"added\"`) or stopped being detected (`removed`), newest first, 30 per page, with each app's title, icon and, on the Play Store, installs (never contact data). Dates are detection dates. Without `since`/`until` it covers the last 365 days; a window can be up to 366 days. App Store readings go from August 13 to October 9, 2025: pass `until: \"2025-10-31\"` to get them. Pass `nextCursor` back as `cursor` for the next page; an empty page is not charged. For the monthly totals use get_sdk_adoption, and for an app get_app. Costs 3 credits per call plus 0.9 credits per app returned (a page with no changes is free; a full page of 30 apps costs 30 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged.",
+   "description": "The latest apps where an SDK was detected for the first time (`kind: \"added\"`) or stopped being detected (`removed`), newest first, 30 per page, with each app's title, icon and, on the Play Store, installs (never contact data). Dates are detection dates. Without `since`/`until` it covers the last 365 days; a window can be up to 366 days. App Store readings go from August 13 to October 9, 2025: pass `until: \"2025-10-31\"` to get them. Pass `nextCursor` back as `cursor` for the next page; an empty page is not charged. For the monthly totals use get_sdk_adoption, and for an app get_app. Costs 3 credits per call plus 2 credits per app returned (a page with no changes is free; a full page of 30 apps costs 63 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -12150,8 +12318,8 @@
   },
   {
    "name": "list_keywords",
-   "title": "List daily keywords",
-   "description": "Free: the keywords we look up in the store of a country every day, as ideas for the `keyword` filter of search_apps, which takes any keyword and not only these. Alphabetical; with `q`, those containing the text, the ones that start with it first.",
+   "title": "List keywords and store suggestions",
+   "description": "Keywords to look up in a store, in a country. By default, free: the ones we look up every day, as ideas for the `keyword` filter of search_apps, which takes any keyword and not only these. Alphabetical; with `q`, those containing the text, the ones that start with it first. With `source: \"store\"`: what the store's own search box suggests to someone who types `q`, read from the store when you ask (at most an hour old) and in its order (up to 5 on the Play Store, 10 on the App Store). Stores do not say how many people search for each one, so the order is the hint. The answer is the plain list, without `usage`: the charge is in list_charged_requests. Only with `source: \"store\"`: Costs 1 credit per call, paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -12200,16 +12368,32 @@
       "description": "Market of the searches, as in the `keyword` filter (Play Store has no `CN`)."
      },
      "q": {
-      "description": "Only keywords that contain this text (case and extra spaces ignored). Those that start with it come first.",
+      "description": "Only keywords that contain this text (case and extra spaces ignored). Those that start with it come first. With `source: \"store\"`, what the person is typing in the store's search box (required).",
       "type": "string",
       "maxLength": 100
      },
+     "source": {
+      "default": "daily",
+      "description": "`daily`: the keywords we look up every day, free. `store`: what the store's search box suggests for `q`, in the store's order (up to 5 on the Play Store, 10 on the App Store).",
+      "type": "string",
+      "enum": [
+       "daily",
+       "store"
+      ]
+     },
      "limit": {
       "default": 100,
-      "description": "How many keywords to return, 1 to 1000, in alphabetical order.",
+      "description": "How many keywords to return, 1 to 1000.",
       "type": "integer",
       "minimum": 1,
       "maximum": 1000
+     },
+     "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[\\x21-\\x7E]+$",
+      "description": "Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call."
      }
     },
     "required": [
@@ -12219,9 +12403,9 @@
     "additionalProperties": false
    },
    "annotations": {
-    "readOnlyHint": true,
+    "readOnlyHint": false,
     "destructiveHint": false,
-    "idempotentHint": true,
+    "idempotentHint": false,
     "openWorldHint": false
    },
    "outputSchema": {
@@ -17744,7 +17928,7 @@
       ]
      },
      "kinds": {
-      "description": "Only these kinds of change.",
+      "description": "Only these kinds of change. In a `countries` change, `after` lists the countries the app is now available in and `before` the ones it left.",
       "minItems": 1,
       "maxItems": 28,
       "type": "array",

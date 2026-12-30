@@ -19,8 +19,10 @@ Work through the steps in order. Each one ends in something to change, not in a 
 | What you need | Tool |
 | --- | --- |
 | Listing, images, rating, charts, installs and users | `get_app` |
+| Listing and images that people see in a country | `get_app` with `country` |
 | Position in the search, the apps above and the charts | `search_apps` |
-| Ideas of keywords | `list_keywords` |
+| What the store suggests while someone types | `list_keywords` with `"source": "store"` |
+| Other ideas of keywords | `list_keywords` |
 | Countries, gender and age | `get_app_audience` |
 | Written reviews | `search_reviews` |
 | Installs per day | `get_app_downloads` |
@@ -39,16 +41,31 @@ Call `get_app` and `get_app_audience`. Then write in a few lines:
 - the two or three countries with most users, and **their language**. Everything after this is in that language
 - the goal: more visibility, more installs from the people who already see it, or both
 
-`get_app` returns one version of the listing, usually the one in English. Say which language you read, and don't judge the texts or images of other countries. If the user wants that, ask for their local texts. The short description is in `summary`. Look for the app in the other store too, with the `title` filter.
+Then read the listing **as people see it in each of those countries**:
+
+```json get_app
+{"store": "playstore", "app": {"bundleId": "com.example.app"}, "country": "AR"}
+```
+
+The page of that country comes in `localized`: title, short description (`summary`, only on Google Play), description, what's new, price, rating and screenshots. The rest of the answer is one general version, usually in English, so judge the texts and images of `localized`. Add `language` for a second language of the same country. Without it, Google Play uses the main language of the country and the App Store its own default. `available: false` means that the store doesn't offer the app there. Read the main rivals in the same country too.
+
+Look for the app in the other store too, with the `title` filter.
 
 ## 2. Collect the keywords
 
 Gather 40 to 60 candidates per language, from these places:
 
 1. **Common sense.** The tasks, problems and needs from step 1, as a person would type them. Searches in a store are short and look for an app, not for information.
-2. **Rivals.** Words that repeat in the titles of the apps that `search_apps` returns, and in the descriptions that `get_app` brings.
-3. **Reviews.** How users call the app and what they ask for, if `search_reviews` has any.
-4. **`list_keywords`** (free), words that MobSI reads every day in each country. They are ideas: the position works for any other word too.
+2. **Suggestions of the store.** What the search box offers when someone starts to type. Ask with the beginning of each idea, in each country and store:
+
+   ```json list_keywords
+   {"store": "playstore", "country": "MX", "q": "asistente", "source": "store"}
+   ```
+
+   They come in the order of the store, up to 5 on Google Play and 10 on the App Store. The order is a hint of what people search more, not a volume. Each call is paid.
+3. **Rivals.** Words that repeat in the titles of the apps that `search_apps` returns, and in the descriptions that `get_app` brings.
+4. **Reviews.** How users call the app and what they ask for, if `search_reviews` has any.
+5. **`list_keywords`** without `source` (free), words that MobSI reads every day in each country. They are ideas: the position works for any other word too.
 
 Then combine the words that work into new phrases, and read their results too.
 
@@ -61,7 +78,7 @@ If few words come up, the niche is new, unpopular or people search by brand. Say
 **Classify** the rest:
 
 - **Competition:** high, medium or low, from the `installs` of the first five apps of the search. Five giants is high. Small apps among them mean that there is room.
-- **Demand:** MobSI has no search volume. If the user shares the popularity of Apple Ads (from 5 to 100) or a figure of their own, use it and say so. Without it, leave the column out and say that the demand is unknown. Never invent a number.
+- **Demand:** MobSI has no search volume. If the user shares the popularity of Apple Ads (from 5 to 100) or a figure of their own, use it and say so. Without it, say if the store suggests the word and in which place, and that the volume is unknown. Never invent a number.
 - **Length:** one or two words, or three and more. Short ones have more demand and more rivals. Long ones say better what the person wants.
 - **Brand or function:** a person who types a function is still choosing.
 
@@ -144,7 +161,7 @@ Check for the usual mistakes, in the current listing and in yours: no keywords i
 
 ## 6. Icon, screenshots and video
 
-People who search by function choose with their eyes. Open the images that `get_app` links in `iconUrl` and `screenshots`, for the app and three rivals (the leader, one of the same size and one that grows). If you can't see images, say so and don't judge them.
+People who search by function choose with their eyes. Open the icon (`iconUrl`) and the `screenshots` of `localized` in the main country, for the app and three rivals (the leader, one of the same size and one that grows). If you can't see images, say so and don't judge them.
 
 For each app: what does a person understand in three seconds? Is it clear, simple, logical, current, and do the icon, the screenshots and the app look like the same product?
 
@@ -173,7 +190,7 @@ Propose the first two tests. One element at a time, with options that are really
 
 They change the conversion and also the position. Some people filter by 4 stars or more, so under 4.0 this goes before the texts.
 
-Use `search_reviews`. If its `total` is 0, MobSI has no written reviews of that app: say it, compare the `histogram` and the rating with the rivals, and leave out the themes and the share of answers. Otherwise read the ones with 1 and 2 stars one by one and give:
+Use `search_reviews`. If its `total` is 0, MobSI has no written reviews of that app: say it, compare the `histogram` and the rating with the rivals, and leave out the themes and the share of answers. Each review returned is charged, so a full page costs much more than a search without results: check the price in `get_usage` and narrow by stars and dates before you ask. The stars in `breakdown` ignore the `ratings` filter, so one page of 1 and 2 stars also gives the full split. Read them one by one and give:
 
 - the rating next to the rivals, in each country
 - the main complaints, with how many of the critical reviews mention each one and a short quote
@@ -239,7 +256,7 @@ Write it in the user's language, as a document if you can make one:
 
 1. **Summary:** the main finding with its numbers, and three to five changes in order, with why and how much effort.
 2. **The app and its audience.**
-3. **Keywords:** a table with word, competition, position in each country, who is above and where it goes. Add the demand only if the user gave it.
+3. **Keywords:** a table with word, competition, position in each country, who is above and where it goes. Add the place in the suggestions of the store, and the demand only if the user gave it.
 4. **Visibility and real rivals.**
 5. **New texts, ready to copy,** for each store, with the characters counted.
 6. **Images:** problems, brief for the designer and first tests.

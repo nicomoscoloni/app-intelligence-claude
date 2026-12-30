@@ -8,7 +8,7 @@ description: Read what users write in Google Play and App Store reviews with Mob
 `search_reviews` returns the text of store reviews, 50 per page. It works in two ways: the reviews of one app (`app`), or the reviews of every app in the store.
 
 1. **Set the question.** One app or the whole store, which store, which period and which stars. Default to Google Play, the last 90 days and 1 and 2 stars for complaints. Say so.
-2. **Say what it costs.** Each page is a paid call. Take the price from `get_usage` (free), propose a number of pages and wait for a yes.
+2. **Say what it costs.** Each review returned is charged, on top of a fixed part per call, so a page of 50 costs many times more than a short one. The page size can't be changed: narrow by stars, dates, language or words. Take the prices from `get_usage` (free), propose a number of reviews and wait for a yes.
 3. **Write the words as users do.** All the words must appear, `a | b` matches either, `"two words"` is a phrase and `-word` leaves reviews out. Accents and case don't matter. Add the word in the languages that matter: people write `virus`, `estafa`, `golpe` or `scam`, not "malicious software".
 
 ## One app
@@ -20,7 +20,7 @@ description: Read what users write in Google Play and App Store reviews with Mob
 - The first page has `breakdown`: how many reviews match by star and by language (Google Play) or country (App Store). The stars there ignore your `ratings` filter, so they show the full split.
 - Read `most_liked` first for the complaints other users agree with, then `newest` for what is happening now.
 - Group the reviews into three to six themes. For each one give how many of the reviews you read mention it, one short quote with its date and stars, and the app version if it repeats.
-- To check one theme across all the reviews, search it with `text` and read `total` instead of paging.
+- To check one theme across all the reviews, search it with `text` and read `total` instead of paging. The first page is still charged.
 - `replied: false` finds the complaints the developer never answered.
 
 ## The whole store
