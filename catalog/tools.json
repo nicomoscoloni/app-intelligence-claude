@@ -1,10 +1,10 @@
 {
- "instructions": "MobSI sells Play Store and App Store data per call (apps, the companies that publish them, the SDKs inside them, and the ad publishers they earn through), paid from the account's prepaid credits. 1,000 credits = $1. Prices, balances, caps and what each call cost are in credits; the `Micros` fields next to them are the same amounts in micro-dollars (1 credit = 1,000). A new account uses the MCP free for its first 7 days, with 1,000 credits a day; after that, paid calls need the API & MCP plan ($5.00 a month, 3,000 credits a day). A call refused with subscription_required or email_verification_required brings the link that fixes it: show it to the user. Paid calls are first paid from the included credits of the day (reset at 00:00 UTC) and then from the balance; a developer contact (get_developer_contact) always costs 5 credits from the balance and is free again once unlocked, and a new SDK analysis (request_sdk_analysis) 50 credits from the balance, returned if the analysis fails. Each paid result includes `usage` with what that call cost. get_usage shows the balance, today's included credits and the monthly spend caps of this API key and of the account, and list_charged_requests lists every charged request one by one (its id is the `usage.requestId` of that call): a paid call that would go over a cap fails with key_spend_limit_reached or account_spend_limit_reached and nothing is charged (only the account owner can raise a cap). To search: call list_filter_options for the store first, with `subject` apps (the default), companies, sdks or publishers, and build `query.filters` from it. In search_apps filters can be combined with nested `and`, `or` and `not` groups (`{ operator, value: [...] }`), so one search can ask for alternatives instead of paying for several. search_apps and get_app are for apps, get_app_downloads for an app's download history, get_app_audience for its audience by country, gender, age and device, get_app_videos for its YouTube videos, search_reviews for its store reviews (or those of every app in the store) by words, stars, language or country and dates, and request_sdk_analysis to have its SDKs analyzed again from its latest version (paid, it ends in minutes; follow it with get_sdk_analysis_status, free); search_companies and get_company for companies (developers); list_sdks and get_sdk for SDKs with their app counts, get_sdk_adoption for how many apps added and removed an SDK each month, list_sdk_changes for the latest of those apps, and compare_sdks to put 2 to 4 SDKs side by side; search_publishers and get_publisher for ad publishers (accounts in ad networks), by a Google publisher id (`pub-…`), an AdMob app id or a name: the `publisher` filter of search_apps gives their apps, and its `admobAppIdKind` filter the apps left with Google's test id or an invalid one. Use search_sdks_catalog (free) to get SDK ids for the `sdk` filter of search_apps, and list_keywords (free) for the keywords the `keyword` filter can find in a country. For the contacts of many apps call search_apps with `include: [\"contact\"]` (up to 30 apps per page, one charge per developer whose contact the call unlocks; contacts already unlocked are free), or get_developer_contact for a single developer. Ask the user before running many paid calls. To watch apps, companies or SDKs over time: follow_in_radar follows one and follow_search_in_radar follows an app search (free, like unfollow_in_radar, list_radar_follows and list_radar_searches), get_radar_summary counts their changes for free, and list_radar_changes opens them (1 credit per change, 0.2 credits for one already opened); with `scope: \"market\"` both work on the biggest apps of each store without following them. Paid tools take an optional `idempotencyKey` (a new UUID per call): if a call times out, retry it with the same key and the same arguments to get its result without paying twice.",
+ "instructions": "MobSI sells Play Store and App Store data per call (apps, the companies that publish them, the SDKs inside them, and the ad publishers they earn through), paid from the account's prepaid credits. 1,000 credits = $1. Prices, balances, caps and what each call cost are in credits; the `Micros` fields next to them are the same amounts in micro-dollars (1 credit = 1,000). A new account uses the MCP free for its first 7 days, with 1,000 credits a day, and starts with 200 credits in its balance to try developer contacts and SDK analyses; after the free days, paid calls need the API & MCP plan ($5.00 a month, 3,000 credits a day). A call refused with subscription_required or email_verification_required brings the link that fixes it: show it to the user. Paid calls are first paid from the included credits of the day (reset at 00:00 UTC) and then from the balance; a developer contact (get_developer_contact) always costs 5 credits from the balance and is free again once unlocked, and a new SDK analysis (request_sdk_analysis) 50 credits from the balance, returned if the analysis fails. Each paid result includes `usage` with what that call cost. get_usage shows the balance, today's included credits and the monthly spend caps of this API key and of the account, and list_charged_requests lists every charged request one by one (its id is the `usage.requestId` of that call): a paid call that would go over a cap fails with key_spend_limit_reached or account_spend_limit_reached and nothing is charged (only the account owner can raise a cap). To search: call list_filter_options for the store first, with `subject` apps (the default), companies, sdks or publishers, and build `query.filters` from it. In search_apps filters can be combined with nested `and`, `or` and `not` groups (`{ operator, value: [...] }`), so one search can ask for alternatives instead of paying for several. search_apps and get_app are for apps, get_app_downloads for an app's download history, get_app_audience for its audience by country, gender, age and device, get_app_videos for its YouTube videos, search_reviews for its store reviews (or those of every app in the store) by words, stars, language or country and dates, and request_sdk_analysis to have its SDKs analyzed again from its latest version (paid, it ends in minutes; follow it with get_sdk_analysis_status, free); search_companies and get_company for companies (developers); list_sdks and get_sdk for SDKs with their app counts, get_sdk_adoption for how many apps added and removed an SDK each month, list_sdk_changes for the latest of those apps, and compare_sdks to put 2 to 4 SDKs side by side; search_publishers and get_publisher for ad publishers (accounts in ad networks), by a Google publisher id (`pub-…`), an AdMob app id or a name: the `publisher` filter of search_apps gives their apps, and its `admobAppIdKind` filter the apps left with Google's test id or an invalid one. Use search_sdks_catalog (free) to get SDK ids for the `sdk` filter of search_apps, and list_keywords (free) for the keywords we read every day in a country. To know how apps rank in the store search for any keyword, on the Play Store or the App Store, call search_apps with its `keyword` filter: it reads the store at that moment and gives each position in `rank`. For the contacts of many apps call search_apps with `include: [\"contact\"]` (up to 30 apps per page, one charge per developer whose contact the call unlocks; contacts already unlocked are free), or get_developer_contact for a single developer. Ask the user before running many paid calls. To watch apps, companies or SDKs over time: follow_in_radar follows one and follow_search_in_radar follows an app search (free, like unfollow_in_radar, list_radar_follows and list_radar_searches; a keyword followed with follow_in_radar is searched in the store every day with the account's credits, so follow only the ones the user asked for), get_radar_summary counts their changes for free, and list_radar_changes opens them (1 credit per change, 0.2 credits for one already opened); with `scope: \"market\"` both work on the biggest apps of each store without following them. Paid tools take an optional `idempotencyKey` (a new UUID per call): if a call times out, retry it with the same key and the same arguments to get its result without paying twice.",
  "tools": [
   {
    "name": "search_apps",
    "title": "Search apps",
-   "description": "Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. All of them must match; to combine them another way, use groups as items: `{ operator: \"or\", value: [...] }`, `{ operator: \"and\", value: [...] }` and `{ operator: \"not\", value: [...] }`, which nest. `query` can also be one node, `{ operator: \"and\", value: [{ operator: \"installs\", value: { min: 1000000 } }, ...] }`. Pass `nextCursor` back as `cursor` for the next page. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`). Pass `include: [\"contact\"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs 3 credits per call plus 0.9 credits per app returned (0.18 credits for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs 30 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 150 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).",
+   "description": "Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. All of them must match; to combine them another way, use groups as items: `{ operator: \"or\", value: [...] }`, `{ operator: \"and\", value: [...] }` and `{ operator: \"not\", value: [...] }`, which nest. `query` can also be one node, `{ operator: \"and\", value: [{ operator: \"installs\", value: { min: 1000000 } }, ...] }`. Pass `nextCursor` back as `cursor` for the next page. To see how apps rank in the store's own search for any keyword, on either store and today, use the `keyword` filter, like `{ op: \"keyword\", keyword: \"photo editor\", country: \"US\" }`: the store is read at that moment if nobody looked it up today, rows come in the store's order with their position in `rank`, and `keywordSearches` brings the date of the reading and how many apps the store returned. To follow one app, add the `appId` filter. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`). Pass `include: [\"contact\"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs 3 credits per call plus 0.9 credits per app returned (0.18 credits for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs 30 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 150 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -1449,14 +1449,18 @@
               "top": {
                "type": "integer",
                "minimum": 1,
-               "maximum": 50
+               "maximum": 200
+              },
+              "day": {
+               "type": "string",
+               "format": "date",
+               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
               }
              },
              "required": [
               "op",
               "keyword",
-              "country",
-              "top"
+              "country"
              ],
              "additionalProperties": false
             },
@@ -1645,7 +1649,7 @@
       ]
      },
      "sort": {
-      "description": "Order of the results. Default: `relevance` with `text`; without it, `mau_desc` on the Play Store and `reviews_desc` on the App Store. The filter catalog lists the sorts of each store.",
+      "description": "Order of the results. Default: by position with a `keyword` filter; else `relevance` with `text`; without it, `mau_desc` on the Play Store and `reviews_desc` on the App Store. The filter catalog lists the sorts of each store.",
       "type": "string",
       "enum": [
        "relevance",
@@ -2041,7 +2045,7 @@
          "type": "boolean"
         },
         "rank": {
-         "description": "Position of the app in the chart of the `ranking` filter (sort `ranking_asc`) or in the search of the `keyword` filter (sort `keyword_asc`). Only with those sorts.",
+         "description": "Position of the app in the store search of the `keyword` filter, with any sort; with the sort `ranking_asc`, its position in the chart of the `ranking` filter. Only with those.",
          "type": "integer",
          "minimum": 1,
          "maximum": 9007199254740991
@@ -2296,6 +2300,47 @@
        "null"
       ]
      },
+     "keywordSearches": {
+      "description": "With `keyword` filters: one entry per store search, with its date and how many apps the store returned.",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "keyword": {
+         "type": "string"
+        },
+        "country": {
+         "type": "string"
+        },
+        "day": {
+         "type": "string",
+         "format": "date",
+         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+         "description": "Day (UTC) of the reading."
+        },
+        "readAt": {
+         "type": "string",
+         "format": "date-time",
+         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+         "description": "When the store was read. Before today only when the store did not answer just now, or when `day` asked for it."
+        },
+        "results": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 9007199254740991,
+         "description": "How many apps the store returned. An app we have no record of yet has no row, so a position can be missing."
+        }
+       },
+       "required": [
+        "keyword",
+        "country",
+        "day",
+        "readAt",
+        "results"
+       ],
+       "additionalProperties": false
+      }
+     },
      "usage": {
       "type": "object",
       "properties": {
@@ -2407,7 +2452,7 @@
   {
    "name": "get_app",
    "title": "Get app details",
-   "description": "Full data of one app: store listing, ratings, estimates (monthly and daily users, ad revenue and CPM), whether it is still published, permissions, the SDKs it uses and, on the Play Store, its ad networks (from app-ads.txt) and the apps the store recommends with it. With `include: [\"contact\"]` it also brings the developer's full contact (`contact`) and unlocks that developer for your account. Identify it by `bundleId`, or by `trackId` on the App Store. `sdks.items` has one entry per SDK of the store's SDK catalog (copies of the same SDK merged, sorted by name; any id works in the `sdk` filter of search_apps and in get_sdk); `sdks.unresolved` counts detected ids the catalog does not have, and `sdks.status` is `catalog_unavailable` (with no items) when the catalog could not be read, which does not fail the call. Costs 5 credits per call (1 credit if your account already paid for this app's details and its data has not changed since), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 5 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).",
+   "description": "Full data of one app: store listing, ratings, estimates (monthly and daily users, ad revenue and CPM), whether it is still published, permissions, the SDKs it uses and, on the Play Store, its ad networks (from app-ads.txt) and the apps the store recommends with it. With `include: [\"contact\"]` it also brings the developer's full contact (`contact`) and unlocks that developer for your account. Identify it by `bundleId`, or by `trackId` on the App Store. `sdks.items` has one entry per SDK of the store's SDK catalog (copies of the same SDK merged, sorted by name; any id works in the `sdk` filter of search_apps and in get_sdk); `sdks.unresolved` counts detected ids the catalog does not have, and `sdks.status` is `catalog_unavailable` (with no items) when the catalog could not be read, which does not fail the call. With `keywords` (up to 5, each a keyword and a country) it also brings `keywordHistory`: the app's position in the store's search for each one, day by day, over the last 90 days. It has the days that keyword was read, which is every day while it is followed with follow_in_radar; for its position right now use the `keyword` filter of search_apps. Costs 5 credits per call (1 credit if your account already paid for this app's details and its data has not changed since), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: [\"contact\"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 5 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -2464,6 +2509,63 @@
        "enum": [
         "contact"
        ]
+      }
+     },
+     "keywords": {
+      "description": "Store searches to bring the app's position history for, in `keywordHistory`: up to 5, each a keyword and a country.",
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "keyword": {
+         "type": "string",
+         "maxLength": 100,
+         "description": "The words people search, in any language."
+        },
+        "country": {
+         "type": "string",
+         "enum": [
+          "US",
+          "JP",
+          "GB",
+          "DE",
+          "FR",
+          "KR",
+          "CN",
+          "CA",
+          "AU",
+          "BR",
+          "IN",
+          "MX",
+          "IT",
+          "ES",
+          "RU",
+          "TR",
+          "ID",
+          "SA",
+          "AE",
+          "NL",
+          "SE",
+          "CH",
+          "PL",
+          "TW",
+          "HK",
+          "TH",
+          "VN",
+          "PH",
+          "AR",
+          "CO"
+         ],
+         "description": "Country of the store search."
+        }
+       },
+       "required": [
+        "keyword",
+        "country"
+       ],
+       "additionalProperties": false
       }
      },
      "idempotencyKey": {
@@ -3812,6 +3914,72 @@
         "type": "null"
        }
       ]
+     },
+     "keywordHistory": {
+      "description": "Only when you asked for `keywords`: one entry per keyword, in your order, with the last 90 days.",
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "keyword": {
+         "type": "string",
+         "maxLength": 500
+        },
+        "country": {
+         "type": "string",
+         "maxLength": 500,
+         "description": "ISO 3166-1 alpha-2 country of the store search."
+        },
+        "readings": {
+         "maxItems": 90,
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "day": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "Day (UTC) the store was read."
+           },
+           "position": {
+            "anyOf": [
+             {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+             },
+             {
+              "type": "null"
+             }
+            ],
+            "description": "The app's position that day; null when it was not among the positions we keep (the first 50 on the Play Store, the first 200 on the App Store)."
+           },
+           "results": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "How many apps the store returned."
+           }
+          },
+          "required": [
+           "day",
+           "position",
+           "results"
+          ],
+          "additionalProperties": false
+         },
+         "description": "Oldest first, only the days the keyword was read: every day while it is followed in Radar, or when it was searched with the `keyword` filter. Empty when it was never read."
+        }
+       },
+       "required": [
+        "keyword",
+        "country",
+        "readings"
+       ],
+       "additionalProperties": false
+      }
      },
      "contactAvailable": {
       "type": "object",
@@ -11982,8 +12150,8 @@
   },
   {
    "name": "list_keywords",
-   "title": "List tracked keywords",
-   "description": "Free: the keywords tracked in a country that have apps ranked in their latest daily store search, for the `keyword` filter of search_apps (only these match anything). Alphabetical; with `q`, those containing the text, the ones that start with it first. Play Store only: the App Store list is empty.",
+   "title": "List daily keywords",
+   "description": "Free: the keywords we look up in the store of a country every day, as ideas for the `keyword` filter of search_apps, which takes any keyword and not only these. Alphabetical; with `q`, those containing the text, the ones that start with it first.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -11993,7 +12161,7 @@
        "playstore",
        "appstore"
       ],
-      "description": "Store whose keywords to list. Only `playstore` has them for now: `appstore` returns an empty list."
+      "description": "Store whose keywords to list."
      },
      "country": {
       "type": "string",
@@ -12065,8 +12233,8 @@
   },
   {
    "name": "follow_in_radar",
-   "title": "Follow an app, company or SDK in Radar",
-   "description": "Follow an app, a company or an SDK of either store, so its changes count in get_radar_summary and can be opened with list_radar_changes. Free. It returns no data about the thing followed, only its name. An app: its own changes (listing, price, version, SDKs, permissions, countries, ranking, downloads and more). A company: apps that appear or go away, new SDKs in its apps, a new contact (never its value) and WhatsApp. An SDK: apps that add or drop it, from any of its copies (send any copy's id; it is stored under the main one). Following something already followed is not an error. Up to 10,000 per account.",
+   "title": "Follow an app, company, SDK or keyword in Radar",
+   "description": "Follow an app, a company or an SDK of either store, so its changes count in get_radar_summary and can be opened with list_radar_changes; that is free. It returns no data about the thing followed, only its name. An app: its own changes (listing, price, version, SDKs, permissions, countries, ranking, downloads and more). A company: apps that appear or go away, new SDKs in its apps, a new contact (never its value) and WhatsApp. An SDK: apps that add or drop it, from any of its copies (send any copy's id; it is stored under the main one). A keyword (`kind: \"keyword\"`, `id: \"AR:mobile wallet\"`, the country and the words people search): from today we search it in the store every day, using your account's credits, until you stop following it. Each day's order is kept: read it with the `keyword` filter of search_apps (with `day` for a past day), or how one app moved with `keywords` in get_app. Following something already followed is not an error. Up to 10,000 per account.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -12075,9 +12243,10 @@
       "enum": [
        "app",
        "company",
-       "sdk"
+       "sdk",
+       "keyword"
       ],
-      "description": "What to follow: `app`, `company` or `sdk`."
+      "description": "What to follow: `app`, `company`, `sdk` or `keyword`."
      },
      "store": {
       "type": "string",
@@ -12091,7 +12260,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 256,
-      "description": "The bundle id or App Store number of the app, the developer id of the company, or the SDK id (any copy's id)."
+      "description": "The bundle id or App Store number of the app, the developer id of the company, the SDK id (any copy's id), or for a keyword its country and the words people search, as in `AR:mobile wallet`."
      }
     },
     "required": [
@@ -12115,7 +12284,8 @@
       "enum": [
        "app",
        "company",
-       "sdk"
+       "sdk",
+       "keyword"
       ]
      },
      "store": {
@@ -12135,6 +12305,21 @@
       "type": "string",
       "format": "date-time",
       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+     },
+     "paused": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "credits",
+         "cap",
+         "inactive"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -12142,7 +12327,8 @@
      "store",
      "id",
      "name",
-     "since"
+     "since",
+     "paused"
     ],
     "additionalProperties": false
    }
@@ -12150,7 +12336,7 @@
   {
    "name": "follow_search_in_radar",
    "title": "Follow an app search in Radar",
-   "description": "Follow an app search (the `store` and `query` of search_apps; the order does not matter): once a day it runs again and each app that starts or stops matching it is a change (`search_entered` or `search_left`), counted in get_radar_summary and opened with list_radar_changes. The apps that match when you follow it are the starting point, not changes. A search that matches more than 10,000 apps fails with `search_too_broad`: add filters. Following the same search again returns the one you have. Up to 100 per account; stop following one with unfollow_in_radar (`kind: \"search\"` and its `id`). Free.",
+   "description": "Follow an app search (the `store` and `query` of search_apps; the order does not matter): once a day it runs again and each app that starts or stops matching it is a change (`search_entered` or `search_left`), counted in get_radar_summary and opened with list_radar_changes. The apps that match when you follow it are the starting point, not changes. The keywords of its `keyword` filters are read every day while you follow it, like a followed keyword (follow_in_radar). A search that matches more than 10,000 apps fails with `search_too_broad`: add filters. Following the same search again returns the one you have. Up to 100 per account; stop following one with unfollow_in_radar (`kind: \"search\"` and its `id`). Free, except for reading its keywords.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -13595,14 +13781,18 @@
               "top": {
                "type": "integer",
                "minimum": 1,
-               "maximum": 50
+               "maximum": 200
+              },
+              "day": {
+               "type": "string",
+               "format": "date",
+               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
               }
              },
              "required": [
               "op",
               "keyword",
-              "country",
-              "top"
+              "country"
              ],
              "additionalProperties": false
             },
@@ -15257,14 +15447,18 @@
               "top": {
                "type": "integer",
                "minimum": 1,
-               "maximum": 50
+               "maximum": 200
+              },
+              "day": {
+               "type": "string",
+               "format": "date",
+               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
               }
              },
              "required": [
               "op",
               "keyword",
-              "country",
-              "top"
+              "country"
              ],
              "additionalProperties": false
             },
@@ -16963,14 +17157,18 @@
                  "top": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 50
+                  "maximum": 200
+                 },
+                 "day": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
                  }
                 },
                 "required": [
                  "op",
                  "keyword",
-                 "country",
-                 "top"
+                 "country"
                 ],
                 "additionalProperties": false
                },
@@ -17222,7 +17420,7 @@
   {
    "name": "unfollow_in_radar",
    "title": "Unfollow in Radar",
-   "description": "Stop following an app, a company, an SDK or a saved search in Radar (for an SDK, any copy's id works; for a search, the `id` of follow_search_in_radar, and its changes go with it). Changes already opened with list_radar_changes stay paid. Unfollowing something not followed is not an error. Free.",
+   "description": "Stop following an app, a company, an SDK, a keyword or a saved search in Radar (for an SDK, any copy's id works; for a search, the `id` of follow_search_in_radar, and its changes go with it). Changes already opened with list_radar_changes stay paid. Unfollowing something not followed is not an error. Free.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -17232,9 +17430,10 @@
        "app",
        "company",
        "sdk",
+       "keyword",
        "search"
       ],
-      "description": "What is followed: `app`, `company`, `sdk` or a saved `search`."
+      "description": "What is followed: `app`, `company`, `sdk`, `keyword` or a saved `search`."
      },
      "store": {
       "type": "string",
@@ -17248,7 +17447,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 256,
-      "description": "The bundle id or App Store number of the app, the developer id of the company, the SDK id (any copy's id), or the id of the saved search."
+      "description": "The bundle id or App Store number of the app, the developer id of the company, the SDK id (any copy's id), the country and words of the keyword (`AR:mobile wallet`), or the id of the saved search."
      }
     },
     "required": [
@@ -17281,7 +17480,7 @@
   {
    "name": "list_radar_follows",
    "title": "List what you follow in Radar",
-   "description": "Everything your account follows in Radar (follow_in_radar), newest first, 100 per page, with the name it had when followed. Pass `nextCursor` back as `cursor` for the next page. Free.",
+   "description": "Everything your account follows in Radar (follow_in_radar), newest first, 100 per page, with the name it had when followed. `paused` says why a followed keyword is not read today: `credits` (the account cannot pay for it), `cap` (its monthly spend cap was reached) or `inactive` (nobody used the account in 30 days); it is decided again every day and what was already read is kept. Pass `nextCursor` back as `cursor` for the next page. Free.",
    "inputSchema": {
     "type": "object",
     "default": {},
@@ -17314,7 +17513,8 @@
          "enum": [
           "app",
           "company",
-          "sdk"
+          "sdk",
+          "keyword"
          ]
         },
         "store": {
@@ -17334,6 +17534,21 @@
          "type": "string",
          "format": "date-time",
          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "paused": {
+         "anyOf": [
+          {
+           "type": "string",
+           "enum": [
+            "credits",
+            "cap",
+            "inactive"
+           ]
+          },
+          {
+           "type": "null"
+          }
+         ]
         }
        },
        "required": [
@@ -17341,7 +17556,8 @@
         "store",
         "id",
         "name",
-        "since"
+        "since",
+        "paused"
        ],
        "additionalProperties": false
       }

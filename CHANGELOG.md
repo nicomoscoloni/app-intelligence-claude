@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.0
+
+- `aso-report` and `my-app-report` take the position in the store search from MobSI for any keyword, on Google Play and the App Store, and can follow a keyword day by day.
+- The catalog and the tool docs are up to date with the server.
+
 ## 1.10.0
 
 - `aso-report` covers the whole cycle: collecting and sorting keywords, positions and real rivals, texts for each store, icon and screenshots with a brief for the designer, A/B tests, ratings and reviews, featuring, and a plan with hypotheses and KPIs.

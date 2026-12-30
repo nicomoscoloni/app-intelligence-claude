@@ -434,7 +434,7 @@ On Google Play, yes: the install counter over time, by day and by month. The App
 
 ### Can I use it for ASO and keyword research?
 
-Yes, for part of it. You can compare store listings and ratings, see store chart rankings and follow the changes in your competitors' listings. Keyword ranks depend on the country and may still be empty: ask your agent to run `list_keywords`, which is free, to see what is covered.
+Yes. Ask for the position of any app in the search of Google Play or the App Store, for any keyword and in 30 countries, next to its rivals. You can also follow a keyword day by day, compare store listings and ratings, and see the charts. The [aso-report](skills/aso-report/SKILL.md) recipe puts it all together and writes the new texts.
 
 ### How do I find apps that use a certain SDK?
 

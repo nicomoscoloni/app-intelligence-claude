@@ -65,23 +65,21 @@ If `total` is 0, MobSI has no written reviews of that app, even if it has thousa
 - the **name** of the app and the name of each rival
 - five to eight searches **without a brand**, in the language of the country: what the app is ("ai assistant") and the tasks its listing promises ("schedule messages")
 
-Do it in the one to three countries that matter most to the app. There are two sources:
-
-1. **MobSI, always first.** `list_keywords` (free) says which words it follows in each country, on Google Play. The list is short and seldom has brand names. For the ones that fit, `search_apps` with the `keyword` filter and the `keyword_asc` sort gives the exact position in `rank`, of the app and its rivals in one call:
+Do it in the one to three countries that matter most to the app. `search_apps` with the `keyword` filter reads the search of either store for **any keyword**, names of apps included. With the `keyword_asc` sort, `rank` is the exact position of the app and its rivals in one call:
 
 ```json search_apps
-{"store": "playstore", "query": {"v": 1, "filters": [{"op": "keyword", "keyword": "asistente de ia", "country": "ES", "top": 50}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "keyword_asc"}
+{"store": "playstore", "query": {"v": 1, "filters": [{"op": "keyword", "keyword": "asistente de ia", "country": "ES"}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "keyword_asc"}
 ```
 
-2. **The store page, only for the other words.** If you can open web pages, read the public search of Google Play, `https://play.google.com/store/search?q=<words>&c=apps&hl=<language>&gl=<country>`, and count the apps in order without repeating any. Write the words encoded for a URL. One page per word and country is enough.
+Each word and country is one call, so include them in the total before asking for a yes. `list_keywords` (free) gives ideas of words.
 
 Then:
 
 - Look up every app in the same list, so one search gives the position of all of them.
-- If an app isn't there, write "not in the first N", with the number of apps that the page showed. It isn't "doesn't appear".
-- Say the date, the country and which source each position came from. It is one reading without an account: the order changes by day and by person.
+- If an app isn't there, write "not in the first N", with the number of apps in `keywordSearches`. It isn't "doesn't appear".
+- Say the date, the country and the store. It is one reading: the order changes by day and by person.
 - For the name of the app, say whether it comes first and who comes right after it. An app with a similar name or a rival there takes people who were looking for this one.
-- If you can't open web pages, give only the first source and say which words are missing. The App Store has no keywords in MobSI.
+- For the way it moved, `get_app` with `keywords` brings the days that somebody read each word. To have every day, offer to follow the word with `follow_in_radar`, which uses credits every day.
 
 **Position in the charts.** The `ranking` filter with the `ranking_asc` sort does the same with the charts of both stores. For titles, words and what to change in the listing, use [aso-report](../aso-report/SKILL.md).
 
@@ -117,4 +115,4 @@ Write it in the user's language, with the main finding first:
 8. **What to do:** three actions, in order, each tied to a fact in the report.
 9. **What is missing:** data that MobSI doesn't have for this app or its rivals.
 
-End with `Source: MobSI, <date>. Users, audience and money from ads are estimates.`, adding Google Play if you read its search, and what the calls cost. Then offer to follow the app and its rivals with [app-watch](../app-watch/SKILL.md), so the next report can say what changed.
+End with `Source: MobSI, <date>. Users, audience and money from ads are estimates.`, adding Google Play if you read its pages, and what the calls cost. Then offer to follow the app and its rivals with [app-watch](../app-watch/SKILL.md), so the next report can say what changed.

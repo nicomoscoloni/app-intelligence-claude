@@ -14,11 +14,11 @@ Work through the steps in order. Each one ends in something to change, not in a 
 
 ## 0. Sources and cost
 
-- **MobSI:** the listing, charts, audience, reviews and the keywords it follows.
-- **Public pages of Google Play:** suggestions, search results, local listings and images. Free. Read each page once, a few at a time.
+- **MobSI:** the listing, charts, audience, reviews and the position for any keyword in both stores.
+- **Public pages of Google Play:** suggestions, local listings and images. Free. Read each page once, a few at a time.
 - **The user:** Play Console, App Store Connect or Apple Ads data, if they want to share it.
 
-Say what the MobSI calls cost (`get_usage` is free) and wait for a yes. Without web access to `play.google.com`, say at the start that the report covers only charts, the words MobSI follows and the texts.
+Say what the MobSI calls cost (`get_usage` is free) and wait for a yes. Without web access to `play.google.com`, say at the start that there are no suggestions, and take the words from the listings, the reviews and `list_keywords`.
 
 ## 1. Know the app
 
@@ -39,7 +39,7 @@ Gather 40 to 60 candidates per language, from five places:
 2. **Suggestions of the store.** Type each word in the search of Google Play, alone, followed by each letter and with verbs. Do it in each country. Don't use web search suggestions: people there look for information.
 3. **Rivals.** Words that repeat in their titles, short descriptions and full descriptions.
 4. **Reviews.** How users call the app and what they ask for.
-5. **`list_keywords`** (free), the words MobSI follows in each country.
+5. **`list_keywords`** (free), words that MobSI reads every day in each country. They are ideas: the position works for any other word too.
 
 Then combine the words that work into new phrases, and check them in the suggestions too.
 
@@ -59,13 +59,24 @@ If few words come up, the niche is new, unpopular or people search by brand. Say
 
 ## 4. Positions and real rivals
 
-Start with the words MobSI follows. `rank` is the exact position:
+The `keyword` filter of `search_apps` reads the search of either store, for **any keyword** and in 30 countries. `rank` is the exact position, and one call has the app and its rivals:
 
 ```json search_apps
-{"store": "playstore", "query": {"v": 1, "filters": [{"op": "keyword", "keyword": "asistente de ia", "country": "ES", "top": 50}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "keyword_asc"}
+{"store": "playstore", "query": {"v": 1, "filters": [{"op": "keyword", "keyword": "anime en español", "country": "MX"}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "keyword_asc"}
 ```
 
-For the rest, read `https://play.google.com/store/search?q=<words>&c=apps&hl=<language>&gl=<country>` and number the apps in order, without ads and without repeating any. Save the **whole list** of every search. Then work out, for each country:
+- **Find the rivals first.** For the three or four most important words, ask without the `appId` filter and with `"top": 10`. The apps that repeat are the ones to follow in the rest.
+- **Both stores.** On the App Store, `values` takes the numeric ids. Positions can be very different from Google Play, so don't assume that one explains the other.
+- **Cost.** Each word and country is one call, with a fixed part plus each app returned. Multiply before you start, check it against the included credits of the day in `get_usage`, and wait for a yes. If they aren't enough, begin with the words that matter most and leave the rest for the next day. Don't go into the prepaid balance without asking.
+- **Depth.** `keywordSearches` says how many apps the store returned and when it was read. Google Play usually returns up to 30, and fewer for long phrases. The App Store returns up to 250.
+- If an app isn't in the list, write that it isn't among the results, and how many there were. An app that MobSI doesn't know yet has no row, so a position can be missing.
+- Read all the words on the same day. Positions move one or two places in hours, so don't call that a change.
+
+**How it moved.** `get_app` with `keywords` (up to five, each with its country) brings the position day by day, for the days that somebody read that word. To have every day, offer to follow the main ones with `follow_in_radar` and `"kind": "keyword"`. It uses credits every day until the user stops it, so say it and wait for a yes.
+
+The order of a `text` or `title` search in MobSI is not the position in the store.
+
+Then work out, for each country:
 
 - in how many searches the app is first, 2 to 5, 6 to 10, 11 to 20, lower or absent
 - the same count for every other app. **The ones with the highest count are the real rivals**, and often they aren't the ones the user has in mind
@@ -80,8 +91,6 @@ Give each word its next step:
 | 6 to 20 | Push it first: move it to a field with more weight |
 | 21 or lower | Add it to the short or full description and wait for the next round |
 | Absent and relevant | It is missing from the texts or it is too hard. Try a longer version of it |
-
-If an app isn't in the list, write that it isn't among the results shown, and how many there were. The order of a `text` or `title` search in MobSI is not the position in the store.
 
 ## 5. Write the texts
 
@@ -231,4 +240,4 @@ Write it in the user's language, as a document if you can make one:
 
 Before you send it, check that no text goes over its limit, that every keyword of the first group is in some field, and that every promise is true. If a section doesn't lead to a change, cut it.
 
-Then offer to repeat the same searches in four weeks, and to follow the app and its rivals with [app-watch](../app-watch/SKILL.md).
+Then offer to follow the main keywords every day or to repeat the same searches in four weeks, and to follow the app and its rivals with [app-watch](../app-watch/SKILL.md).

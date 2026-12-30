@@ -6,26 +6,27 @@ Generated from the tool catalog of this version. Your client always gets the liv
 
 ### search_apps
 
-Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. All of them must match; to combine them another way, use groups as items: `{ operator: "or", value: [...] }`, `{ operator: "and", value: [...] }` and `{ operator: "not", value: [...] }`, which nest. `query` can also be one node, `{ operator: "and", value: [{ operator: "installs", value: { min: 1000000 } }, ...] }`. Pass `nextCursor` back as `cursor` for the next page. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`). Pass `include: ["contact"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs 3 credits per call plus 0.9 credits per app returned (0.18 credits for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs 30 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: ["contact"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 150 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).
+Search Play Store or App Store apps by text and filters, sorted, 30 apps per page. Build `query.filters` with the ops, limits and values of list_filter_options. All of them must match; to combine them another way, use groups as items: `{ operator: "or", value: [...] }`, `{ operator: "and", value: [...] }` and `{ operator: "not", value: [...] }`, which nest. `query` can also be one node, `{ operator: "and", value: [{ operator: "installs", value: { min: 1000000 } }, ...] }`. Pass `nextCursor` back as `cursor` for the next page. To see how apps rank in the store's own search for any keyword, on either store and today, use the `keyword` filter, like `{ op: "keyword", keyword: "photo editor", country: "US" }`: the store is read at that moment if nobody looked it up today, rows come in the store's order with their position in `rank`, and `keywordSearches` brings the date of the reading and how many apps the store returned. To follow one app, add the `appId` filter. Results never include full contact values: `contactPreview` shows a masked email, phone and website domain (like `su••••@tr••••.com`). Pass `include: ["contact"]` to get each app's full contact in `contact` (one charge per developer the call unlocks for your account, see below). Costs 3 credits per call plus 0.9 credits per app returned (0.18 credits for an app your account already paid for in a search, if its data has not changed since; a search with no results costs only the fixed part; a full page of 30 apps costs 30 credits, which is held while the call runs), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: ["contact"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 150 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).
 
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `store` | Yes | Store to search: `playstore` (Google Play) or `appstore` (Apple App Store). |
 | `query` | Yes | What to search: `{ v: 1, text?, filters? }`, or the same query written as one node, `{ operator: "and", value: [...] }`, where `and`, `or` and `not` nest and every filter is `{ operator, value }`. |
-| `sort` | No | Order of the results. Default: `relevance` with `text`; without it, `mau_desc` on the Play Store and `reviews_desc` on the App Store. The filter catalog lists the sorts of each store. |
+| `sort` | No | Order of the results. Default: by position with a `keyword` filter; else `relevance` with `text`; without it, `mau_desc` on the Play Store and `reviews_desc` on the App Store. The filter catalog lists the sorts of each store. |
 | `cursor` | No | `nextCursor` of the previous page, to get the next one, with the same store, query and sort. Omit it (or null) for the first page. |
 | `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ### get_app
 
-Full data of one app: store listing, ratings, estimates (monthly and daily users, ad revenue and CPM), whether it is still published, permissions, the SDKs it uses and, on the Play Store, its ad networks (from app-ads.txt) and the apps the store recommends with it. With `include: ["contact"]` it also brings the developer's full contact (`contact`) and unlocks that developer for your account. Identify it by `bundleId`, or by `trackId` on the App Store. `sdks.items` has one entry per SDK of the store's SDK catalog (copies of the same SDK merged, sorted by name; any id works in the `sdk` filter of search_apps and in get_sdk); `sdks.unresolved` counts detected ids the catalog does not have, and `sdks.status` is `catalog_unavailable` (with no items) when the catalog could not be read, which does not fail the call. Costs 5 credits per call (1 credit if your account already paid for this app's details and its data has not changed since), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: ["contact"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 5 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).
+Full data of one app: store listing, ratings, estimates (monthly and daily users, ad revenue and CPM), whether it is still published, permissions, the SDKs it uses and, on the Play Store, its ad networks (from app-ads.txt) and the apps the store recommends with it. With `include: ["contact"]` it also brings the developer's full contact (`contact`) and unlocks that developer for your account. Identify it by `bundleId`, or by `trackId` on the App Store. `sdks.items` has one entry per SDK of the store's SDK catalog (copies of the same SDK merged, sorted by name; any id works in the `sdk` filter of search_apps and in get_sdk); `sdks.unresolved` counts detected ids the catalog does not have, and `sdks.status` is `catalog_unavailable` (with no items) when the catalog could not be read, which does not fail the call. With `keywords` (up to 5, each a keyword and a country) it also brings `keywordHistory`: the app's position in the store's search for each one, day by day, over the last 90 days. It has the days that keyword was read, which is every day while it is followed with follow_in_radar; for its position right now use the `keyword` filter of search_apps. Costs 5 credits per call (1 credit if your account already paid for this app's details and its data has not changed since), paid first from today's included credits (3,000 credits a day with the plan, 1,000 credits in a new account's free days; shared by every paid call except contacts and SDK analyses) and then from your prepaid credits. Failed calls are not charged. With `include: ["contact"]`: plus 5 credits for each developer whose contact this call unlocks for your account, always from your prepaid credits (never the included credits); contacts already unlocked, and apps with no contact, are free. Up to 5 credits is held while the call runs and what is not delivered is returned at once (`usage.chargedCredits` is what you paid).
 
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `store` | Yes | Store of the app: `playstore` (Google Play) or `appstore` (Apple App Store). |
 | `app` | Yes | The app: `{ bundleId }` on the Play Store, `{ trackId }` on the App Store. |
 | `include` | No | Extra data to include, each charged per item actually delivered. `"contact"`: the full developer contact of each app (email, phones, website, address, legal data), charged once per developer this request unlocks for your account; apps already unlocked, or with no contact, are not charged. Never paid from the included credits: the maximum (one contact per app) is held from your balance and what is not delivered is returned at once. |
+| `keywords` | No | Store searches to bring the app's position history for, in `keywordHistory`: up to 5, each a keyword and a country. |
 | `idempotencyKey` | No | Optional. A new unique value (a UUID) per call. Retrying with the same key and the same arguments within 24 hours returns the first successful result without charging again. Never reuse a key for a different call. |
 
 ### get_app_audience
@@ -104,11 +105,11 @@ The store counter of one app over time: on the Play Store the exact install coun
 
 ### list_keywords
 
-Free: the keywords tracked in a country that have apps ranked in their latest daily store search, for the `keyword` filter of search_apps (only these match anything). Alphabetical; with `q`, those containing the text, the ones that start with it first. Play Store only: the App Store list is empty.
+Free: the keywords we look up in the store of a country every day, as ideas for the `keyword` filter of search_apps, which takes any keyword and not only these. Alphabetical; with `q`, those containing the text, the ones that start with it first.
 
 | Parameter | Required | Description |
 | --- | --- | --- |
-| `store` | Yes | Store whose keywords to list. Only `playstore` has them for now: `appstore` returns an empty list. |
+| `store` | Yes | Store whose keywords to list. |
 | `country` | Yes | Market of the searches, as in the `keyword` filter (Play Store has no `CN`). |
 | `q` | No | Only keywords that contain this text (case and extra spaces ignored). Those that start with it come first. |
 | `limit` | No | How many keywords to return, 1 to 1000, in alphabetical order. |
@@ -233,17 +234,17 @@ One SDK (any copy's id, as in list_sdks or search_sdks_catalog) with description
 
 ### follow_in_radar
 
-Follow an app, a company or an SDK of either store, so its changes count in get_radar_summary and can be opened with list_radar_changes. Free. It returns no data about the thing followed, only its name. An app: its own changes (listing, price, version, SDKs, permissions, countries, ranking, downloads and more). A company: apps that appear or go away, new SDKs in its apps, a new contact (never its value) and WhatsApp. An SDK: apps that add or drop it, from any of its copies (send any copy's id; it is stored under the main one). Following something already followed is not an error. Up to 10,000 per account.
+Follow an app, a company or an SDK of either store, so its changes count in get_radar_summary and can be opened with list_radar_changes; that is free. It returns no data about the thing followed, only its name. An app: its own changes (listing, price, version, SDKs, permissions, countries, ranking, downloads and more). A company: apps that appear or go away, new SDKs in its apps, a new contact (never its value) and WhatsApp. An SDK: apps that add or drop it, from any of its copies (send any copy's id; it is stored under the main one). A keyword (`kind: "keyword"`, `id: "AR:mobile wallet"`, the country and the words people search): from today we search it in the store every day, using your account's credits, until you stop following it. Each day's order is kept: read it with the `keyword` filter of search_apps (with `day` for a past day), or how one app moved with `keywords` in get_app. Following something already followed is not an error. Up to 10,000 per account.
 
 | Parameter | Required | Description |
 | --- | --- | --- |
-| `kind` | Yes | What to follow: `app`, `company` or `sdk`. |
+| `kind` | Yes | What to follow: `app`, `company`, `sdk` or `keyword`. |
 | `store` | Yes | Store: `playstore` (Google Play) or `appstore` (Apple App Store). |
-| `id` | Yes | The bundle id or App Store number of the app, the developer id of the company, or the SDK id (any copy's id). |
+| `id` | Yes | The bundle id or App Store number of the app, the developer id of the company, the SDK id (any copy's id), or for a keyword its country and the words people search, as in `AR:mobile wallet`. |
 
 ### follow_search_in_radar
 
-Follow an app search (the `store` and `query` of search_apps; the order does not matter): once a day it runs again and each app that starts or stops matching it is a change (`search_entered` or `search_left`), counted in get_radar_summary and opened with list_radar_changes. The apps that match when you follow it are the starting point, not changes. A search that matches more than 10,000 apps fails with `search_too_broad`: add filters. Following the same search again returns the one you have. Up to 100 per account; stop following one with unfollow_in_radar (`kind: "search"` and its `id`). Free.
+Follow an app search (the `store` and `query` of search_apps; the order does not matter): once a day it runs again and each app that starts or stops matching it is a change (`search_entered` or `search_left`), counted in get_radar_summary and opened with list_radar_changes. The apps that match when you follow it are the starting point, not changes. The keywords of its `keyword` filters are read every day while you follow it, like a followed keyword (follow_in_radar). A search that matches more than 10,000 apps fails with `search_too_broad`: add filters. Following the same search again returns the one you have. Up to 100 per account; stop following one with unfollow_in_radar (`kind: "search"` and its `id`). Free, except for reading its keywords.
 
 | Parameter | Required | Description |
 | --- | --- | --- |
@@ -259,17 +260,17 @@ No parameters.
 
 ### unfollow_in_radar
 
-Stop following an app, a company, an SDK or a saved search in Radar (for an SDK, any copy's id works; for a search, the `id` of follow_search_in_radar, and its changes go with it). Changes already opened with list_radar_changes stay paid. Unfollowing something not followed is not an error. Free.
+Stop following an app, a company, an SDK, a keyword or a saved search in Radar (for an SDK, any copy's id works; for a search, the `id` of follow_search_in_radar, and its changes go with it). Changes already opened with list_radar_changes stay paid. Unfollowing something not followed is not an error. Free.
 
 | Parameter | Required | Description |
 | --- | --- | --- |
-| `kind` | Yes | What is followed: `app`, `company`, `sdk` or a saved `search`. |
+| `kind` | Yes | What is followed: `app`, `company`, `sdk`, `keyword` or a saved `search`. |
 | `store` | Yes | Store: `playstore` (Google Play) or `appstore` (Apple App Store). |
-| `id` | Yes | The bundle id or App Store number of the app, the developer id of the company, the SDK id (any copy's id), or the id of the saved search. |
+| `id` | Yes | The bundle id or App Store number of the app, the developer id of the company, the SDK id (any copy's id), the country and words of the keyword (`AR:mobile wallet`), or the id of the saved search. |
 
 ### list_radar_follows
 
-Everything your account follows in Radar (follow_in_radar), newest first, 100 per page, with the name it had when followed. Pass `nextCursor` back as `cursor` for the next page. Free.
+Everything your account follows in Radar (follow_in_radar), newest first, 100 per page, with the name it had when followed. `paused` says why a followed keyword is not read today: `credits` (the account cannot pay for it), `cap` (its monthly spend cap was reached) or `inactive` (nobody used the account in 30 days); it is decided again every day and what was already read is kept. Pass `nextCursor` back as `cursor` for the next page. Free.
 
 | Parameter | Required | Description |
 | --- | --- | --- |
