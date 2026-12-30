@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- `my-app-report` shows the position of the app and its competitors in the store search, for their names and for searches without a brand.
+
 ## 1.5.1
 
 - `my-app-report` works for apps without charts, release date or written reviews, and compares the money per user.
