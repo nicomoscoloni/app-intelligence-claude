@@ -45,7 +45,12 @@ This is not an official Anthropic product.
 
 Start a new session and Claude asks you to create your free MobSI account: enter `/mcp`, choose mobsi and sign up in the browser.
 
-**Free for 7 days, no card needed:** a new account gets $1 of credits every day, enough for many questions. After that, the MCP server needs the API & MCP plan, $5 a month.
+**Free for 7 days, no card needed:**
+
+1. **Sign up** with your email or with Google, select **Allow** and go back to Claude. You can ask right away.
+2. **Use 1,000 credits ($1) every day**, enough for many questions. They are shared with the MobSI web app and renew at 00:00 UTC. If they run out, wait for the next day or add balance.
+3. **Confirm your email after 24 hours.** Open the link MobSI sends you to keep going. With Google there is nothing to confirm.
+4. **After 7 days, keep going with the API & MCP plan**, $5 a month with 3,000 credits every day. Claude gets the payment link and shows it to you.
 
 **Claude on the web, desktop or mobile:** open **Customize → Connectors → Add custom connector** and enter `https://mcp.mobsi.store`. If it asks for the authentication, choose **Sign in now**, then select **Connect** and sign in to MobSI, or [create your free account](https://data.mobsi.store/sign-up) first.
 
@@ -166,7 +171,7 @@ App Intelligence for Claude starts from a question in your chat instead of a das
 
 Several of these also connect to AI assistants through their own MCP servers, usually for their customers.
 
-**What is free and what isn't:** the code is open source under the [MIT license](LICENSE) and free to install and change. The data is a hosted service from MobSI: a new account uses it free for 7 days, with $1 of credits every day and no card. After that, it needs a paid plan.
+**What is free and what isn't:** the code is open source under the [MIT license](LICENSE) and free to install and change. The data is a hosted service from MobSI: a new account uses it free for 7 days, with 1,000 credits ($1) every day and no card. After that, it needs a paid plan.
 
 **What it doesn't have:** website traffic, revenue from purchases and subscriptions, and ad creatives.
 
@@ -458,7 +463,7 @@ Not in Claude or ChatGPT, where you sign in with your MobSI account. Cursor, VS 
 
 ### Is it free?
 
-The code is open source under the MIT license. The data needs a MobSI account, which is [free to create](https://data.mobsi.store/sign-up) with no card: you use the MCP server free for 7 days, with $1 of credits every day. After that it needs the API & MCP plan, $5 a month. Developer contacts are always paid from your balance, not from the daily credits. To load only the free ones in the local server, use `--free-only`.
+The code is open source under the MIT license. The data needs a MobSI account, which is [free to create](https://data.mobsi.store/sign-up) with no card: you use the MCP server free for 7 days, with 1,000 credits ($1) every day. After that it needs the API & MCP plan, $5 a month with 3,000 credits every day. Developer contacts are always paid from your balance, not from the daily credits. To load only the free ones in the local server, use `--free-only`.
 
 ### Is there an open source alternative to Similarweb or Sensor Tower for app research?
 

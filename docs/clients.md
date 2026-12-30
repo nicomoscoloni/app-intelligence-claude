@@ -1,6 +1,6 @@
 # Set up MobSI in your client
 
-All of these connect to the hosted server, `https://mcp.mobsi.store`, over Streamable HTTP. You need a MobSI account: [create one for free](https://data.mobsi.store/sign-up), with no card. A new account uses the server free for 7 days, with $1 of credits every day. After that, it needs the [API & MCP plan](https://app.mobsi.store/billing).
+All of these connect to the hosted server, `https://mcp.mobsi.store`, over Streamable HTTP. You need a MobSI account: [create one for free](https://data.mobsi.store/sign-up), with no card. A new account uses the server free for 7 days, with 1,000 credits ($1) every day, shared with the web app. If you signed up with an email, confirm it after 24 hours to keep making paid calls. After the 7 days, it needs the [API & MCP plan](https://app.mobsi.store/billing), $5 a month with 3,000 credits every day.
 
 There are two ways to connect:
 
@@ -207,7 +207,8 @@ npx -y mobsi-mcp --check
 | What you see | What to do |
 | --- | --- |
 | The API key is invalid, revoked or expired | Create a new one and update the variable. Restart the client so it reads it. |
-| The tools appear, but paid ones are refused | Confirm your email if you haven't: the free days are on hold until you do. If your 7 free days are over, they need the API & MCP plan: [app.mobsi.store/billing](https://app.mobsi.store/billing). |
+| The tools appear, but paid ones are refused | If your account is more than 24 hours old, confirm your email: MobSI sent you a link. If your 7 free days are over, they need the API & MCP plan: [app.mobsi.store/billing](https://app.mobsi.store/billing). |
+| Today's credits ran out | Wait until they renew at 00:00 UTC, or add balance in [app.mobsi.store/billing](https://app.mobsi.store/billing). |
 | A call is refused because of a cap | You reached the monthly cap of the key, the connected app or the account. Change it in [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys). |
 | The client asks you to sign in, but you set a key | It isn't sending the key. Check that `MOBSI_API_KEY` is set where the client starts, not only in your terminal. |
 | A client that was connected asks you to sign in again | You disconnected it, or it wasn't used for 30 days. Sign in and allow access again. |
