@@ -67,13 +67,13 @@ If `total` is 0, MobSI has no written reviews of that app, even if it has thousa
 
 Do it in the one to three countries that matter most to the app. There are two sources:
 
-1. `keywords` in `get_app` has the position of the app in the words MobSI follows, on Google Play. `list_keywords` (free) says which words those are in each country. The list is short and seldom has brand names:
+1. **MobSI, always first.** `list_keywords` (free) says which words it follows in each country, on Google Play. The list is short and seldom has brand names. For the ones that fit, `search_apps` with the `keyword` filter and the `keyword_asc` sort gives the exact position in `rank`, of the app and its rivals in one call:
 
-```json list_keywords
-{"store": "playstore", "country": "ES", "q": "ia"}
+```json search_apps
+{"store": "playstore", "query": {"v": 1, "filters": [{"op": "keyword", "keyword": "asistente de ia", "country": "ES", "top": 50}, {"op": "appId", "match": "exact", "values": ["com.example.app", "com.example.rival"]}]}, "sort": "keyword_asc"}
 ```
 
-2. For any other word, if you can open web pages, read the public search of Google Play, `https://play.google.com/store/search?q=<words>&c=apps&hl=<language>&gl=<country>`, and count the apps in order without repeating any. Write the words encoded for a URL. One page per word and country is enough.
+2. **The store page, only for the other words.** If you can open web pages, read the public search of Google Play, `https://play.google.com/store/search?q=<words>&c=apps&hl=<language>&gl=<country>`, and count the apps in order without repeating any. Write the words encoded for a URL. One page per word and country is enough.
 
 Then:
 
@@ -82,6 +82,8 @@ Then:
 - Say the date, the country and which source each position came from. It is one reading without an account: the order changes by day and by person.
 - For the name of the app, say whether it comes first and who comes right after it. An app with a similar name or a rival there takes people who were looking for this one.
 - If you can't open web pages, give only the first source and say which words are missing. The App Store has no keywords in MobSI.
+
+**Position in the charts.** The `ranking` filter with the `ranking_asc` sort does the same with the charts of both stores. For titles, words and what to change in the listing, use [aso-report](../aso-report/SKILL.md).
 
 **The rest is already in `get_app`:** best chart positions, `revenueByMonth`, prices, SDKs and ad networks. Compare the SDKs only when they explain something, such as a rival without ads.
 

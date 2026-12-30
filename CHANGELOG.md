@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0
+
+- New recipe: `aso-report`, with exact positions in store searches and charts, the competition for each word and what to change in the listing.
+- `my-app-report` takes the positions from MobSI first, with the `keyword_asc` and `ranking_asc` sorts.
+
 ## 1.6.0
 
 - `my-app-report` shows the position of the app and its competitors in the store search, for their names and for searches without a brand.
