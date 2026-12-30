@@ -7,6 +7,8 @@ description: Full report of one app from its id or store link with MobSI data - 
 
 The user gives an app id or a store link, and gets the whole picture with the numbers crossed, not a list of fields.
 
+**Every fact comes from MobSI.** Don't open store pages, search the web or use another tool to fill a gap. If MobSI doesn't have something, write that it is missing. Keep a note of each tool you call, what for, how many times and what it cost.
+
 ## 1. Start with the app
 
 A package name such as `com.example.app` is Google Play, and a number is the App Store. The user already asked for the report, so say what this first call costs (`get_usage` is free) and make it:
@@ -58,7 +60,7 @@ Then give the total and wait for a yes. For each app, the app itself included: `
 - how many the developer answered
 - complaints about money, such as a purchase that doesn't work, even if they are few
 
-If `total` is 0, MobSI has no written reviews of that app, even if it has thousands of ratings. Use `histogram` for the share of 1 star and compare it with the rivals, and `ratingsGained` for the pace. If you can open the store page, quote the few reviews it shows and say that they are not a sample.
+If `total` is 0, MobSI has no written reviews of that app, even if it has thousands of ratings. Use `histogram` for the share of 1 star and compare it with the rivals, and `ratingsGained` for the pace.
 
 **Position in the store search.** Show where the app and each rival appear when someone searches. Choose the words before looking at the results:
 
@@ -115,4 +117,4 @@ Write it in the user's language, with the main finding first:
 8. **What to do:** three actions, in order, each tied to a fact in the report.
 9. **What is missing:** data that MobSI doesn't have for this app or its rivals.
 
-End with `Source: MobSI, <date>. Users, audience and money from ads are estimates.`, adding Google Play if you read its pages, and what the calls cost. Then offer to follow the app and its rivals with [app-watch](../app-watch/SKILL.md), so the next report can say what changed.
+End with the sources: the skill that made the report (`my-app-report` and its version), and a table with one row per tool, with its name, what it gave to the report, how many calls, the date of the data and what it cost. Add that users, audience and money from ads are estimates. Then offer to follow the app and its rivals with [app-watch](../app-watch/SKILL.md), so the next report can say what changed.

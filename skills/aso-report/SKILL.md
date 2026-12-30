@@ -14,11 +14,21 @@ Work through the steps in order. Each one ends in something to change, not in a 
 
 ## 0. Sources and cost
 
-- **MobSI:** the listing, charts, audience, reviews and the position for any keyword in both stores.
-- **Public pages of Google Play:** suggestions, local listings and images. Free. Read each page once, a few at a time.
-- **The user:** Play Console, App Store Connect or Apple Ads data, if they want to share it.
+**Every fact in the report comes from MobSI.** Don't open store pages, search the web or use another tool to fill a gap. If MobSI doesn't have something, write that it is missing and go on without it.
 
-Say what the MobSI calls cost (`get_usage` is free) and wait for a yes. Without web access to `play.google.com`, say at the start that there are no suggestions, and take the words from the listings, the reviews and `list_keywords`.
+| What you need | Tool |
+| --- | --- |
+| Listing, images, rating, charts, installs and users | `get_app` |
+| Position in the search, the apps above and the charts | `search_apps` |
+| Ideas of keywords | `list_keywords` |
+| Countries, gender and age | `get_app_audience` |
+| Written reviews | `search_reviews` |
+| Installs per day | `get_app_downloads` |
+| Videos of the app | `get_app_videos` |
+
+The only other source is the user: Play Console, App Store Connect or Apple Ads data that they share. Mark it as theirs.
+
+Keep a note of each tool you call, what for, how many times and what it cost, because the report ends with that list. Say what the calls cost (`get_usage` is free) and wait for a yes.
 
 ## 1. Know the app
 
@@ -29,19 +39,18 @@ Call `get_app` and `get_app_audience`. Then write in a few lines:
 - the two or three countries with most users, and **their language**. Everything after this is in that language
 - the goal: more visibility, more installs from the people who already see it, or both
 
-MobSI usually returns the texts in English, so read the local listing: `https://play.google.com/store/apps/details?id=<id>&hl=<language>&gl=<country>`. The short description is in the `description` meta tag. Look for the app in the other store too, with the `title` filter.
+`get_app` returns one version of the listing, usually the one in English. Say which language you read, and don't judge the texts or images of other countries. If the user wants that, ask for their local texts. The short description is in `summary`. Look for the app in the other store too, with the `title` filter.
 
 ## 2. Collect the keywords
 
-Gather 40 to 60 candidates per language, from five places:
+Gather 40 to 60 candidates per language, from these places:
 
 1. **Common sense.** The tasks, problems and needs from step 1, as a person would type them. Searches in a store are short and look for an app, not for information.
-2. **Suggestions of the store.** Type each word in the search of Google Play, alone, followed by each letter and with verbs. Do it in each country. Don't use web search suggestions: people there look for information.
-3. **Rivals.** Words that repeat in their titles, short descriptions and full descriptions.
-4. **Reviews.** How users call the app and what they ask for.
-5. **`list_keywords`** (free), words that MobSI reads every day in each country. They are ideas: the position works for any other word too.
+2. **Rivals.** Words that repeat in the titles of the apps that `search_apps` returns, and in the descriptions that `get_app` brings.
+3. **Reviews.** How users call the app and what they ask for, if `search_reviews` has any.
+4. **`list_keywords`** (free), words that MobSI reads every day in each country. They are ideas: the position works for any other word too.
 
-Then combine the words that work into new phrases, and check them in the suggestions too.
+Then combine the words that work into new phrases, and read their results too.
 
 If few words come up, the niche is new, unpopular or people search by brand. Say which one it is. For the App Store, suggest that the user looks at the keyword ideas in Apple Ads.
 
@@ -51,11 +60,12 @@ If few words come up, the niche is new, unpopular or people search by brand. Say
 
 **Classify** the rest:
 
-- **Demand:** high, medium or low. Neither MobSI nor the public pages have search volume. If the user has it from an ASO tool, or the popularity of Apple Ads (from 5 to 100), use it and say so. Without it, call it a guess, and base it on whether the store suggests the word, how early, and in how many countries. Never invent a number.
+- **Competition:** high, medium or low, from the `installs` of the first five apps of the search. Five giants is high. Small apps among them mean that there is room.
+- **Demand:** MobSI has no search volume. If the user shares the popularity of Apple Ads (from 5 to 100) or a figure of their own, use it and say so. Without it, leave the column out and say that the demand is unknown. Never invent a number.
 - **Length:** one or two words, or three and more. Short ones have more demand and more rivals. Long ones say better what the person wants.
 - **Brand or function:** a person who types a function is still choosing.
 
-**Prioritize:** relevance first, then demand, then how hard it is. A new or small app starts with the long, precise ones. An app that is already on the first page goes for the bigger ones.
+**Prioritize:** relevance first, then demand if you have it, then competition. A new or small app starts with the long, precise ones. An app that is already on the first page goes for the bigger ones.
 
 ## 4. Positions and real rivals
 
@@ -128,13 +138,13 @@ Fields don't weigh the same, so the best words go to the title. Count the charac
 
 ### For both
 
-Give one title and one alternative, and a table with each keyword and the field where it went. Adapt the texts to each country with the words of its own suggestions, don't only translate them. Use only functions that the listing or the reviews confirm.
+Give one title and one alternative, and a table with each keyword and the field where it went. Adapt the texts to each country with the words that you measured there, don't only translate them. Use only functions that the listing or the reviews confirm.
 
 Check for the usual mistakes, in the current listing and in yours: no keywords in the title, empty subtitle, repeated words in the App Store, stuffed description on Google Play, screenshots without captions, one language for every country.
 
 ## 6. Icon, screenshots and video
 
-People who search by function choose with their eyes. Download the images of the app and of three rivals (the leader, one of the same size and one that grows) and **open them**. If you can't see images, say so and don't judge them.
+People who search by function choose with their eyes. Open the images that `get_app` links in `iconUrl` and `screenshots`, for the app and three rivals (the leader, one of the same size and one that grows). If you can't see images, say so and don't judge them.
 
 For each app: what does a person understand in three seconds? Is it clear, simple, logical, current, and do the icon, the screenshots and the app look like the same product?
 
@@ -163,7 +173,7 @@ Propose the first two tests. One element at a time, with options that are really
 
 They change the conversion and also the position. Some people filter by 4 stars or more, so under 4.0 this goes before the texts.
 
-Use `search_reviews`. If its `total` is 0, read the newest ones on the store page, about 150. Read the ones with 1 and 2 stars one by one and give:
+Use `search_reviews`. If its `total` is 0, MobSI has no written reviews of that app: say it, compare the `histogram` and the rating with the rivals, and leave out the themes and the share of answers. Otherwise read the ones with 1 and 2 stars one by one and give:
 
 - the rating next to the rivals, in each country
 - the main complaints, with how many of the critical reviews mention each one and a short quote
@@ -229,15 +239,15 @@ Write it in the user's language, as a document if you can make one:
 
 1. **Summary:** the main finding with its numbers, and three to five changes in order, with why and how much effort.
 2. **The app and its audience.**
-3. **Keywords:** a table with word, demand, length, position in each country, who is above and where it goes.
+3. **Keywords:** a table with word, competition, position in each country, who is above and where it goes. Add the demand only if the user gave it.
 4. **Visibility and real rivals.**
 5. **New texts, ready to copy,** for each store, with the characters counted.
 6. **Images:** problems, brief for the designer and first tests.
 7. **Rating and reviews:** themes and answers ready to use.
 8. **Charts and featuring.**
 9. **Plan:** rounds, hypotheses and KPIs.
-10. **Sources and limits:** where each figure comes from and its date. Positions change by day and by person. What is an opinion says so. If the app offers content of others, remind the user that they need the rights, without accusing them.
+10. **Sources and limits:** the skill that made the report (`aso-report` and its version), and a table with one row per tool: its name, what it gave to the report, how many calls, the date of the data and what it cost. Then what MobSI doesn't have for this app. Positions change by day and by person. What is an opinion says so. If the app offers content of others, remind the user that they need the rights, without accusing them.
 
-Before you send it, check that no text goes over its limit, that every keyword of the first group is in some field, and that every promise is true. If a section doesn't lead to a change, cut it.
+Before you send it, check that every figure is tied to a MobSI tool or to data of the user, that no text goes over its limit, that every keyword of the first group is in some field, and that every promise is true. If a section doesn't lead to a change, cut it.
 
 Then offer to follow the main keywords every day or to repeat the same searches in four weeks, and to follow the app and its rivals with [app-watch](../app-watch/SKILL.md).

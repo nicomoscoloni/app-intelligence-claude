@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0
+
+- `aso-report` and `my-app-report` take every fact from MobSI and never open store pages or search the web. What MobSI does not have is written as missing.
+- Both reports end with the skill and each MobSI tool they used: what it gave, how many calls, the date and the cost.
+- `aso-report` ranks keywords by the size of the apps at the top of the search, and gives the demand only when the user shares it.
+
 ## 1.11.0
 
 - `aso-report` and `my-app-report` take the position in the store search from MobSI for any keyword, on Google Play and the App Store, and can follow a keyword day by day.
