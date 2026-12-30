@@ -30,7 +30,7 @@
 
 **App Intelligence for Claude is an open source MCP server for mobile app intelligence.** It connects Claude Code to data about Android and iOS apps: the SDKs inside them, their audience, their downloads, their store rankings and the companies behind them. Use it for competitor analysis, SDK detection, ASO, market research and sales prospecting.
 
-**Looking for an alternative to Similarweb, Sensor Tower or AppMagic for mobile app research?** The plugin is open source and free to install. The data comes from [MobSI](https://app.mobsi.store), with free and paid tools, so you need a MobSI account. See [how it compares](#an-alternative-to-similarweb-sensor-tower-and-appmagic).
+**Looking for an alternative to Similarweb, Sensor Tower or AppMagic for mobile app research?** The plugin is open source and free to install. The data comes from [MobSI](https://app.mobsi.store), with free and paid tools, so you need a MobSI account: [creating one is free](https://data.mobsi.store/sign-up) and needs no card. See [how it compares](#an-alternative-to-similarweb-sensor-tower-and-appmagic).
 
 This is not an official Anthropic product.
 
@@ -43,9 +43,11 @@ This is not an official Anthropic product.
 /plugin install mobsi@mobsi
 ```
 
-Start a new session and Claude tells you how to sign in: enter `/mcp`, choose mobsi and use your MobSI account. You can create the account on the way.
+Start a new session and Claude asks you to create your free MobSI account: enter `/mcp`, choose mobsi and sign up in the browser.
 
-**Claude on the web, desktop or mobile:** open **Customize → Connectors → Add custom connector** and enter `https://mcp.mobsi.store`. If it asks for the authentication, choose **Sign in now**, then select **Connect** and sign in to MobSI.
+**Free for 7 days, no card needed:** a new account gets $1 of credits every day, enough for many questions. After that, the MCP server needs the API & MCP plan, $5 a month.
+
+**Claude on the web, desktop or mobile:** open **Customize → Connectors → Add custom connector** and enter `https://mcp.mobsi.store`. If it asks for the authentication, choose **Sign in now**, then select **Connect** and sign in to MobSI, or [create your free account](https://data.mobsi.store/sign-up) first.
 
 **ChatGPT, Cursor, VS Code, Codex, Gemini CLI and others:** see [Set it up in your client](#set-it-up-in-your-client).
 
@@ -164,7 +166,7 @@ App Intelligence for Claude starts from a question in your chat instead of a das
 
 Several of these also connect to AI assistants through their own MCP servers, usually for their customers.
 
-**What is free and what isn't:** the code is open source under the [MIT license](LICENSE) and free to install and change. The data is a hosted service from MobSI: some tools are free with an account and the others need a paid plan.
+**What is free and what isn't:** the code is open source under the [MIT license](LICENSE) and free to install and change. The data is a hosted service from MobSI: a new account uses it free for 7 days, with $1 of credits every day and no card. After that, it needs a paid plan.
 
 **What it doesn't have:** website traffic, revenue from purchases and subscriptions, and ad creatives.
 
@@ -172,7 +174,7 @@ Compared in December 2026 with what each company publishes. Products change, so 
 
 ## Set it up in your client
 
-There is nothing to install: the server is hosted at `https://mcp.mobsi.store`. Clients that support OAuth sign in with your MobSI account. The others use an API key.
+There is nothing to install: the server is hosted at `https://mcp.mobsi.store`. Clients that support OAuth sign in with your MobSI account. The others use an API key. If you don't have an account, [create one for free](https://data.mobsi.store/sign-up), with no card.
 
 ### Sign in with your account
 
@@ -456,7 +458,7 @@ Not in Claude or ChatGPT, where you sign in with your MobSI account. Cursor, VS 
 
 ### Is it free?
 
-The code is open source under the MIT license, and some tools are free with an account. The others need a paid MobSI plan. To load only the free ones in the local server, use `--free-only`.
+The code is open source under the MIT license. The data needs a MobSI account, which is [free to create](https://data.mobsi.store/sign-up) with no card: you use the MCP server free for 7 days, with $1 of credits every day. After that it needs the API & MCP plan, $5 a month. Developer contacts are always paid from your balance, not from the daily credits. To load only the free ones in the local server, use `--free-only`.
 
 ### Is there an open source alternative to Similarweb or Sensor Tower for app research?
 

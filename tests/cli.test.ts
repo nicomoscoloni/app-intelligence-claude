@@ -64,6 +64,7 @@ describe("mobsi-mcp", () => {
     expect(toolNames(list).length).toBeGreaterThan(20);
     const call = await send("tools/call", { name: "get_usage", arguments: {} });
     expect(call.result).toMatchObject({ isError: true });
+    expect(text(call)).toContain("https://app.mobsi.store/sign-up");
     expect(text(call)).toContain("https://app.mobsi.store/api-keys");
     expect(stderr()).toContain("MOBSI_API_KEY is not set");
   });

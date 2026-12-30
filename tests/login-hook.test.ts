@@ -26,6 +26,7 @@ describe.skipIf(process.platform === "win32")("sign-in offer of the plugin", () 
   it("offers it once when the server needs it", () => {
     const output = JSON.parse(run("! Needs authentication"));
     expect(output.systemMessage).toContain("/mcp");
+    expect(output.systemMessage).toContain("create your free MobSI account");
     expect(output.hookSpecificOutput.hookEventName).toBe("SessionStart");
     expect(run("! Needs authentication")).toBe("");
   });

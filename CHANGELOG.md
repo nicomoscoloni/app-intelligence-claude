@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- The first session after installing the plugin asks to create a free MobSI account, and says what it includes: 7 days with $1 of credits every day, no card.
+- The local server gives the sign-up link when there is no API key.
+- The README and the client guide explain the free days.
+
 ## 1.4.0
 
 - New recipe: `transferred-apps`, for apps that moved to another developer account.

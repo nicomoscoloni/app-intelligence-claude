@@ -1,6 +1,8 @@
 # Set up MobSI in your client
 
-All of these connect to the hosted server, `https://mcp.mobsi.store`, over Streamable HTTP. There are two ways to connect:
+All of these connect to the hosted server, `https://mcp.mobsi.store`, over Streamable HTTP. You need a MobSI account: [create one for free](https://data.mobsi.store/sign-up), with no card. A new account uses the server free for 7 days, with $1 of credits every day. After that, it needs the [API & MCP plan](https://app.mobsi.store/billing).
+
+There are two ways to connect:
 
 - **Sign in with your MobSI account (OAuth).** Add the URL with no header, sign in when the client asks and allow access. Each connected app has its own monthly cap, and you can disconnect it in [API keys](https://app.mobsi.store/api-keys). An app you don't use for 30 days has to be allowed again.
 - **An API key**, for scripts, servers and clients without OAuth. Create it at [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys), set it as `MOBSI_API_KEY` before you start the client and send it in a header: `x-api-key: mbs_...` or `Authorization: Bearer mbs_...`.
@@ -205,7 +207,7 @@ npx -y mobsi-mcp --check
 | What you see | What to do |
 | --- | --- |
 | The API key is invalid, revoked or expired | Create a new one and update the variable. Restart the client so it reads it. |
-| The tools appear, but paid ones are refused | They need the API & MCP plan: [app.mobsi.store/billing](https://app.mobsi.store/billing). |
+| The tools appear, but paid ones are refused | Confirm your email if you haven't: the free days are on hold until you do. If your 7 free days are over, they need the API & MCP plan: [app.mobsi.store/billing](https://app.mobsi.store/billing). |
 | A call is refused because of a cap | You reached the monthly cap of the key, the connected app or the account. Change it in [app.mobsi.store/api-keys](https://app.mobsi.store/api-keys). |
 | The client asks you to sign in, but you set a key | It isn't sending the key. Check that `MOBSI_API_KEY` is set where the client starts, not only in your terminal. |
 | A client that was connected asks you to sign in again | You disconnected it, or it wasn't used for 30 days. Sign in and allow access again. |
