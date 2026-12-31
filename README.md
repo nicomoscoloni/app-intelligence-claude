@@ -36,7 +36,7 @@ This is not an official Anthropic product.
 
 ## Quick start
 
-**Claude Code**, with the server and sixteen ready-made recipes:
+**Claude Code**, with the server and seventeen ready-made recipes:
 
 ```
 /plugin marketplace add nicomoscoloni/app-intelligence-claude
@@ -143,8 +143,11 @@ These end in a post you can publish, with the source and the limits of the data 
 | [**app-battle**](skills/app-battle/SKILL.md) | Put two rivals head to head, with a scorecard | *"Duolingo vs Babbel: who wins?"* |
 | [**fastest-growing**](skills/fastest-growing/SKILL.md) | See who gained the most installs this week | *"Which AI app is growing the fastest?"* |
 | [**share-card**](skills/share-card/SKILL.md) | Turn any result into an image and a text for social media | *"Make an image of this for X"* |
+| [**publish-report**](skills/publish-report/SKILL.md) | Keep your reports in your MobSI account and publish the ones you choose on mobsi.store | *"Publish this report"* |
 
-The Claude Code plugin includes all sixteen. In other agents that support skills, add them with:
+The recipes that end in a report save it in your MobSI account, unpublished. Only you can publish it, from its preview. If you don't want them saved, tell Claude.
+
+The Claude Code plugin includes all seventeen. In other agents that support skills, add them with:
 
 ```bash
 npx skills add nicomoscoloni/app-intelligence-claude -g

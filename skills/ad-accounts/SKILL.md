@@ -50,3 +50,5 @@ An account used by many companies, 20 or more, is usually an ad network or an in
 - What it suggests, with the right words: sharing an account **suggests** the same owner or a partner that handles the ads. It doesn't prove it. Look for a second sign, such as package names with the same prefix.
 
 These ids are public, inside the apps and in app-ads.txt. Use them to understand companies, not to look for private data about a person.
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

@@ -58,3 +58,5 @@ For the ones that matter, two paid calls help:
 - A last line: `Source: MobSI (<exact name of every tool used>), <first day> to <last day>. A change of developer account doesn't prove a sale.`
 
 Write "moved to" or "changed developer account". Use "sold" or "acquired" only with a public source, and never give a price that nobody published.
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

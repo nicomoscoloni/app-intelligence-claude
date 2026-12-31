@@ -50,3 +50,5 @@ A new app against an old one says little. Line them up by age: total installs on
 - A last line: `Source: MobSI (<exact name of every tool used>), Google Play, <first day> to <last day>. Installs are worldwide.`
 
 Don't explain growth with ads or a campaign unless a source says so.
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

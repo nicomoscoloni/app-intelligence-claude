@@ -38,3 +38,5 @@ Find the biggest apps that are no longer in the store and tell the story without
 - Write "removed from Google Play" or "no longer on Google Play", never "banned" or "removed by Google". The developer may have taken it down.
 - Never suggest malware, fraud or a policy violation as the reason, even if some reviews do. If the user wants the reason, search for a public statement and link it.
 - The date is when the removal was seen, not when it happened.
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

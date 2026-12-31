@@ -36,3 +36,5 @@ MobSI's money estimate counts **ads only**. Many apps, short dramas included, li
 - A last line: `Source: MobSI (<exact name of every tool used>), <date>. Money from ads and users are worldwide estimates. Purchases and subscriptions are not included.`
 
 A missing value is "no data", never zero. Don't call an app the top earner on the estimate alone: say "top by estimated money from ads".
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

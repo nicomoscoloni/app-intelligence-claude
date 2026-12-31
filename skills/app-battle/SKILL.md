@@ -38,3 +38,5 @@ Two apps, five rounds, one scorecard. The numbers are worldwide unless a round n
 - A last line: `Source: MobSI (<exact name of every tool used>), <date>. Users and audience are estimates.`
 
 Keep it playful about the apps and fair to the people who make them. If the score is close, say so instead of inventing a knockout.
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.
