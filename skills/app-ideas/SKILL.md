@@ -45,3 +45,5 @@ Use `released` with a recent date and sort by `revenue_desc`, then open the best
 - A table: kind of app, a big one and its money, the best newcomer and its money, how many newcomers pass your minimum, difficulty.
 - What you would avoid, and why.
 - The limits: ads only, estimates, and what it costs to get users isn't included.
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

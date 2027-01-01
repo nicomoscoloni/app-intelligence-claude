@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.14.0
+
+- New recipe: `publish-report`. It saves a finished report in the user's MobSI account and gives them the private preview, where only they can publish it. MobSI reviews it before it goes live. It also lists, opens, updates, hides and deletes saved reports.
+- The recipes that end in a report save it at the end. A report with data that doesn't come from MobSI is saved only after a yes.
+- The local server includes the report tools in the `account` group.
+
 ## 1.13.2
 
 - Reports never include credits, prices or what the calls cost. The cost is only mentioned in the chat, before spending.

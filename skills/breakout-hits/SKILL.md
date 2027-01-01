@@ -30,3 +30,5 @@ Find the apps that went from launch to the top charts in weeks.
 - This is a snapshot of the chart, so don't say an app is climbing or falling. To see its growth, use [fastest-growing](../fastest-growing/SKILL.md).
 - A release date can belong to a relaunch or a test in a few countries. If an app has far more installs than its age explains, mention it.
 - Don't say that an app bought its installs. The data doesn't show it.
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

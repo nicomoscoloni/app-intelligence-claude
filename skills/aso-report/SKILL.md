@@ -268,3 +268,5 @@ Write it in the user's language, as a document if you can make one:
 Before you send it, check that every figure is tied to a MobSI tool or to data of the user, that no text goes over its limit, that every keyword of the first group is in some field, and that every promise is true. If a section doesn't lead to a change, cut it.
 
 Then offer to follow the main keywords every day or to repeat the same searches in four weeks, and to follow the app and its rivals with [app-watch](../app-watch/SKILL.md).
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

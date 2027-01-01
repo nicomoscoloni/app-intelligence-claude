@@ -18,3 +18,5 @@ description: Analyze a mobile app or compare it with its competitors using MobSI
    - what this app has that the others lack, and the other way around
 
 Say which numbers are estimates (users, revenue, audience) and which are store counters (installs, ratings, reviews). The App Store does not publish downloads, so its history is the review count. A missing value means "no data", never zero. End with the sources: MobSI and the exact name of every tool you called.
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.

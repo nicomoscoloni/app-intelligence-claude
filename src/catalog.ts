@@ -39,6 +39,11 @@ const TOOLSET_OF: Record<string, Toolset> = {
   get_radar_summary: "radar",
   list_radar_changes: "radar",
   list_charged_requests: "account",
+  save_report: "account",
+  get_report: "account",
+  list_reports: "account",
+  set_report_visibility: "account",
+  delete_report: "account",
 };
 
 /** Free helpers the other tools rely on: they are in every selection. */

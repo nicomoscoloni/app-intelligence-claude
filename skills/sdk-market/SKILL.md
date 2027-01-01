@@ -15,3 +15,5 @@ When you report:
 - Dates are when the change was detected, not when the app shipped it.
 - A month marked `catchUp` also holds the changes of the gap before it, so leave it out of trends.
 - Share is over the apps MobSI analyzed. Say so instead of calling it "the whole market".
+
+Once the user has the result, save it with [publish-report](../publish-report/SKILL.md): it stays unpublished until they press Publish in its preview.
